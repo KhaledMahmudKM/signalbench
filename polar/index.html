@@ -82,10 +82,16 @@
   <section class="panel try">
     <h2>Things to try</h2>
     <ul>
-      <li>Try cos(2*t), cos(3*t), cos(4*t) and cos(5*t). An odd number gives that many petals; an even number gives twice as many.</li>
-      <li>Choose the limaçon. Its inner loop is where r is negative, so the point is drawn on the opposite side of the center.</li>
-      <li>Choose the spiral and raise the number of turns.</li>
-      <li>Compare the two antenna examples. Each shows how strongly the antenna sends in each direction; the dents are directions with almost no signal.</li>
+      <li>Try cos(2*t), cos(3*t), cos(4*t) and cos(5*t). An odd number gives that many petals; an even number gives twice as many. <a class="setup" href="#eq=cos%284%2At%29">Set this up</a></li>
+      <li>Replace cos(2*t) with sin(2*t). The rose keeps its shape and turns by 45°. <a class="setup" href="#eq=sin%282%2At%29">Set this up</a></li>
+      <li>Try abs(cos(3*t)). There are now six petals, because the negative parts no longer fall on top of the positive ones. <a class="setup" href="#eq=abs%28cos%283%2At%29%29">Set this up</a></li>
+      <li>Choose the limaçon. Its inner loop is where r is negative, so the point is drawn on the opposite side of the center. <a class="setup" href="#eq=1%2B2%2Acos%28t%29">Set this up</a></li>
+      <li>Compare 1+2*cos(t), 1+cos(t) and 1.5+cos(t). The inner loop shrinks to a point, then opens into a dent. <a class="setup" href="#eq=1.5%2Bcos%28t%29">Set this up</a></li>
+      <li>Choose the spiral and raise the number of turns. <a class="setup" href="#eq=t%2F%282%2Api%29&amp;turns=3">Set this up</a></li>
+      <li>Plot cos(2*t/3) with 1 turn. The curve does not close. Raise the turns to 3. <a class="setup" href="#eq=cos%282%2At%2F3%29">Set this up</a></li>
+      <li>Plot 1/cos(t). In polar form this is a straight line. <a class="setup" href="#eq=1%2Fcos%28t%29">Set this up</a></li>
+      <li>Compare the two antenna examples. Each shows how strongly the antenna sends in each direction; the dents are directions with almost no signal. <a class="setup" href="#eq=abs%28cos%28pi%2F2%2Acos%28t%29%29.%2Fsin%28t%29%29">Set this up</a></li>
+      <li>Plot abs(cos(pi*sin(t))): two antennas a full wave apart. There are now four beams instead of two. <a class="setup" href="#eq=abs%28cos%28pi%2Asin%28t%29%29%29">Set this up</a></li>
     </ul>
   </section>
 
@@ -125,6 +131,11 @@
     </div>
   </section>
 
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
   <footer>Signal Bench, &copy; Khaled Mahmud</footer>
 </div>
 <script src="../assets/signal.js"></script>
@@ -133,5 +144,7 @@
 <script src="../assets/math.js"></script>
 <script src="../assets/ui.js"></script>
 <script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
 </body>
 </html>

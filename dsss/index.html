@@ -102,9 +102,13 @@
     <h2>Things to try</h2>
     <ul>
       <li>Compare the data spectrum with the spectrum on the air. The same signal is now spread over a band several times wider.</li>
-      <li>Set the receiver to a different code. The bit averages collapse to zero and nothing can be read. With the example code, a receiver that is one chip late gets every bit wrong, which is why synchronization matters.</li>
-      <li>Raise the jammer to 3 V. It is far stronger than the 1 V signal on the air, yet the bits are still recovered: despreading gathers the signal and spreads the jammer.</li>
-      <li>Set the PN code to a single 1 and the jammer to 0 V. There is no spreading now, and the data and air spectra are the same.</li>
+      <li>Use a 16-chip code. The spectrum on the air is twice as wide as with 8 chips, and the processing gain rises from 9 to 12 dB. <a class="setup" href="#pn=1001000110101111">Set this up</a></li>
+      <li>Set the PN code to 11111111. It has 8 chips per bit, but nothing is spread. The code must change often to spread the signal. <a class="setup" href="#pn=11111111">Set this up</a></li>
+      <li>Set the receiver to a different code. The bit averages collapse to zero and nothing can be read. <a class="setup" href="#rx=other">Set this up</a></li>
+      <li>Set the receiver one chip late. With the example code it gets every bit wrong, which is why synchronization matters. <a class="setup" href="#rx=late">Set this up</a></li>
+      <li>Raise the jammer to 3 V. It is far stronger than the 1 V signal on the air, yet the bits are still recovered: despreading gathers the signal and spreads the jammer. <a class="setup" href="#jam=3">Set this up</a></li>
+      <li>Keep the 3 V jammer and set the PN code to a single 1, so there is no spreading. Now there are bit errors. <a class="setup" href="#jam=3&amp;pn=1">Set this up</a></li>
+      <li>Go back to the 8-chip code and raise the jammer until errors appear, at about 6 V. Then change the PN code to 1001000110101111 with the same jammer. The errors are gone. <a class="setup" href="#jam=6">Set this up</a></li>
     </ul>
   </section>
 
@@ -139,6 +143,11 @@
     </div>
   </section>
 
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
   <footer>Signal Bench, &copy; Khaled Mahmud</footer>
 </div>
 <script src="../assets/signal.js"></script>
@@ -147,5 +156,7 @@
 <script src="../assets/math.js"></script>
 <script src="../assets/ui.js"></script>
 <script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
 </body>
 </html>

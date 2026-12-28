@@ -28,7 +28,8 @@ Everything runs in the browser. There is nothing to install and no account to cr
 ## For teaching
 
 - **Equations:** each app lists the equations behind it, and most show the equation of the current signal as you change it.
-- **Things to try:** each app ends with short exercises.
+- **Things to try:** each app has 8 to 10 short exercises. Many have a "Set this up" link that applies the settings for you.
+- **Check your understanding:** each app ends with a six-question quiz. Answers and explanations appear after the student submits.
 - **Copy link:** copies an address that reopens the app with your current settings. Use it in lab sheets, slides or student submissions.
 - **Save any graph:** copy it as an image, or save it as PNG, SVG or CSV.
 
@@ -59,6 +60,7 @@ assets/signal.js                FFT and spectrum functions
 assets/plot.js                  graphs, hover values, and saving as PNG, SVG and CSV
 assets/ui.js                    controls, saved settings and Copy link
 assets/audio.js                 sound output
+assets/quiz.js                  the quiz at the end of each app
 assets/math.js                  equations, written in LaTeX
 assets/app.css                  layout and controls for the app pages
 assets/fonts/                   the IBM Plex Sans font
@@ -67,6 +69,8 @@ sine/, combine/, fourier/ ...   one folder per app
 ```
 
 To change an equation, edit the LaTeX inside any element with `class="tex"` in the app's `index.html`.
+
+To change a quiz, edit the `quiz.js` file in the app's folder.
 
 To add an app, copy an existing app folder, change its `index.html` and `app.js`, and add a card in `units.js`.
 

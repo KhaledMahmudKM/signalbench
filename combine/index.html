@@ -123,9 +123,15 @@
   <section class="panel try">
     <h2>Things to try</h2>
     <ul>
-      <li>Set S5 to 17 Hz with the sampling rate at 20. The spectrum shows a line at 3 Hz instead: that is aliasing. Raise the sampling rate to 40 and the line moves to where it belongs.</li>
-      <li>Set S1 to 1.1 Hz with a 5 second duration. The window no longer holds a whole number of cycles, so the line smears into its neighbours (spectral leakage). A 10 second duration cures it.</li>
       <li>Change only the phases. The time plot changes shape, but the spectrum stays the same.</li>
+      <li>Turn on S1 alone, then add S3. The power goes from 50 W to 58 W: at different frequencies, powers simply add. <a class="setup" href="#on3=0&amp;on5=0">Set this up</a></li>
+      <li>Give S1 and S2 the same amplitude and frequency, with S2 at 180°. They cancel, and nothing is left. <a class="setup" href="#on3=0&amp;on5=0&amp;on2=1&amp;a1=5&amp;a2=5&amp;f1=2&amp;f2=2&amp;p2=180">Set this up</a></li>
+      <li>Add waves of 5 Hz and 5.5 Hz. The sum swells and fades every 2 seconds. These are beats, and their rate is the difference, 0.5 Hz. <a class="setup" href="#on3=0&amp;on5=0&amp;on2=1&amp;a1=5&amp;a2=5&amp;f1=5&amp;f2=5.5&amp;fs=50&amp;dur=4">Set this up</a></li>
+      <li>Keep those two waves and shorten the duration to 1 second. The bins are now 1 Hz apart, so the two lines can no longer be told apart. <a class="setup" href="#on3=0&amp;on5=0&amp;on2=1&amp;a1=5&amp;a2=5&amp;f1=5&amp;f2=5.5&amp;fs=50&amp;dur=1">Set this up</a></li>
+      <li>Set S1 to 1.1 Hz with a 5 second duration. The window no longer holds a whole number of cycles, so the line smears into its neighbours (spectral leakage). A 10 second duration cures it. <a class="setup" href="#on3=0&amp;on5=0&amp;f1=1.1">Set this up</a></li>
+      <li>Set S5 to 5 V and 17 Hz with the sampling rate at 20. The spectrum shows a line at 3 Hz instead: that is aliasing. Raise the sampling rate to 40 and the line moves to where it belongs. <a class="setup" href="#a5=5&amp;f5=17">Set this up</a></li>
+      <li>Use amplitudes 9, 3 and 1.8 V at 1, 3 and 5 Hz. The sum starts to look like a square wave. The Fourier Analysis app takes this further. <a class="setup" href="#on2=1&amp;on5=0&amp;a1=9&amp;a2=3&amp;f2=3&amp;a3=1.8&amp;f3=5&amp;fs=50">Set this up</a></li>
+      <li>Set S1 to 2 Hz and S2 to 3 Hz, then press Listen. The 3:2 ratio is the musical interval called a perfect fifth. <a class="setup" href="#on3=0&amp;on5=0&amp;on2=1&amp;f1=2&amp;f2=3">Set this up</a></li>
     </ul>
   </section>
 
@@ -165,6 +171,11 @@
     </div>
   </section>
 
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
   <footer>Signal Bench, &copy; Khaled Mahmud</footer>
 </div>
 <script src="../assets/signal.js"></script>
@@ -174,5 +185,7 @@
 <script src="../assets/ui.js"></script>
 <script src="../assets/audio.js"></script>
 <script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
 </body>
 </html>

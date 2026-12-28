@@ -108,10 +108,15 @@
   <section class="panel try">
     <h2>Things to try</h2>
     <ul>
-      <li>Set the ASK low level to 0%. The carrier now switches fully on and off, which is called on-off keying (OOK).</li>
-      <li>Switch from binary to 4-ary at the same bit rate. Each symbol carries two bits, so the symbol rate halves and the spectrum gets narrower.</li>
+      <li>Set the ASK low level to 0%. The carrier now switches fully on and off, which is called on-off keying (OOK). <a class="setup" href="#low=0">Set this up</a></li>
+      <li>Set the ASK low level to 100%. Every symbol looks the same, so the receiver learns nothing. <a class="setup" href="#low=100">Set this up</a></li>
+      <li>Send &ldquo;Aa&rdquo;. Compare the bits: a capital and a small letter differ in a single bit. <a class="setup" href="#txt=Aa">Set this up</a></li>
+      <li>Double the bit rate. The message takes half the time, but every spectrum becomes twice as wide. <a class="setup" href="#rb=2">Set this up</a></li>
+      <li>Switch from binary to 4-ary at the same bit rate. Each symbol carries two bits, so the symbol rate halves and the spectrum gets narrower. <a class="setup" href="#level=4">Set this up</a></li>
       <li>Compare the ASK and PSK spectra. ASK keeps a strong line at the carrier frequency. PSK flips the carrier&rsquo;s sign, so that line shrinks when the bits hold a similar number of 0s and 1s.</li>
-      <li>Raise the FSK frequency ratio. The two humps in the spectrum move apart, and the bandwidth grows.</li>
+      <li>Send 1010101010101010. With equal 0s and 1s, the PSK line at the carrier frequency is gone. <a class="setup" href="#src=bits&amp;bits=1010101010101010">Set this up</a></li>
+      <li>Send 1111111111111111. The ASK and PSK spectra shrink to one narrow peak: a signal that never changes carries no information and needs almost no bandwidth. <a class="setup" href="#src=bits&amp;bits=1111111111111111">Set this up</a></li>
+      <li>Raise the FSK frequency ratio. The two humps in the spectrum move apart, and the bandwidth grows. <a class="setup" href="#ff=3">Set this up</a></li>
     </ul>
   </section>
 
@@ -150,6 +155,11 @@
     </div>
   </section>
 
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
   <footer>Signal Bench, &copy; Khaled Mahmud</footer>
 </div>
 <script src="../assets/signal.js"></script>
@@ -158,5 +168,7 @@
 <script src="../assets/math.js"></script>
 <script src="../assets/ui.js"></script>
 <script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
 </body>
 </html>

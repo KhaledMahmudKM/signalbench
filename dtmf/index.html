@@ -109,8 +109,13 @@
     <h2>Things to try</h2>
     <ul>
       <li>Press 1, 2 and 3. The low tone stays put and only the high tone moves, because each row has one low tone and each column one high tone.</li>
-      <li>Set the duration to 20 ms, then 500 ms. Shorter tones give wider peaks, because the bin spacing is 1 / duration.</li>
+      <li>Press 1, 5 and 9. Now both peaks move, because the row and the column both change.</li>
+      <li>Before you press #, predict its two frequencies from the table at the bottom of the page. Then check.</li>
       <li>With 100 ms, compare the FFT bins with the interpolated curve. The bins sit every 10 Hz, so key 2 reads 700 and 1340 Hz; the curve peaks close to the true 697 and 1336 Hz.</li>
+      <li>Set the duration to 20 ms, then 500 ms. Shorter tones give wider peaks, because the bin spacing is 1 / duration. <a class="setup" href="#dur=20">Set this up</a></li>
+      <li>Stay at 20 ms and hide the interpolated spectrum. The bins are 50 Hz apart, while the first two rows differ by only 73 Hz. A decoder needs tones that last long enough. <a class="setup" href="#dur=20&amp;smooth=0">Set this up</a></li>
+      <li>Turn on the Hann window. The small ripples beside each peak almost disappear, but the peaks get wider. <a class="setup" href="#hann=1">Set this up</a></li>
+      <li>Telephone lines carry roughly 300 to 3400 Hz. Check that all eight tones fit inside that range.</li>
     </ul>
   </section>
 
@@ -139,6 +144,11 @@
     </div>
   </section>
 
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
   <footer>Signal Bench, &copy; Khaled Mahmud</footer>
 </div>
 <script src="../assets/signal.js"></script>
@@ -148,5 +158,7 @@
 <script src="../assets/ui.js"></script>
 <script src="../assets/audio.js"></script>
 <script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
 </body>
 </html>

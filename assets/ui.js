@@ -19,8 +19,8 @@ SB.ui = (function () {
   }
   function radio(name) { return document.querySelector('input[name="' + name + '"]:checked').value; }
 
-  function load() {
-    var q = new URLSearchParams(location.hash.slice(1));
+  function load(text) {
+    var q = new URLSearchParams(text || location.hash.slice(1));
     controls().forEach(function (e) {
       var k = e.dataset.k; if (!q.has(k)) return;
       var v = q.get(k);
@@ -59,6 +59,13 @@ SB.ui = (function () {
       function say(t) { c.textContent = t; setTimeout(function () { c.textContent = "Copy link"; }, 1800); }
       if (!navigator.clipboard) return say("Copy it from the address bar");
       navigator.clipboard.writeText(location.href).then(function () { say("Copied"); }, function () { say("Copy it from the address bar"); });
+    });
+    // "Set this up" links: start from the defaults, then apply the settings in the link
+    Array.prototype.forEach.call(document.querySelectorAll("a.setup"), function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault(); form.reset(); load(a.getAttribute("href").slice(1)); refresh();
+        document.querySelector(".bench").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      });
     });
     refresh();
   }

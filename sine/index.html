@@ -92,10 +92,15 @@
   <section class="panel try">
     <h2>Things to try</h2>
     <ul>
-      <li>Change only the phase. The wave slides left in time, but the spectrum does not move: this spectrum shows how strong each frequency is, not when it peaks.</li>
-      <li>Switch the spectrum between two-sided and one-sided. The two-sided view splits the power equally between +f and &minus;f; the one-sided view adds them into one line.</li>
-      <li>Double the amplitude. The power goes up four times, because power depends on amplitude squared.</li>
-      <li>Set 2 samples per cycle and move the phase from 0&deg; to 90&deg;. At 0&deg; every sample lands on a zero crossing and the signal vanishes. This is why you must sample at <em>more</em> than twice the frequency.</li>
+      <li>Change only the phase. The wave slides in time, but the spectrum does not move: it shows how strong each frequency is, not when it peaks.</li>
+      <li>Set the phase to 90°. The wave now starts at its peak, so it is a cosine. <a class="setup" href="#phase=90">Set this up</a></li>
+      <li>Set the phase to 180°. The wave is upside down compared with the dashed one. <a class="setup" href="#phase=180">Set this up</a></li>
+      <li>Set the frequency to 5 Hz. The period drops to 200 ms, and the two spectrum lines move out to <span class="tex">\pm 5</span> Hz. <a class="setup" href="#freq=5">Set this up</a></li>
+      <li>Double the amplitude. The power goes up four times, because power depends on amplitude squared. <a class="setup" href="#amp=2">Set this up</a></li>
+      <li>Switch the spectrum between two-sided and one-sided. The two-sided view splits the power equally between <span class="tex">+f</span> and <span class="tex">-f</span>; the one-sided view adds them into one line.</li>
+      <li>Set the amplitude to 10 V and show the two-sided spectrum in volts. Each line reads 5 V, not 10 V, because the amplitude is shared too. <a class="setup" href="#amp=10&amp;unit=amp">Set this up</a></li>
+      <li>Set 4 samples per cycle. The dots alone hardly look like a sine wave, yet the spectrum is still exact. <a class="setup" href="#spc=4">Set this up</a></li>
+      <li>Set 2 samples per cycle and move the phase from 0° to 90°. At 0° every sample lands on a zero crossing and the signal vanishes. This is why you must sample at more than twice the frequency. <a class="setup" href="#spc=2&amp;phase=0">Set this up</a></li>
     </ul>
   </section>
 
@@ -135,6 +140,11 @@
     </div>
   </section>
 
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
   <footer>Signal Bench, &copy; Khaled Mahmud</footer>
 </div>
 <script src="../assets/signal.js"></script>
@@ -143,5 +153,7 @@
 <script src="../assets/math.js"></script>
 <script src="../assets/ui.js"></script>
 <script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
 </body>
 </html>

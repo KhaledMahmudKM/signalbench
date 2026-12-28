@@ -95,9 +95,13 @@
     <h2>Things to try</h2>
     <ul>
       <li>Whistle one steady note. The spectrum is close to a single line, like a sine wave.</li>
+      <li>Hum one steady note. You see several lines at equal spacing. The spacing is the pitch of your voice. <a class="setup" href="#fmax=1500">Set this up</a></li>
       <li>Say &ldquo;aaa&rdquo;, then &ldquo;eee&rdquo; at the same pitch. The lines stay at the same frequencies, but their heights change: that is what makes the vowels sound different.</li>
-      <li>Say &ldquo;sss&rdquo; and show frequencies up to 12000 Hz. Its energy is spread over a wide, high band, more like noise than a tone.</li>
-      <li>Record a DTMF tone from another device and shorten the part to analyze to one key press. The two peaks tell you which key it was.</li>
+      <li>Say &ldquo;sss&rdquo; and show frequencies up to 12000 Hz. Its energy is spread over a wide, high band, more like noise than a tone. <a class="setup" href="#fmax=12000">Set this up</a></li>
+      <li>Clap once. A very short sound has no clear pitch, and its spectrum covers a wide range. <a class="setup" href="#fmax=12000">Set this up</a></li>
+      <li>Record a steady note, then shorten the part to analyze to 2%. The lines get wider: a short piece of sound gives less detail in frequency. <a class="setup" href="#len=2">Set this up</a></li>
+      <li>Record a quiet room and switch the spectrum to dB. You may find a line at 60 Hz (50 Hz in many countries), which is hum from the power supply. <a class="setup" href="#unit=db&amp;fmax=400">Set this up</a></li>
+      <li>Record a DTMF tone from another device and shorten the part to analyze to one key press. The two peaks tell you which key it was. <a class="setup" href="#fmax=2000">Set this up</a></li>
     </ul>
   </section>
 
@@ -136,6 +140,11 @@
     </div>
   </section>
 
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
   <footer>Signal Bench, &copy; Khaled Mahmud</footer>
 </div>
 <script src="../assets/signal.js"></script>
@@ -145,5 +154,7 @@
 <script src="../assets/ui.js"></script>
 <script src="../assets/audio.js"></script>
 <script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
 </body>
 </html>

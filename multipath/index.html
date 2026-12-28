@@ -106,9 +106,13 @@
   <section class="panel try">
     <h2>Things to try</h2>
     <ul>
-      <li>Turn s3 off and set s2 to 10 V at 180&deg;. The two paths cancel completely: a deep fade.</li>
-      <li>With the same two paths, set s2 to 0&deg;. The amplitude doubles to 20 V, which is four times the power.</li>
-      <li>Turn s1 off to block the direct path. Reflections alone can still carry the signal.</li>
+      <li>Turn s3 off and set s2 to 10 V at 180°. The two paths cancel completely: a deep fade. <a class="setup" href="#on3=0&amp;a2=10&amp;p2=180">Set this up</a></li>
+      <li>With the same two paths, set s2 to 0°. The amplitude doubles to 20 V, which is four times the power. <a class="setup" href="#on3=0&amp;a2=10&amp;p2=0">Set this up</a></li>
+      <li>Now set s2 to 120°. The result is 10 V again, as if the second path were not there. <a class="setup" href="#on3=0&amp;a2=10&amp;p2=120">Set this up</a></li>
+      <li>Continue from there: which s3 cancels everything? Try it before you read on. (Answer: 10 V at 240°.) <a class="setup" href="#on3=0&amp;a2=10&amp;p2=120">Set this up</a></li>
+      <li>Make s2 weak, 2 V at 180°. The loss is only about 2 dB. Deep fades need paths of similar strength. <a class="setup" href="#on3=0&amp;a2=2&amp;p2=180">Set this up</a></li>
+      <li>Raise the frequency to 5 Hz with s2 at 180°. The delay that causes the fade drops from 500 ms to 100 ms. At radio frequencies, moving a few centimetres is enough. <a class="setup" href="#on3=0&amp;a2=10&amp;p2=180&amp;freq=5&amp;fs=50">Set this up</a></li>
+      <li>Turn s1 off to block the direct path. Reflections alone can still carry the signal. <a class="setup" href="#on1=0">Set this up</a></li>
       <li>Watch the spectrum as you change the delays. The line changes height but never moves: adding delayed copies of one frequency cannot create a new one.</li>
     </ul>
   </section>
@@ -148,6 +152,11 @@
     </div>
   </section>
 
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
   <footer>Signal Bench, &copy; Khaled Mahmud</footer>
 </div>
 <script src="../assets/signal.js"></script>
@@ -156,5 +165,7 @@
 <script src="../assets/math.js"></script>
 <script src="../assets/ui.js"></script>
 <script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
 </body>
 </html>

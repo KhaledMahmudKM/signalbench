@@ -104,10 +104,14 @@
   <section class="panel try">
     <h2>Things to try</h2>
     <ul>
-      <li>In AM, raise the message amplitude above the carrier amplitude. The modulation index passes 100% and the envelope no longer follows the message, so a simple envelope detector would distort it.</li>
-      <li>Switch from AM to DSB-SC. The carrier line disappears and only the two sidebands remain, so no power is spent on the carrier.</li>
-      <li>In FM, raise the message amplitude. The waveform keeps a constant height, but more sidebands appear and the bandwidth grows.</li>
-      <li>In AM, raise the message frequency. The sidebands move away from the carrier: the bandwidth is always twice the message frequency.</li>
+      <li>In AM, raise the message amplitude to match the carrier. The index is 100%, the envelope just touches zero, and a third of the power is in the sidebands. <a class="setup" href="#am=2">Set this up</a></li>
+      <li>Raise the message amplitude above the carrier amplitude. The index passes 100% and the envelope no longer follows the message, so a simple envelope detector would distort it. <a class="setup" href="#am=3">Set this up</a></li>
+      <li>In AM, raise the message frequency. The sidebands move away from the carrier: the bandwidth is always twice the message frequency. <a class="setup" href="#fm=5">Set this up</a></li>
+      <li>Raise the carrier frequency to 30 Hz. The whole pattern moves up, but its shape and bandwidth stay the same. <a class="setup" href="#fc=30&amp;span=30">Set this up</a></li>
+      <li>Switch from AM to DSB-SC. The carrier line disappears and only the two sidebands remain, so no power is spent on the carrier. <a class="setup" href="#type=dsb">Set this up</a></li>
+      <li>In FM, raise the message amplitude. The waveform keeps a constant height, but more sidebands appear and the bandwidth grows. <a class="setup" href="#type=fm&amp;fc=20">Set this up</a></li>
+      <li>In FM, set the message amplitude to 0.1 V. The index is only 0.3, and the spectrum looks almost like AM: a carrier and one pair of sidebands. <a class="setup" href="#type=fm&amp;fc=20&amp;am=0.1">Set this up</a></li>
+      <li>In FM, set the message amplitude to 0.8 V so that the index is 2.4. The line at the carrier frequency almost vanishes, because <span class="tex">J_0(2.4) \approx 0</span>. <a class="setup" href="#type=fm&amp;fc=20&amp;am=0.8">Set this up</a></li>
     </ul>
   </section>
 
@@ -151,6 +155,11 @@
     </div>
   </section>
 
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
   <footer>Signal Bench, &copy; Khaled Mahmud</footer>
 </div>
 <script src="../assets/signal.js"></script>
@@ -159,5 +168,7 @@
 <script src="../assets/math.js"></script>
 <script src="../assets/ui.js"></script>
 <script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
 </body>
 </html>

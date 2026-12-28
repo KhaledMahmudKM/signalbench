@@ -97,9 +97,14 @@
   <section class="panel try">
     <h2>Things to try</h2>
     <ul>
-      <li>Raise the harmonics on the rectangular wave. The ripple gets narrower but its peak stays about 9% of the jump. This is the Gibbs phenomenon.</li>
-      <li>Compare rectangular and triangular at 5 harmonics. Triangular harmonics fall as <span class="tex">1/n^2</span>, so it is already close; rectangular ones fall only as <span class="tex">1/n</span>.</li>
-      <li>Switch the signal range to &minus;1 to +1 V. The line at 0 Hz disappears because the signal has no DC level any more.</li>
+      <li>Start the rectangular wave with 1 harmonic. That single sine wave already holds 81% of the AC power. <a class="setup" href="#n=1">Set this up</a></li>
+      <li>Go from 1 harmonic to 2. Nothing changes, because this wave has no even harmonics. Now go to 3. <a class="setup" href="#n=2">Set this up</a></li>
+      <li>Raise the harmonics on the rectangular wave. The ripple gets narrower, but its peak stays about 9% of the jump. This is the Gibbs phenomenon. <a class="setup" href="#n=49">Set this up</a></li>
+      <li>Compare rectangular and triangular at 5 harmonics. Triangular harmonics fall as <span class="tex">1/n^2</span>, so it is already close; rectangular ones fall only as <span class="tex">1/n</span>. <a class="setup" href="#shape=tri">Set this up</a></li>
+      <li>Choose the sawtooth with 10 harmonics. It uses 10 sine waves, but the rectangular wave uses only 5: the sawtooth has even harmonics too. <a class="setup" href="#shape=saw&amp;n=10">Set this up</a></li>
+      <li>Switch the signal range to <span class="tex">-1</span> to <span class="tex">+1</span> V. The line at 0 Hz disappears because the signal has no DC level any more. <a class="setup" href="#level=bi">Set this up</a></li>
+      <li>Set the sampling rate to 20 Hz with 15 harmonics. Those above 10 Hz fold back onto the lower lines and change their heights, so the spectrum is wrong. <a class="setup" href="#n=15&amp;fs=20&amp;span=100">Set this up</a></li>
+      <li>Press Listen with 1 harmonic, then drag the slider up. The pitch stays the same, but the tone gets brighter. <a class="setup" href="#n=1">Set this up</a></li>
     </ul>
   </section>
 
@@ -139,6 +144,11 @@
     </div>
   </section>
 
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
   <footer>Signal Bench, &copy; Khaled Mahmud</footer>
 </div>
 <script src="../assets/signal.js"></script>
@@ -148,5 +158,7 @@
 <script src="../assets/ui.js"></script>
 <script src="../assets/audio.js"></script>
 <script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
 </body>
 </html>
