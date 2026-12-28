@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Link Budget | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Add up power, antenna gains and losses to find the received power, the range and the highest possible bit rate of a wireless link.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/link/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="Link Budget | Signal Bench">
+<meta property="og:description" content="Add up power, antenna gains and losses to find the received power, the range and the highest possible bit rate of a wireless link.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/link/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Link Budget",
+  "url": "https://khaledmahmudkm.github.io/signalbench/link/",
+  "description": "Add up power, antenna gains and losses to find the received power, the range and the highest possible bit rate of a wireless link.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="wide" data-lecture="ex d f n pt">
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>Link Budget</h1>
+      <p>How far will the signal reach?</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Example">
+        <h2>Example</h2>
+        <label class="text-field">Typical links<select id="ex"><option value="">Choose an example</option><option value="wifi">Wi-Fi at home (5 GHz)</option><option value="cell">4G cell tower to phone</option><option value="ble">Bluetooth Low Energy</option><option value="lora">LoRa sensor</option><option value="gps">GPS satellite</option><option value="tv">TV satellite to dish</option></select></label>
+        <p class="hint">The values are typical, not exact. Change them to see what matters.</p>
+      </div>
+      <div class="panel" role="group" aria-label="Transmitter and receiver">
+        <h2>Transmitter and receiver</h2>
+        <div class="slider" id="ptRow"><label for="pt">Transmit power</label><output id="ptOut" for="pt"></output><input type="range" id="pt" data-k="pt" data-unit=" dBm" value="20" min="-20" max="60" step="1"></div>
+        <div class="slider" id="gtRow"><label for="gt">Transmit antenna gain</label><output id="gtOut" for="gt"></output><input type="range" id="gt" data-k="gt" data-unit=" dBi" value="3" min="-5" max="60" step="1"></div>
+        <div class="slider" id="grRow"><label for="gr">Receive antenna gain</label><output id="grOut" for="gr"></output><input type="range" id="gr" data-k="gr" data-unit=" dBi" value="0" min="-5" max="60" step="1"></div>
+      </div>
+      <div class="panel" role="group" aria-label="Path">
+        <h2>Path</h2>
+        <div class="slider" id="fRow"><label for="f">Frequency</label><output id="fOut" for="f"></output><input type="range" id="f" data-k="f" data-log data-unit=" MHz" value="3.716" min="2" max="5" step="0.0001"></div>
+        <div class="slider" id="dRow"><label for="d">Distance</label><output id="dOut" for="d"></output><input type="range" id="d" data-k="d" data-log data-unit=" m" value="1.17609" min="0" max="8.6" step="0.0001"></div>
+        <div class="slider" id="nRow"><label for="n">Path loss exponent</label><output id="nOut" for="n"></output><input type="range" id="n" data-k="n" data-unit="" value="3" min="2" max="5" step="0.1"></div>
+        <div class="slider" id="lossRow"><label for="loss">Other losses (walls, cables)</label><output id="lossOut" for="loss"></output><input type="range" id="loss" data-k="loss" data-unit=" dB" value="5" min="0" max="60" step="1"></div>
+        <p class="hint">The exponent is 2 in free space, and about 3 to 4 in buildings and cities.</p>
+      </div>
+      <div class="panel" role="group" aria-label="Receiver">
+        <h2>Receiver</h2>
+        <div class="slider" id="bwRow"><label for="bw">Bandwidth</label><output id="bwOut" for="bw"></output><input type="range" id="bw" data-k="bw" data-log data-unit=" MHz" value="1.90309" min="-3" max="3" step="0.0001"></div>
+        <div class="slider" id="nfRow"><label for="nf">Noise figure</label><output id="nfOut" for="nf"></output><input type="range" id="nf" data-k="nf" data-unit=" dB" value="6" min="0" max="15" step="0.5"></div>
+        <div class="slider" id="needRow"><label for="need">Signal-to-noise ratio needed</label><output id="needOut" for="need"></output><input type="range" id="need" data-k="need" data-unit=" dB" value="20" min="-30" max="40" step="1"></div>
+      </div>
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div class="panel formula"><span id="live"></span></div>
+      <div id="steps"></div>
+      <div id="pow"></div>
+      <div id="rate" style="grid-column:1/-1"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Follow the first graph from left to right for Wi-Fi at home. The path takes away about 82 dB: only about 6 parts in a billion of the power are left.</li>
+      <li>In free space, double the distance from 100 m to 200 m. The received power falls by 6 dB, a quarter of what it was. <a class="setup" href="#n=2&amp;loss=0&amp;d=200">Set this up</a></li>
+      <li>Raise the path loss exponent from 3 to 4, as in a building with many thick walls. The path now costs 12 dB more, although you did not move. <a class="setup" href="#n=4">Set this up</a></li>
+      <li>Set the frequency to 2400 MHz instead of 5200 MHz. The received power rises by almost 7 dB, which is why 2.4 GHz Wi-Fi reaches farther. <a class="setup" href="#f=2400">Set this up</a></li>
+      <li>Now try 60 GHz, used by the fastest Wi-Fi. The loss is about 21 dB higher than at 5 GHz, so it works only inside one room. <a class="setup" href="#f=60000">Set this up</a></li>
+      <li>Lower the bandwidth from 80 to 20 MHz. The noise falls by 6 dB and the range grows, but the highest bit rate drops. <a class="setup" href="#bw=20">Set this up</a></li>
+      <li>Choose the LoRa example. It needs only −15 dB: the signal may be weaker than the noise. Very slow data in a narrow band reaches for kilometers. <a class="setup" href="#pt=14&amp;gt=2&amp;gr=5&amp;f=915&amp;d=3000&amp;n=3&amp;loss=3&amp;bw=0.125&amp;nf=6&amp;need=-15">Set this up</a></li>
+      <li>Choose the GPS example. After 20,200 km the signal is about 19 dB below the noise. Spreading codes pull it out, as in the Spread Spectrum app. <a class="setup" href="#pt=44&amp;gt=13&amp;gr=0&amp;f=1575&amp;d=20200000&amp;n=2&amp;loss=2&amp;bw=2&amp;nf=3&amp;need=-25">Set this up</a></li>
+      <li>Choose the TV satellite and lower the receive antenna gain from 38 to 10 dBi, a small flat antenna. Without the dish, the link fails. <a class="setup" href="#pt=51&amp;gt=33&amp;gr=10&amp;f=12000&amp;d=37500000&amp;n=2&amp;loss=3&amp;bw=36&amp;nf=1&amp;need=7">Set this up</a></li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Link budget</h3>
+        <div class="tex big">P_r = P_t + G_t + G_r - L_\text{path} - L_\text{other}</div>
+        <p>Everything is in dB, so gains are added and losses subtracted.</p>
+      </div>
+      <div>
+        <h3>Free-space loss</h3>
+        <div class="tex big">L_\text{fs} = 20\log_{10}\frac{4\pi d f}{c}</div>
+        <p><span class="tex">d</span> is the distance, <span class="tex">f</span> the frequency and <span class="tex">c</span> the speed of light. Twice the distance costs 6 dB.</p>
+      </div>
+      <div>
+        <h3>Path loss with obstacles</h3>
+        <div class="tex big">L_\text{path} = L_\text{fs}(1\ \text{m}) + 10\,n\log_{10}\frac{d}{1\ \text{m}}</div>
+        <p><span class="tex">n</span> is the path loss exponent. With <span class="tex">n = 2</span> this is the free-space loss.</p>
+      </div>
+      <div>
+        <h3>Noise floor</h3>
+        <div class="tex big">P_N = -174\ \text{dBm} + 10\log_{10} B + F</div>
+        <p><span class="tex">B</span> is the bandwidth in Hz and <span class="tex">F</span> the noise figure of the receiver.</p>
+      </div>
+      <div>
+        <h3>Link margin</h3>
+        <div class="tex big">\text{margin} = P_r - \left(P_N + \text{SNR}_\text{needed}\right)</div>
+        <p>What is left for rain, fading or a wall. The link fails when it is below zero.</p>
+      </div>
+      <div>
+        <h3>Highest bit rate</h3>
+        <div class="tex big">C = B\log_2\!\left(1 + 10^{\,\text{SNR}/10}\right)</div>
+        <p>The Shannon limit. Real links stay below it.</p>
+      </div>
+      <div>
+        <h3>Power units</h3>
+        <div class="tex big">P_\text{dBm} = 10\log_{10}\frac{P}{1\ \text{mW}}</div>
+        <p>0 dBm is 1 mW, 20 dBm is 100 mW and 30 dBm is 1 W.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/lecture.js"></script>
+</body>
+</html>

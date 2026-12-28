@@ -117,19 +117,45 @@ input[type=range]::-moz-range-thumb{ width:14px; height:14px; border-radius:50%;
 .lecture:not(.lec-all) .side .panel{ display:contents; }
 .lecture:not(.lec-all) .side .panel > :not(.lec-main),.lecture:not(.lec-all) .side > .btns{ display:none; }
 .lecture:not(.lec-all) .side :is(.choice,.slider,.row,.text-field,.btn){ font-size:max(15px, var(--f)); margin:0; }
-.lecture:not(.lec-all) .side .slider{ flex:1 1 230px; max-width:420px; }
-.lecture:not(.lec-all) .side .btn{ width:auto; }
+.lecture:not(.lec-all) .side .slider{ flex:1 1 180px; max-width:420px; }
+.lecture:not(.lec-all) .side .btn{ width:auto; white-space:nowrap; }
 .lecture:not(.lec-all) .side .warn{ order:9; flex-basis:100%; padding:5px 12px; font-size:max(14px, calc(10px * var(--lz))); }
 /* "More controls": the usual column on the left */
 .lecture.lec-all .bench{ display:grid; grid-template-columns:300px minmax(0,1fr); gap:22px; }
 .lecture.lec-all .side{ overflow-y:auto; align-content:start; padding-right:10px; } .lecture.lec-all .panel h2,.lecture.lec-all .hint{ display:block; }
 
-.lecture .plots{ flex:1; min-height:0; height:100%; gap:8px 22px; grid-template-columns:repeat(var(--cols),minmax(0,1fr)) !important; grid-template-rows:auto repeat(var(--rows),minmax(0,1fr)) auto; }
+.lecture .plots{ flex:1; min-height:0; height:100%; gap:8px 22px; grid-template-columns:repeat(var(--cols),minmax(0,1fr)) !important; grid-template-rows:var(--rows); overflow-y:auto; }
 .lecture .plots > .panel{ grid-column:1 / -1; }
 .lecture .formula{ min-height:0 !important; font-size:calc(12.5px * var(--lz)); overflow:hidden; }
 /* title and legend share one line */
 .lecture .scope-block{ display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); align-items:baseline; column-gap:24px; } .lecture .lec-off{ display:none; }
-.lecture .scope-label{ font-size:calc(12.5px * var(--lz)); margin:0; } .lecture .legend{ font-size:var(--f); min-height:0; line-height:1.4; margin:0; }
+.lecture .scope-label{ font-size:calc(12.5px * var(--lz)); margin:0; } .lecture .legend{ font-size:var(--f); min-height:0; margin:0; }
+.lecture .scope-label,.lecture .legend{ align-self:start; line-height:calc(18px * var(--lz)); }
 .lecture .screen-wrap{ grid-column:1 / -1; grid-row:2; align-self:stretch; min-height:0; } .lecture .screen-wrap canvas{ position:absolute; inset:0; height:100% !important; }
 .lecture .tip{ font-size:var(--f); }
 .lecture .readout{ gap:2px 34px; } .lecture .readout > div{ display:flex; align-items:baseline; gap:8px; } .lecture .readout dt{ font-size:calc(10.5px * var(--lz)); } .lecture .readout dd{ font-size:calc(13px * var(--lz)); }
+
+/* controls that need a special shape in the slim bar */
+.lecture:not(.lec-all) .side .text-field{ display:flex; align-items:center; gap:8px; white-space:nowrap; } .lecture:not(.lec-all) .side .text-field > *{ margin:0; width:auto; font-size:inherit; }
+.lecture:not(.lec-all) .side .text-field > input{ width:9.5em; } .lecture:not(.lec-all) .side #eq{ width:22em; } .lecture:not(.lec-all) .side #msg{ width:15em; } .lecture:not(.lec-all) .side .lec-bare{ font-size:0; } .lecture:not(.lec-all) .side .lec-bare > *{ font-size:max(15px, var(--f)); }
+.lecture:not(.lec-all) .side .text-field:has(input:disabled){ display:none; }
+.lecture:not(.lec-all) .side .row{ gap:8px; } .lecture:not(.lec-all) .side input[type=number]{ font-size:inherit; width:4.6em; }
+.lecture:not(.lec-all) .waves,.lecture:not(.lec-all) .waves tbody{ display:flex; flex-wrap:wrap; gap:4px 18px; width:auto; font-size:max(15px, var(--f)); }
+.lecture:not(.lec-all) .waves tr{ display:flex; align-items:center; gap:8px; } .lecture:not(.lec-all) .waves tr:first-child,.lecture:not(.lec-all) .waves:not(.paths) td:nth-child(4){ display:none; }
+.lecture:not(.lec-all) .waves td{ width:auto; padding:0; white-space:nowrap; } .lecture:not(.lec-all) .waves .choice{ font-size:inherit; }
+.lecture:not(.lec-all) .waves input[type=number]{ width:3em; }
+.lecture:not(.lec-all) .waves td:nth-child(2)::after{ content:" V"; } .lecture:not(.lec-all) .waves td:nth-child(3)::after{ content:" Hz"; } .lecture:not(.lec-all) .paths td:nth-child(3)::after{ content:"\00b0"; }
+.lecture:not(.lec-all) .keypad{ grid-template-columns:repeat(16,minmax(34px,1fr)); flex:1 1 640px; max-width:1100px; } .lecture:not(.lec-all) .keypad .btn{ height:38px; }
+/* a table shown on its own */
+.lecture [data-lecture-table]{ display:none; } .lec-table .plots{ display:block; } .lec-table .plots > .panel{ display:none; } .lec-table .plots > [data-lecture-table]{ display:block; }
+.lec-table .compare,.lec-table .compare th{ font-size:calc(12px * var(--lz)); }
+
+/* bits of a frame (Error Detection and Correction) */
+.frame{ flex-direction:column; align-items:stretch; gap:12px; padding-top:12px; padding-bottom:14px; }
+.frame-row{ display:flex; align-items:flex-start; gap:10px; margin-top:6px; font-size:14px; } .frame-name{ flex:none; width:70px; padding-top:4px; color:var(--ink-2); }
+.frame-cells{ display:flex; flex-wrap:wrap; gap:4px; } .cell{ width:26px; height:30px; padding:0; display:grid; place-items:center; font:600 15px 'IBM Plex Sans',system-ui,sans-serif; color:var(--ink); background:#fff; border:1px solid var(--line-strong); border-radius:4px; }
+button.cell{ cursor:pointer; } button.cell:hover{ border-color:var(--accent); background:var(--accent-soft); }
+.cell.check-bit{ background:#fdf3dc; border-color:#d9b45c; } .cell.bad{ color:#fff; background:var(--warn); border-color:var(--warn); } .cell.good{ color:#fff; background:#1b7a43; border-color:#1b7a43; }
+.lecture .frame{ gap:4px; } .lecture .frame-row{ font-size:var(--f); margin-top:4px; } .lecture .frame-name{ width:6em; } .lecture .cell{ width:calc(20px * var(--lz)); height:calc(22px * var(--lz)); font-size:calc(12.5px * var(--lz)); }
+.users td:first-child{ width:56px; } .users td:nth-child(2) input{ width:100%; } .users td:nth-child(3){ width:70px; }
+.lecture:not(.lec-all) .users td:nth-child(2)::after{ content:none; } .lecture:not(.lec-all) .users td:nth-child(3)::after{ content:" V"; } .lecture:not(.lec-all) .users input[type=text]{ width:6em; font-size:inherit; }

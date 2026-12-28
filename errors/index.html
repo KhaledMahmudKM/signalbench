@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Error Detection and Correction | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Flip bits in a frame and see whether parity, a checksum, a CRC or a Hamming code finds or repairs the damage.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/errors/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="Error Detection and Correction | Signal Bench">
+<meta property="og:description" content="Flip bits in a frame and see whether parity, a checksum, a CRC or a Hamming code finds or repairs the damage.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/errors/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Error Detection and Correction",
+  "url": "https://khaledmahmudkm.github.io/signalbench/errors/",
+  "description": "Flip bits in a frame and see whether parity, a checksum, a CRC or a Hamming code finds or repairs the damage.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="wide" data-lecture="msg method poly one burst clear attack">
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>Error Detection and Correction</h1>
+      <p>Parity, checksum, CRC and Hamming code</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Message">
+        <h2>Message</h2>
+        <label class="text-field">Bits to send<input type="text" id="msg" data-k="msg" value="11010011101100" maxlength="32" spellcheck="false"></label>
+      </div>
+      <div class="panel" role="group" aria-label="Method">
+        <h2>Method</h2>
+        <label class="choice"><input type="radio" name="method" data-k="method" value="parity"> Parity bit</label>
+        <label class="choice"><input type="radio" name="method" data-k="method" value="sum"> Checksum (8-bit words)</label>
+        <label class="choice"><input type="radio" name="method" data-k="method" value="crc" checked> CRC</label>
+        <label class="text-field">CRC length<select id="poly" data-k="poly"><option value="crc3">CRC-3</option><option value="crc4">CRC-4</option><option value="crc8" selected>CRC-8</option><option value="crc16">CRC-16</option></select></label>
+        <label class="choice"><input type="radio" name="method" data-k="method" value="hamming"> Hamming (7,4)</label>
+      </div>
+      <div class="panel" role="group" aria-label="On the way">
+        <h2>On the way</h2>
+        <input type="hidden" id="flip" data-k="flip" value="">
+        <div class="btns" style="margin-top:8px"><button type="button" class="btn" id="one">Flip a bit</button><button type="button" class="btn" id="burst">Burst of 4</button></div>
+        <button type="button" class="btn wide" id="clear">Remove all errors</button>
+        <label class="choice"><input type="checkbox" id="attack" data-k="attack"> An attacker updates the check bits</label>
+        <p class="hint">You can also press any received bit to flip it.</p>
+      </div>
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div class="panel formula frame"><span id="live"></span><div id="cells"></div></div>
+      <div id="miss"></div>
+      <div id="rate"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Press one of the received bits. It turns red, and the CRC notices the damage. <a class="setup" href="#flip=4">Set this up</a></li>
+      <li>Switch to the parity bit and flip two bits. The number of 1s is still even, so the receiver accepts a wrong message. <a class="setup" href="#method=parity&amp;flip=4.7">Set this up</a></li>
+      <li>With the checksum, flip the same bit in two words, one from 1 to 0 and one from 0 to 1. The sum does not change, so nobody notices. <a class="setup" href="#method=sum&amp;msg=1101001110110010&amp;flip=1.9">Set this up</a></li>
+      <li>Try the same two errors with CRC-8. It finds them, because each position counts differently. <a class="setup" href="#msg=1101001110110010&amp;flip=1.9">Set this up</a></li>
+      <li>Press Burst of 4 several times with CRC-4. It is found every time: a CRC finds every burst that is not longer than its check bits. <a class="setup" href="#poly=crc4&amp;flip=5.6.7.8">Set this up</a></li>
+      <li>Compare CRC-3 with CRC-16 in the first graph. More check bits let far fewer damaged frames through. <a class="setup" href="#poly=crc3">Set this up</a></li>
+      <li>Switch to the Hamming code and flip one bit. The receiver finds its position and repairs it without asking for the frame again. <a class="setup" href="#method=hamming&amp;flip=4">Set this up</a></li>
+      <li>Flip two bits in the same block of 7. The repair now changes a third bit, and the result is wrong. Spread the two errors over two blocks, and both are repaired. <a class="setup" href="#method=hamming&amp;flip=2.4">Set this up</a></li>
+      <li>Let an attacker change the message and update the check bits. The CRC accepts it. Error detection protects against accidents, not against people. <a class="setup" href="#flip=4&amp;attack=1">Set this up</a></li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Parity bit</h3>
+        <div class="tex big">p = d_1 \oplus d_2 \oplus \cdots \oplus d_m</div>
+        <p><span class="tex">\oplus</span> is XOR: 1 when the two bits differ. The frame then always holds an even number of 1s.</p>
+      </div>
+      <div>
+        <h3>Checksum</h3>
+        <div class="tex big">c = \overline{w_1 \boxplus w_2 \boxplus \cdots}</div>
+        <p>The 8-bit words are added, and a carry out is added back at the right. The line means that all bits are inverted. IP, TCP and UDP do the same with 16-bit words.</p>
+      </div>
+      <div>
+        <h3>CRC</h3>
+        <div class="tex big">R(x) = x^r M(x) \bmod G(x)</div>
+        <p>The message bits are the coefficients of <span class="tex">M(x)</span>. The remainder <span class="tex">R(x)</span> after dividing by <span class="tex">G(x)</span> gives the <span class="tex">r</span> check bits. The receiver divides again and expects 0.</p>
+      </div>
+      <div>
+        <h3>What a CRC misses</h3>
+        <div class="tex big">P(\text{missed}) \approx 2^{-r}</div>
+        <p>For heavy random damage. A CRC always finds any burst of up to <span class="tex">r</span> bits in a row.</p>
+      </div>
+      <div>
+        <h3>Hamming (7,4)</h3>
+        <div class="tex big">s = s_1 + 2 s_2 + 4 s_4</div>
+        <p>Each block of 7 holds 4 data bits and check bits at positions 1, 2 and 4. The three repeated checks <span class="tex">s_1, s_2, s_4</span> give the position of a single flipped bit, or 0 if all is well.</p>
+      </div>
+      <div>
+        <h3>Hamming distance</h3>
+        <div class="tex big">d_\text{min} \ge e + 1 \qquad d_\text{min} \ge 2t + 1</div>
+        <p>To find <span class="tex">e</span> errors or to repair <span class="tex">t</span> errors. Hamming (7,4) has <span class="tex">d_\text{min} = 3</span>, so <span class="tex">t = 1</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/lecture.js"></script>
+</body>
+</html>

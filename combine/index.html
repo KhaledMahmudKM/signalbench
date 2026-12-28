@@ -43,7 +43,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../assets/app.css">
 </head>
-<body>
+<body data-lecture="waves listen">
 <div class="inner">
 
   <header class="page-header">
@@ -58,7 +58,7 @@
     <form class="side" id="controls" autocomplete="off">
       <div class="panel" role="group" aria-label="Waves">
         <h2>Waves</h2>
-        <table class="waves">
+        <table class="waves" id="waves">
           <tr><th>Use</th><th>Ampl (V)</th><th>Freq (Hz)</th><th>Phase (&deg;)</th></tr>
           <tr>
             <td><label class="choice"><input type="checkbox" id="on1" data-k="on1" checked><i style="background:#7a4fd6"></i>S1</label></td>
@@ -187,5 +187,6 @@
 <script src="app.js"></script>
 <script src="quiz.js"></script>
 <script src="../assets/quiz.js"></script>
+<script src="../assets/lecture.js"></script>
 </body>
 </html>

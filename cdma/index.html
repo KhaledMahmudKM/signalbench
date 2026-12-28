@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CDMA | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Let four users send at the same time on one frequency, and pull out one of them with its code.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/cdma/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="CDMA | Signal Bench">
+<meta property="og:description" content="Let four users send at the same time on one frequency, and pull out one of them with its code.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/cdma/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CDMA",
+  "url": "https://khaledmahmudkm.github.io/signalbench/cdma/",
+  "description": "Let four users send at the same time on one frequency, and pull out one of them with its code.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="wide" data-lecture="waves code late rx">
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>CDMA</h1>
+      <p>Many users on one frequency at the same time</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Users">
+        <h2>Users</h2>
+        <table class="waves users" id="waves">
+          <tr><th>User</th><th>Bits</th><th>Ampl (V)</th></tr>
+          <tr>
+            <td><label class="choice"><input type="checkbox" id="on1" data-k="on1" checked><i style="background:#0a5fb4"></i>1</label></td>
+            <td><input type="text" id="b1" data-k="b1" value="1011" maxlength="16" spellcheck="false" aria-label="User 1 bits"></td>
+            <td><input type="number" id="a1" data-k="a1" value="1" min="0" max="20" step="0.5" aria-label="User 1 amplitude"></td>
+          </tr>
+          <tr>
+            <td><label class="choice"><input type="checkbox" id="on2" data-k="on2" checked><i style="background:#c93677"></i>2</label></td>
+            <td><input type="text" id="b2" data-k="b2" value="1100" maxlength="16" spellcheck="false" aria-label="User 2 bits"></td>
+            <td><input type="number" id="a2" data-k="a2" value="1" min="0" max="20" step="0.5" aria-label="User 2 amplitude"></td>
+          </tr>
+          <tr>
+            <td><label class="choice"><input type="checkbox" id="on3" data-k="on3" checked><i style="background:#00896f"></i>3</label></td>
+            <td><input type="text" id="b3" data-k="b3" value="0110" maxlength="16" spellcheck="false" aria-label="User 3 bits"></td>
+            <td><input type="number" id="a3" data-k="a3" value="1" min="0" max="20" step="0.5" aria-label="User 3 amplitude"></td>
+          </tr>
+          <tr>
+            <td><label class="choice"><input type="checkbox" id="on4" data-k="on4"><i style="background:#b37a00"></i>4</label></td>
+            <td><input type="text" id="b4" data-k="b4" value="1001" maxlength="16" spellcheck="false" aria-label="User 4 bits"></td>
+            <td><input type="number" id="a4" data-k="a4" value="1" min="0" max="20" step="0.5" aria-label="User 4 amplitude"></td>
+          </tr>
+        </table>
+      </div>
+      <div class="panel" role="group" aria-label="Codes">
+        <h2>Codes</h2>
+        <label class="text-field">Type of code<select id="code" data-k="code"><option value="walsh">Walsh codes (orthogonal)</option><option value="random">Random codes</option></select></label>
+        <label class="text-field">Chips per bit<select id="len" data-k="len"><option value="8">8</option><option value="16">16</option><option value="32">32</option></select></label>
+        <div class="slider" id="lateRow"><label for="late">Other users arrive late by</label><output id="lateOut" for="late"></output><input type="range" id="late" data-k="late" data-unit=" chips" value="0" min="0" max="4" step="1"></div>
+      </div>
+      <div class="panel" role="group" aria-label="Receiver">
+        <h2>Receiver</h2>
+        <label class="choice"><input type="radio" name="rx" data-k="rx" value="0" checked> Listen to user 1</label>
+        <label class="choice"><input type="radio" name="rx" data-k="rx" value="1"> Listen to user 2</label>
+        <label class="choice"><input type="radio" name="rx" data-k="rx" value="2"> Listen to user 3</label>
+        <label class="choice"><input type="radio" name="rx" data-k="rx" value="3"> Listen to user 4</label>
+        <div class="slider" id="noiseRow"><label for="noise">Noise</label><output id="noiseOut" for="noise"></output><input type="range" id="noise" data-k="noise" data-unit=" V" value="0.3" min="0" max="5" step="0.1"></div>
+        <button type="button" class="btn wide" id="again">New noise</button>
+      </div>
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div class="panel formula"><span id="live"></span></div>
+      <div id="users"></div>
+      <div id="sum"></div>
+      <div id="out"></div>
+      <div id="leak"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Look at the sum on the air. Nobody could read a single user from it. After multiplying by the code of user 1, the average over each bit gives 1011.</li>
+      <li>Listen to user 2 and then user 3. The signal on the air does not change, only the code in the receiver. <a class="setup" href="#rx=1">Set this up</a></li>
+      <li>Listen to user 4, who is not sending. With no noise, the bit averages are exactly zero, so the bits it reads mean nothing. <a class="setup" href="#rx=3&amp;noise=0">Set this up</a></li>
+      <li>Raise user 2 to 10 V. With Walsh codes and perfect timing, user 1 is still read without errors. <a class="setup" href="#a2=10">Set this up</a></li>
+      <li>Keep that and delay the other users by one chip. The codes are no longer orthogonal, and the strong user drowns user 1. This is the near-far problem. <a class="setup" href="#a2=10&amp;late=1">Set this up</a></li>
+      <li>Lower user 2 to 1 V with the same delay. Now user 1 is read correctly again. This is why phones in a CDMA network change their power many times each second. <a class="setup" href="#late=1">Set this up</a></li>
+      <li>Switch to random codes. Each user now adds some interference, even with perfect timing. <a class="setup" href="#code=random&amp;on4=1">Set this up</a></li>
+      <li>Use random codes with 32 chips per bit. The interference is smaller, but the signal needs four times the bandwidth. <a class="setup" href="#code=random&amp;on4=1&amp;len=32">Set this up</a></li>
+      <li>Raise the noise to 1.5 V, more than any single user, and use 32 chips per bit. Averaging over the code still finds the bits. <a class="setup" href="#noise=1.5&amp;len=32">Set this up</a></li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>What is sent</h3>
+        <div class="tex big">s_k[n] = A_k\, b_k\, c_k[n] \qquad b_k, c_k[n] = \pm 1</div>
+        <p>User <span class="tex">k</span> multiplies each bit <span class="tex">b_k</span> by its own code <span class="tex">c_k</span>. A 1 is sent as <span class="tex">+1</span> and a 0 as <span class="tex">-1</span>.</p>
+      </div>
+      <div>
+        <h3>On the air</h3>
+        <div class="tex big">r[n] = \sum_k s_k[n] + w[n]</div>
+        <p>All users add up, together with the noise <span class="tex">w</span>.</p>
+      </div>
+      <div>
+        <h3>Receiver</h3>
+        <div class="tex big">\hat b_k = \operatorname{sign}\!\left(\frac{1}{L}\sum_{n=1}^{L} r[n]\,c_k[n]\right)</div>
+        <p>Multiply by the code of the wanted user and average over the <span class="tex">L</span> chips of a bit.</p>
+      </div>
+      <div>
+        <h3>Orthogonal codes</h3>
+        <div class="tex big">\sum_{n=1}^{L} c_j[n]\,c_k[n] = 0 \quad (j \ne k)</div>
+        <p>True for Walsh codes, but only when all users start at the same moment.</p>
+      </div>
+      <div>
+        <h3>Random codes</h3>
+        <div class="tex big">\text{interference} \approx \frac{A_j}{\sqrt{L}}</div>
+        <p>The typical level that user <span class="tex">j</span> adds to the average. Longer codes separate users better.</p>
+      </div>
+      <div>
+        <h3>Processing gain</h3>
+        <div class="tex big">G = L \qquad G_\text{dB} = 10\log_{10} L</div>
+        <p>How much averaging over the code improves the signal compared with noise.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/lecture.js"></script>
+</body>
+</html>

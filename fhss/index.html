@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frequency Hopping | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Jump between channels with a shared key, and see how hopping copes with interference, jammers and listeners.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/fhss/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="Frequency Hopping | Signal Bench">
+<meta property="og:description" content="Jump between channels with a shared key, and see how hopping copes with interference, jammers and listeners.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/fhss/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Frequency Hopping",
+  "url": "https://khaledmahmudkm.github.io/signalbench/fhss/",
+  "description": "Jump between channels with a shared key, and see how hopping copes with interference, jammers and listeners.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="wide" data-lecture="jam width other adapt rx">
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>Frequency Hopping</h1>
+      <p>A new channel for every packet</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Hopping">
+        <h2>Hopping</h2>
+        <label class="text-field">Number of channels<select id="ch" data-k="ch"><option value="16">16</option><option value="40" selected>40</option><option value="79">79</option></select></label>
+        <div class="slider" id="keyRow"><label for="key">Shared key</label><output id="keyOut" for="key"></output><input type="range" id="key" data-k="key" data-unit="" value="7" min="1" max="99" step="1"></div>
+        <div class="slider" id="rateRow"><label for="rate">Hops per second</label><output id="rateOut" for="rate"></output><input type="range" id="rate" data-k="rate" data-unit="" value="1600" min="50" max="3200" step="50"></div>
+        <label class="choice"><input type="checkbox" id="adapt" data-k="adapt"> Avoid channels where packets were lost</label>
+      </div>
+      <div class="panel" role="group" aria-label="Interference">
+        <h2>Interference</h2>
+        <label class="text-field">Other signal<select id="jam" data-k="jam"><option value="none">None</option><option value="band" selected>Fixed band, such as Wi-Fi</option><option value="sweep">Sweeping jammer</option><option value="random">Jammer on random channels</option></select></label>
+        <div class="slider" id="widthRow"><label for="width">Its width (channels)</label><output id="widthOut" for="width"></output><input type="range" id="width" data-k="width" data-unit="" value="10" min="1" max="79" step="1"></div>
+        <div class="slider" id="otherRow"><label for="other">Other hopping devices</label><output id="otherOut" for="other"></output><input type="range" id="other" data-k="other" data-unit="" value="0" min="0" max="30" step="1"></div>
+      </div>
+      <div class="panel" role="group" aria-label="Receiver">
+        <h2>Receiver</h2>
+        <label class="text-field">Receiver uses<select id="rx" data-k="rx"><option value="same">The same key</option><option value="wrong">A wrong key</option><option value="one">One fixed channel</option></select></label>
+      </div>
+      <div class="panel" role="group" aria-label="Display">
+        <h2>Display</h2>
+        <div class="slider" id="fromRow"><label for="from">Show from hop</label><output id="fromOut" for="from"></output><input type="range" id="from" data-k="from" data-unit="" value="0" min="0" max="3900" step="100"></div>
+      </div>
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div class="panel formula"><span id="live"></span></div>
+      <div id="map" style="grid-column:1/-1"></div>
+      <div id="loss"></div>
+      <div id="use"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Look at the map. A quarter of the channels is busy, so about a quarter of the packets is lost. A radio that stayed inside that band would lose everything.</li>
+      <li>Turn on the option to avoid channels. Each lost packet removes a channel, and after about 100 hops the losses are gone. Bluetooth does this next to Wi-Fi. <a class="setup" href="#adapt=1">Set this up</a></li>
+      <li>Keep avoiding channels, but switch to the sweeping jammer. The busy channels keep moving, so what was learned is soon out of date and the losses stay. <a class="setup" href="#adapt=1&amp;jam=sweep">Set this up</a></li>
+      <li>Remove the interference and give the receiver a wrong key. It hears only about 1 packet in 40. <a class="setup" href="#jam=none&amp;rx=wrong">Set this up</a></li>
+      <li>Let the receiver stay on one channel instead. It also gets about 1 in 40: the packets that land there by chance. <a class="setup" href="#jam=none&amp;rx=one">Set this up</a></li>
+      <li>Add 10 other hopping devices and no jammer. Clashes are random and short, and about 22% of the packets are lost. <a class="setup" href="#jam=none&amp;other=10">Set this up</a></li>
+      <li>Use 79 channels with the same 10 devices. The losses fall to about 12%, because there is more room. <a class="setup" href="#jam=none&amp;other=10&amp;ch=79">Set this up</a></li>
+      <li>Raise the width of the band to 30 of 40 channels and avoid busy channels. Ten channels are enough to get through, but only just. <a class="setup" href="#width=30&amp;adapt=1">Set this up</a></li>
+      <li>Change the shared key. The pattern of channels is completely different, but the losses stay about the same. <a class="setup" href="#key=8">Set this up</a></li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Next channel</h3>
+        <div class="tex big">c_t = f(\text{key}, t)</div>
+        <p>Both sides calculate the channel of hop <span class="tex">t</span> from the same key and the same clock. Here <span class="tex">f</span> is a simple random number generator.</p>
+      </div>
+      <div>
+        <h3>Fixed or random interference</h3>
+        <div class="tex big">P(\text{lost}) = \frac{w}{N}</div>
+        <p><span class="tex">w</span> of the <span class="tex">N</span> channels are busy, and each hop lands on any channel with equal chance.</p>
+      </div>
+      <div>
+        <h3>Other hopping devices</h3>
+        <div class="tex big">P(\text{lost}) = 1 - \left(1 - \frac{1}{N}\right)^{m}</div>
+        <p><span class="tex">m</span> devices each pick a channel at random, at the same moment as you.</p>
+      </div>
+      <div>
+        <h3>Listening without the key</h3>
+        <div class="tex big">P(\text{received}) = \frac{1}{N}</div>
+        <p>On one fixed channel, or with a wrong key.</p>
+      </div>
+      <div>
+        <h3>Time on a channel</h3>
+        <div class="tex big">T_\text{hop} = \frac{1}{R_\text{hop}}</div>
+        <p>Bluetooth Classic makes <span class="tex">R_\text{hop} = 1600</span> hops per second, so it stays 0.625 ms on a channel.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/lecture.js"></script>
+</body>
+</html>

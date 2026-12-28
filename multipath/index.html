@@ -43,7 +43,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../assets/app.css">
 </head>
-<body>
+<body data-lecture="waves">
 <div class="inner">
 
   <header class="page-header">
@@ -58,7 +58,7 @@
     <form class="side" id="controls" autocomplete="off">
       <div class="panel" role="group" aria-label="Paths">
         <h2>Paths</h2>
-        <table class="waves paths">
+        <table class="waves paths" id="waves">
           <tr><th>Path</th><th>Ampl (V)</th><th>Delay (&deg;)</th></tr>
           <tr>
             <td><label class="choice"><input type="checkbox" id="on1" data-k="on1" checked><i style="background:#00896f"></i>s1 (LOS)</label></td>
@@ -167,5 +167,6 @@
 <script src="app.js"></script>
 <script src="quiz.js"></script>
 <script src="../assets/quiz.js"></script>
+<script src="../assets/lecture.js"></script>
 </body>
 </html>

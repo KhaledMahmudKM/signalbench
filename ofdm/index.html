@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OFDM | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Send data on 64 subcarriers at once, add an echo, and see how the cyclic prefix and the equalizer protect it.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/ofdm/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="OFDM | Signal Bench">
+<meta property="og:description" content="Send data on 64 subcarriers at once, add an echo, and see how the cyclic prefix and the equalizer protect it.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/ofdm/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "OFDM",
+  "url": "https://khaledmahmudkm.github.io/signalbench/ofdm/",
+  "description": "Send data on 64 subcarriers at once, add an echo, and see how the cyclic prefix and the equalizer protect it.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="wide" data-lecture="mod cp delay echo snr fix">
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>OFDM</h1>
+      <p>Many slow subcarriers instead of one fast carrier</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Signal">
+        <h2>Signal</h2>
+        <label class="choice"><input type="radio" name="mod" data-k="mod" value="qpsk"> QPSK (2 bits per symbol)</label>
+        <label class="choice"><input type="radio" name="mod" data-k="mod" value="qam16" checked> 16-QAM (4 bits)</label>
+        <label class="choice"><input type="radio" name="mod" data-k="mod" value="qam64"> 64-QAM (6 bits)</label>
+        <div class="slider" id="dfRow"><label for="df">Subcarrier spacing</label><output id="dfOut" for="df"></output><input type="range" id="df" data-k="df" data-unit=" kHz" value="15" min="15" max="300" step="15"></div>
+        <div class="slider" id="cpRow"><label for="cp">Cyclic prefix (% of symbol)</label><output id="cpOut" for="cp"></output><input type="range" id="cp" data-k="cp" data-unit="%" value="7" min="0" max="25" step="1"></div>
+      </div>
+      <div class="panel" role="group" aria-label="Channel">
+        <h2>Channel</h2>
+        <div class="slider" id="delayRow"><label for="delay">Echo delay</label><output id="delayOut" for="delay"></output><input type="range" id="delay" data-k="delay" data-unit=" µs" value="3" min="0" max="20" step="0.1"></div>
+        <div class="slider" id="echoRow"><label for="echo">Echo strength</label><output id="echoOut" for="echo"></output><input type="range" id="echo" data-k="echo" data-unit="%" value="60" min="0" max="95" step="5"></div>
+        <div class="slider" id="snrRow"><label for="snr">Signal-to-noise ratio</label><output id="snrOut" for="snr"></output><input type="range" id="snr" data-k="snr" data-unit=" dB" value="28" min="5" max="40" step="1"></div>
+      </div>
+      <div class="panel" role="group" aria-label="Receiver">
+        <h2>Receiver</h2>
+        <label class="choice"><input type="checkbox" id="fix" data-k="fix" checked> Equalizer (undo the channel)</label>
+        <p class="hint">The equalizer divides each subcarrier by the channel gain at its frequency.</p>
+      </div>
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div class="panel formula"><span id="live"></span></div>
+      <div id="con"></div>
+      <div id="chan"></div>
+      <div id="sub"></div>
+      <div id="time"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Look at the spectra of the subcarriers. They overlap, yet at each black point only one of them is not zero. This is what orthogonal means.</li>
+      <li>Look at the channel graph. The echo makes some subcarriers stronger and others weaker. A single fast carrier would be distorted, but here each subcarrier just gets its own gain.</li>
+      <li>Turn the equalizer off. The points are turned and scaled differently on each subcarrier, so the constellation falls apart. <a class="setup" href="#fix=0">Set this up</a></li>
+      <li>Raise the echo delay to 10 µs, longer than the cyclic prefix. Each symbol now runs into the next one, and even the equalizer cannot help. <a class="setup" href="#delay=10">Set this up</a></li>
+      <li>Keep that echo and raise the cyclic prefix to 16%. The constellation is clean again, but the bit rate is lower. <a class="setup" href="#delay=10&amp;cp=16">Set this up</a></li>
+      <li>Set the spacing to 300 kHz, close to Wi-Fi. The symbols are 20 times shorter, so a 3 µs echo now covers almost a whole symbol. Wi-Fi works indoors, where echoes are much shorter. <a class="setup" href="#df=300&amp;cp=25">Set this up</a></li>
+      <li>With the same Wi-Fi spacing, set the echo delay to 0.3 µs, about 90 m of extra path. The cyclic prefix covers it again. <a class="setup" href="#df=300&amp;cp=25&amp;delay=0.3">Set this up</a></li>
+      <li>Raise the echo strength to 95%. Some subcarriers nearly vanish, and the equalizer amplifies their noise, so errors appear there. Real systems spread error-correcting codes over all subcarriers. <a class="setup" href="#echo=95">Set this up</a></li>
+      <li>Switch to 64-QAM. The bit rate rises by half, but the faded subcarriers now make errors. Real systems use 64-QAM only when the signal is good enough. <a class="setup" href="#mod=qam64">Set this up</a></li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Subcarrier spacing</h3>
+        <div class="tex big">\Delta f = \frac{1}{T}</div>
+        <p><span class="tex">T</span> is the useful symbol time. At this spacing every subcarrier is zero where the others peak, so they do not disturb each other.</p>
+      </div>
+      <div>
+        <h3>OFDM symbol</h3>
+        <div class="tex big">x(t) = \sum_{n=0}^{N-1} X_n\, e^{\,j 2\pi n \Delta f\, t}</div>
+        <p><span class="tex">X_n</span> is the QPSK or QAM point on subcarrier <span class="tex">n</span>. The sender computes this with an inverse FFT.</p>
+      </div>
+      <div>
+        <h3>Cyclic prefix</h3>
+        <div class="tex big">T_\text{total} = T + T_\text{CP} \qquad \tau \le T_\text{CP}</div>
+        <p>The end of the symbol is copied to its front. An echo with delay <span class="tex">\tau</span> is harmless as long as it is shorter than the prefix.</p>
+      </div>
+      <div>
+        <h3>Channel with one echo</h3>
+        <div class="tex big">H_n = 1 + a\,e^{\,j(\varphi - 2\pi n \Delta f\, \tau)}</div>
+        <p><span class="tex">a</span> is the echo strength and <span class="tex">\varphi</span> its phase, fixed at 0.8 rad here. Where the echo arrives upside down, the subcarrier fades.</p>
+      </div>
+      <div>
+        <h3>Equalizer</h3>
+        <div class="tex big">\hat X_n = \frac{Y_n}{H_n}</div>
+        <p>One division per subcarrier. It also makes the noise larger on faded subcarriers. Here the receiver knows the channel exactly.</p>
+      </div>
+      <div>
+        <h3>Bit rate</h3>
+        <div class="tex big">R_b = \frac{N \log_2 M}{T + T_\text{CP}}</div>
+        <p><span class="tex">N = 64</span> subcarriers with <span class="tex">\log_2 M</span> bits each. Real systems use some subcarriers for other purposes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/lecture.js"></script>
+</body>
+</html>

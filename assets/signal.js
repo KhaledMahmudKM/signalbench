@@ -201,5 +201,5 @@ SB.signal = (function () {
     return { t: t, y: y };
   }
 
-  return { dft: dft, spectrum: spectrum, twoSided: twoSided, smooth: smooth, thin: thin, random: random, gaussian: gaussian, butter: butter, gain: gain, filter: filter, stft: stft, sample: sample };
+  return { fft: fft2, dft: dft, spectrum: spectrum, twoSided: twoSided, smooth: smooth, thin: thin, random: random, gaussian: gaussian, butter: butter, gain: gain, filter: filter, stft: stft, sample: sample };
 })();

@@ -5,6 +5,7 @@
 // Series types: "line", "stem", "dots" (in order of x) and "scatter" (any order).
 // Also: logX / logY (give log10 of the values), labels: [{ x, y, text }],
 //       heat: { image, x0, x1, y0, y1, at(x, y), lo, hi, unit, csv() } for a spectrogram,
+//       xTicks / yTicks: [{ at, text }] for names instead of numbers,
 //       and square: true in the options for equal scales on both axes.
 window.SB = window.SB || {};
 
@@ -22,7 +23,7 @@ SB.Plot = (function () {
     var a = Math.abs(v);
     return String(+v.toFixed(a >= 1000 ? 1 : a >= 100 ? 2 : a >= 1 ? 3 : 4));
   }
-  function short(v) { return v >= 1000 ? fmt(+(v / 1000).toPrecision(3)) + "k" : fmt(+v.toPrecision(3)); }
+  function short(v) { return v < 0.00099 ? power10(Math.log10(v)) : v >= 1000 ? fmt(+(v / 1000).toPrecision(3)) + "k" : fmt(+v.toPrecision(3)); }
   function power10(v) { return v === 0 ? "1" : "10" + String(Math.round(v)).replace(/./g, function (c) { return c === "-" ? "\u207B" : "\u2070\u00B9\u00B2\u00B3\u2074\u2075\u2076\u2077\u2078\u2079"[c]; }); }
   // one hue from white (0) to dark blue (1), for heat maps
   var HEAT = [[255, 255, 255], [198, 221, 243], [92, 152, 212], [10, 95, 180], [5, 34, 74]];
@@ -100,7 +101,7 @@ SB.Plot = (function () {
   function Plot(id, opts) {
     var self = this, root = document.getElementById(id);
     this.o = opts; this.spec = null; this.hover = null;
-    root.className = "scope-block";
+    root.className = "scope-block" + (opts.polar || opts.square ? " round" : "");
     root.innerHTML =
       '<div class="scope-label"><span></span><div class="tools"><button type="button" class="mini-btn">Copy</button><button type="button" class="mini-btn">PNG</button><button type="button" class="mini-btn">SVG</button><button type="button" class="mini-btn">CSV</button></div></div>' +
       '<div class="legend"></div>' +
@@ -153,7 +154,7 @@ SB.Plot = (function () {
   // Draw axes and series into any canvas context (screen or saved image).
   Plot.prototype.render = function (c, W, H, hx, tip) {
     var sp = this.spec;
-    var L = 64, R = sp.heat ? 78 : 20, T = 12, B = 38, x0 = sp.x[0], x1 = sp.x[1], y0 = sp.y[0], y1 = sp.y[1];
+    var L = 64, R = sp.heat ? 78 : 20, T = 12, bare = tip && tip.closest(".lec-stacked"), B = bare ? 22 : 38, x0 = sp.x[0], x1 = sp.x[1], y0 = sp.y[0], y1 = sp.y[1];
     if (this.o.square) { var room = W - L - R - Math.min(W - L - R, H - T - B); if (room > 0) { L += room / 2; R += room / 2; } else B = H - T - (W - L - R); }
     function X(v) { return L + (v - x0) / (x1 - x0) * (W - L - R); }
     function Y(v) { return H - B - (v - y0) / (y1 - y0) * (H - T - B); }
@@ -169,22 +170,30 @@ SB.Plot = (function () {
       for (var d = Math.floor(x0); d <= x1; d++) for (var m = 1; m < 10; m++) {
         v = d + Math.log10(m); if (v < x0 - 1e-9 || v > x1 + 1e-9) continue;
         c.strokeStyle = GRID; c.beginPath(); c.moveTo(X(v), T); c.lineTo(X(v), H - B); c.stroke();
-        if (m === 1 || (wide && (m === 2 || m === 5))) c.fillText(short(Math.pow(10, v)), X(v), H - B + 5);
+        if (m === 1 || (wide && d >= -3 && (m === 2 || m === 5))) c.fillText(short(Math.pow(10, v)), X(v), H - B + 5);
       }
-    } else for (v = Math.ceil(x0 / s - 1e-9) * s; v <= x1 + s * 1e-6; v += s) {
+    } else if (sp.xTicks) sp.xTicks.forEach(function (t) {      // names instead of numbers
+      c.strokeStyle = GRID; c.beginPath(); c.moveTo(X(t.at), T); c.lineTo(X(t.at), H - B); c.stroke();
+      t.text.split("\n").forEach(function (line, i) { c.fillText(line, X(t.at), H - B + 5 + 14 * i); });
+    }); else for (v = Math.ceil(x0 / s - 1e-9) * s; v <= x1 + s * 1e-6; v += s) {
       c.strokeStyle = grid; c.beginPath(); c.moveTo(X(v), T); c.lineTo(X(v), H - B); c.stroke();
       c.fillText(fmt(v), X(v), H - B + 5);
     }
-    s = sp.logY ? 1 : niceStep(y1 - y0, H / 48);
+    s = sp.logY ? Math.ceil(15 * (y1 - y0) / (H - T - B)) : niceStep(y1 - y0, H / 48);
     c.textAlign = "right"; c.textBaseline = "middle";
-    for (v = Math.ceil(y0 / s - 1e-9) * s; v <= y1 + s * 1e-6; v += s) {
+    if (sp.yTicks) sp.yTicks.forEach(function (t) {
+      c.strokeStyle = GRID; c.beginPath(); c.moveTo(L, Y(t.at)); c.lineTo(W - R, Y(t.at)); c.stroke(); c.fillText(t.text, L - 6, Y(t.at));
+    }); else for (v = Math.ceil(y0 / s - 1e-9) * s; v <= y1 + s * 1e-6; v += s) {
       c.strokeStyle = Math.abs(v) < s * 1e-6 && !sp.logY ? AXIS : grid;
       c.beginPath(); c.moveTo(L, Y(v)); c.lineTo(W - R, Y(v)); c.stroke();
       c.fillText(sp.logY ? power10(v) : fmt(v), L - 6, Y(v));
     }
-    c.textAlign = "center"; c.textBaseline = "bottom"; c.fillText(this.o.xLabel, (L + W - R) / 2, H - B + 35);
-    c.save(); c.translate(L - 54, (T + H - B) / 2); c.rotate(-Math.PI / 2); c.textBaseline = "middle";
-    c.fillText(sp.yLabel || this.o.yLabel, 0, 0); c.restore();
+    c.textAlign = "center"; c.textBaseline = "bottom"; if (!bare) c.fillText(this.o.xLabel, (L + W - R) / 2, H - B + 35);
+    // on a short graph, slide or shrink the vertical label so that it is not cut off
+    var yText = sp.yLabel || this.o.yLabel, yw = c.measureText(yText).width, fit = Math.min(1, (H - 4) / yw), half = yw * fit / 2 + 2;
+    c.save(); c.translate(L - 54, Math.max(half, Math.min(H - half, (T + H - B) / 2))); c.rotate(-Math.PI / 2); c.textBaseline = "middle";
+    if (fit < 1) c.font = (12 * fit).toFixed(1) + "px " + FONT;
+    c.fillText(yText, 0, 0); c.restore();
 
     // marks: { step, text: [...] } labels each bit or symbol along the top
     if (sp.marks) {
@@ -250,7 +259,7 @@ SB.Plot = (function () {
     c.beginPath(); c.moveTo(X(at), T); c.lineTo(X(at), H - B); c.stroke();
     tip.textContent = "";
     function row(t, col) { var e = document.createElement("div"); if (col) { var k = document.createElement("i"); k.style.background = col; e.appendChild(k); } e.appendChild(document.createTextNode(t)); tip.appendChild(e); }
-    row(fmt(sp.logX ? Math.pow(10, at) : at) + " " + (this.o.xUnit || ""));
+    row(sp.xTicks ? (sp.xTicks.filter(function (t) { return Math.abs(t.at - at) < 1e-6; })[0] || { text: "" }).text.replace("\n", " ") : fmt(sp.logX ? Math.pow(10, at) : at) + " " + (this.o.xUnit || ""));
     var unit = sp.yUnit || this.o.yUnit || "";
     sp.series.slice(0, 7).forEach(function (q) {
       if (!q.x.length || q.noTip) return;
@@ -331,7 +340,10 @@ SB.Plot = (function () {
   Plot.prototype.image = function () {
     var o = document.createElement("canvas"), k = 3;
     this.page(function (w, h) { o.width = w * k; o.height = h * k; var c = o.getContext("2d"); c.scale(k, k); return c; });
-    return new Promise(function (ok, no) { o.toBlob(function (b) { b ? ok(b) : no(new Error("no image")); }, "image/png"); });
+    // not toBlob: Chrome can put that off until the page is touched again
+    var raw = atob(o.toDataURL("image/png").split(",")[1]), bytes = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    return Promise.resolve(new Blob([bytes], { type: "image/png" }));
   };
   function save(blob, title, ext) {
     var a = document.createElement("a");

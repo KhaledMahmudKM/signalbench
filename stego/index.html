@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hidden Data in Audio | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Hide a message in the lowest bits of a sound, listen for the difference, and see how it can be found or destroyed.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/stego/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="Hidden Data in Audio | Signal Bench">
+<meta property="og:description" content="Hide a message in the lowest bits of a sound, listen for the difference, and see how it can be found or destroyed.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/stego/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Hidden Data in Audio",
+  "url": "https://khaledmahmudkm.github.io/signalbench/stego/",
+  "description": "Hide a message in the lowest bits of a sound, listen for the difference, and see how it can be found or destroyed.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="wide" data-lecture="txt! cover low harm playIn">
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>Hidden Data in Audio</h1>
+      <p>A secret message in the lowest bits</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Message and sound">
+        <h2>Message and sound</h2>
+        <label class="text-field">Message to hide<input type="text" id="txt" data-k="txt" value="Meet me at 10" maxlength="500" spellcheck="false"></label>
+        <label class="text-field">Sound<select id="cover" data-k="cover"><option value="notes">Four notes with silence</option><option value="tone">440 Hz tone</option><option value="noise">Noise</option><option value="file">Audio file</option></select></label>
+        <button type="button" class="btn wide" id="open">Open audio file</button>
+        <input type="file" id="file" accept="audio/*" hidden>
+      </div>
+      <div class="panel" role="group" aria-label="Hiding">
+        <h2>Hiding</h2>
+        <div class="slider" id="lowRow"><label for="low">Low bits used per sample</label><output id="lowOut" for="low"></output><input type="range" id="low" data-k="low" data-unit="" value="1" min="1" max="8" step="1"></div>
+        <label class="choice"><input type="checkbox" id="fill" data-k="fill" checked> Repeat the message to fill the sound</label>
+      </div>
+      <div class="panel" role="group" aria-label="On the way">
+        <h2>On the way</h2>
+        <label class="text-field">What happens to the sound<select id="harm" data-k="harm"><option value="none">Nothing</option><option value="volume">Volume lowered by 1 dB</option><option value="noise">Noise of about 1 step added</option><option value="lowpass">Low-pass filter at 6 kHz</option><option value="eight">Saved with 8 bits per sample</option></select></label>
+      </div>
+      <div class="panel" role="group" aria-label="Listen">
+        <h2>Listen</h2>
+        <div class="btns" style="margin-top:8px"><button type="button" class="btn" id="playIn">Original</button><button type="button" class="btn" id="playOut">Received</button></div>
+        <button type="button" class="btn wide" id="playDiff">Hidden data only, louder</button>
+        <p class="hint">Start with the volume low.</p>
+      </div>
+      <div class="panel" role="group" aria-label="Files">
+        <h2>Files</h2>
+        <button type="button" class="btn wide" id="save">Save sound as WAV</button>
+        <button type="button" class="btn wide" id="reveal">Find a message in a WAV file</button>
+        <input type="file" id="wavIn" accept=".wav,audio/wav" hidden>
+        <p class="hint">Send a saved file to a friend, who can open it here. Nothing is uploaded.</p>
+      </div>
+      <div class="panel" role="group" aria-label="Display">
+        <h2>Display</h2>
+        <div class="slider" id="startRow"><label for="start">Part shown</label><output id="startOut" for="start"></output><input type="range" id="start" data-k="start" data-unit="%" value="2" min="0" max="99" step="1"></div>
+      </div>
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div class="panel formula"><span id="live"></span></div>
+      <div id="time"></div>
+      <div id="diff"></div>
+      <div id="freq"></div>
+      <div id="bit"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Listen to Original and then Received. The message is repeated through the whole sound, yet you should hear no difference.</li>
+      <li>Press Hidden data only, louder. This is what was added: a faint hiss about 75 dB below the sound.</li>
+      <li>Raise the low bits to 8. The hidden data is now only about 30 dB below the notes, and you can hear it in the silent parts. <a class="setup" href="#low=8">Set this up</a></li>
+      <li>Look at the lowest-bit graph in the silent parts. Before, the bit is always 0. After, it is 1 for about a third of the samples. This is how an analyst finds hidden data without hearing it.</li>
+      <li>Switch the sound to noise. Its lowest bits are random anyway, so the graph hardly changes and the message is much harder to find. <a class="setup" href="#cover=noise">Set this up</a></li>
+      <li>Lower the volume by just 1 dB. You cannot hear it, but every sample is rounded again and the message is lost. <a class="setup" href="#harm=volume">Set this up</a></li>
+      <li>Try the other kinds of damage too. MP3 compression destroys the message in the same way, because it does not keep the exact samples. <a class="setup" href="#harm=lowpass">Set this up</a></li>
+      <li>Turn off the repeating. A 13-character message needs only 136 of the 48,000 samples, so almost nothing in the sound changes. <a class="setup" href="#fill=0&amp;start=0">Set this up</a></li>
+      <li>Save the sound as a WAV file, then open it with Find a message in a WAV file. The message comes back from the file alone.</li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Hiding</h3>
+        <div class="tex big">y = 2^b \left\lfloor \frac{x}{2^b} \right\rfloor + m</div>
+        <p><span class="tex">x</span> is a 16-bit sample and <span class="tex">b</span> the number of low bits used. They are replaced by <span class="tex">b</span> bits of the message, written here as the number <span class="tex">m</span>.</p>
+      </div>
+      <div>
+        <h3>Reading</h3>
+        <div class="tex big">m = y \bmod 2^b</div>
+        <p>The receiver needs only the lowest bits, not the original sound.</p>
+      </div>
+      <div>
+        <h3>Largest change</h3>
+        <div class="tex big">|y - x| \le 2^b - 1</div>
+        <p>In steps of <span class="tex">1/32768</span> of full scale.</p>
+      </div>
+      <div>
+        <h3>Power of the change</h3>
+        <div class="tex big">P_e \approx \frac{4^b - 1}{6}\ \text{steps}^2</div>
+        <p>When the old and new bits are both random. Each extra bit makes it about 6 dB stronger.</p>
+      </div>
+      <div>
+        <h3>Space</h3>
+        <div class="tex big">R = b\, f_s</div>
+        <p>Hidden bits per second. With one bit per sample at 44.1 kHz this is 44,100 bit/s, or about 5500 characters per second.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="../assets/audio.js"></script>
+<script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
+<script src="../assets/lecture.js"></script>
+</body>
+</html>
