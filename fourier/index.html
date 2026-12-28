@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fourier Analysis | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Build rectangular, triangular and sawtooth waves from their Fourier harmonics.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/fourier/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="Fourier Analysis | Signal Bench">
+<meta property="og:description" content="Build rectangular, triangular and sawtooth waves from their Fourier harmonics.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/fourier/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Fourier Analysis",
+  "url": "https://khaledmahmudkm.github.io/signalbench/fourier/",
+  "description": "Build rectangular, triangular and sawtooth waves from their Fourier harmonics.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>Fourier Analysis</h1>
+      <p>Periodic signals from sine waves</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Periodic Signal">
+        <h2>Periodic signal</h2>
+        <label class="choice"><input type="radio" name="shape" data-k="shape" value="rect" checked> Rectangular</label>
+        <label class="choice"><input type="radio" name="shape" data-k="shape" value="tri"> Triangular</label>
+        <label class="choice"><input type="radio" name="shape" data-k="shape" value="saw"> Sawtooth</label>
+        <div class="row"><label for="level">Signal range</label><select id="level" data-k="level"><option value="uni">0 to 1 V</option><option value="bi">&minus;1 to +1 V</option></select></div>
+      </div>
+      <div class="panel" role="group" aria-label="Harmonics">
+        <h2>Harmonics</h2>
+        <div class="slider"><label for="n">Harmonics up to</label><output id="nOut" for="n">5</output><input type="range" id="n" data-k="n" data-unit="" value="5" min="1" max="50" step="1"></div>
+        <label class="choice"><input type="checkbox" id="ideal" data-k="ideal" checked> Show ideal waveform</label>
+        <button type="button" class="btn wide" id="listen" aria-pressed="false">Listen</button>
+        <p class="hint">Plots use a 1 Hz fundamental. The sound uses 220 Hz so you can hear it; move the slider while it plays.</p>
+      </div>
+      <div class="panel" role="group" aria-label="Display">
+        <h2>Display</h2>
+        <div class="row"><label for="fs">Sampling rate (Hz)</label><input type="number" id="fs" data-k="fs" value="200" min="10" max="2000" step="10"></div>
+        <div class="row"><label for="dur">Duration (s)</label><input type="number" id="dur" data-k="dur" value="5" min="1" max="20" step="1"></div>
+        <div class="slider"><label for="span">Frequency scale</label><output id="spanOut" for="span">25%</output><input type="range" id="span" data-k="span" data-unit="%" value="25" min="2" max="100" step="1"></div>
+      </div>
+
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div class="panel formula" style="min-height:92px"><span id="live"></span></div>
+      <div id="parts"></div>
+      <div id="time"></div>
+      <div id="freq"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Raise the harmonics on the rectangular wave. The ripple gets narrower but its peak stays about 9% of the jump. This is the Gibbs phenomenon.</li>
+      <li>Compare rectangular and triangular at 5 harmonics. Triangular harmonics fall as <span class="tex">1/n^2</span>, so it is already close; rectangular ones fall only as <span class="tex">1/n</span>.</li>
+      <li>Switch the signal range to &minus;1 to +1 V. The line at 0 Hz disappears because the signal has no DC level any more.</li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Fourier series</h3>
+        <div class="tex big">x(t) = a_0 + \sum_{n=1}^{\infty} b_n \sin(2\pi n f_0 t)</div>
+        <p><span class="tex">a_0</span> is the DC level and <span class="tex">f_0</span> the fundamental frequency. These three waves need no cosine terms.</p>
+      </div>
+      <div>
+        <h3>Coefficients</h3>
+        <div class="tex big">a_0 = \frac{1}{T}\int_0^T x(t)\,dt \qquad b_n = \frac{2}{T}\int_0^T x(t)\sin(2\pi n f_0 t)\,dt</div>
+        <p><span class="tex">T = 1/f_0</span> is the period.</p>
+      </div>
+      <div>
+        <h3>Rectangular, 0 to 1 V</h3>
+        <div class="tex big">b_n = \begin{cases} \dfrac{2}{\pi n} &amp; n \text{ odd} \\[1ex] 0 &amp; n \text{ even} \end{cases}</div>
+        <p>For the range <span class="tex">-1</span> to <span class="tex">+1</span> V, double every <span class="tex">b_n</span> and set <span class="tex">a_0 = 0</span>. This holds for all three waves.</p>
+      </div>
+      <div>
+        <h3>Triangular, 0 to 1 V</h3>
+        <div class="tex big">b_n = \begin{cases} (-1)^{(n-1)/2}\,\dfrac{4}{\pi^2 n^2} &amp; n \text{ odd} \\[1ex] 0 &amp; n \text{ even} \end{cases}</div>
+        <p>The <span class="tex">n^2</span> makes the harmonics fade quickly.</p>
+      </div>
+      <div>
+        <h3>Sawtooth, 0 to 1 V</h3>
+        <div class="tex big">b_n = -\frac{1}{\pi n}</div>
+        <p>All harmonics are present.</p>
+      </div>
+      <div>
+        <h3>AC power in the first N harmonics</h3>
+        <div class="tex big">P_N = \sum_{n=1}^{N} \frac{b_n^2}{2}</div>
+        <p>&ldquo;AC power captured&rdquo; compares this with the AC power of the ideal wave.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="../assets/audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

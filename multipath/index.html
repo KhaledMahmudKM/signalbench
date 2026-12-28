@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multipath | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Combine a direct signal with delayed copies and see how multipath makes it stronger or weaker.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/multipath/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="Multipath | Signal Bench">
+<meta property="og:description" content="Combine a direct signal with delayed copies and see how multipath makes it stronger or weaker.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/multipath/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Multipath",
+  "url": "https://khaledmahmudkm.github.io/signalbench/multipath/",
+  "description": "Combine a direct signal with delayed copies and see how multipath makes it stronger or weaker.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>Multipath</h1>
+      <p>Delayed sine waves</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Paths">
+        <h2>Paths</h2>
+        <table class="waves paths">
+          <tr><th>Path</th><th>Ampl (V)</th><th>Delay (&deg;)</th></tr>
+          <tr>
+            <td><label class="choice"><input type="checkbox" id="on1" data-k="on1" checked><i style="background:#00896f"></i>s1 (LOS)</label></td>
+            <td><input type="number" id="a1" data-k="a1" value="10" min="0" max="100" step="1" aria-label="s1 (LOS) amplitude"></td>
+            <td>0</td>
+          </tr>
+          <tr>
+            <td><label class="choice"><input type="checkbox" id="on2" data-k="on2" checked><i style="background:#c98500"></i>s2</label></td>
+            <td><input type="number" id="a2" data-k="a2" value="7" min="0" max="100" step="1" aria-label="s2 amplitude"></td>
+            <td><input type="number" id="p2" data-k="p2" value="90" min="0" max="360" step="15" aria-label="s2 phase delay"></td>
+          </tr>
+          <tr>
+            <td><label class="choice"><input type="checkbox" id="on3" data-k="on3" checked><i style="background:#c93677"></i>s3</label></td>
+            <td><input type="number" id="a3" data-k="a3" value="4" min="0" max="100" step="1" aria-label="s3 amplitude"></td>
+            <td><input type="number" id="p3" data-k="p3" value="180" min="0" max="360" step="15" aria-label="s3 phase delay"></td>
+          </tr>
+        </table>
+        <p class="hint">LOS is the direct, line-of-sight path. The others arrive later, so their phase lags behind it.</p>
+      </div>
+      <div class="panel" role="group" aria-label="Display">
+        <h2>Display</h2>
+        <div class="row"><label for="freq">Frequency (Hz)</label><input type="number" id="freq" data-k="freq" value="1" min="1" max="50" step="1"></div>
+        <div class="row"><label for="dur">Duration (s)</label><input type="number" id="dur" data-k="dur" value="5" min="1" max="20" step="1"></div>
+        <div class="row"><label for="fs">Sampling rate (Hz)</label><input type="number" id="fs" data-k="fs" value="20" min="4" max="1000" step="1"></div>
+        <div class="row"><label for="unit">Spectrum in</label><select id="unit" data-k="unit"><option value="power">Power (W)</option><option value="amp">Amplitude (V)</option></select></div>
+        <div class="slider" id="spanRow"><label for="span">Frequency scale</label><output id="spanOut" for="span">100%</output><input type="range" id="span" data-k="span" data-unit="%" value="100" min="5" max="100" step="1"></div>
+      </div>
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div class="panel formula"><span id="live"></span></div>
+      <div id="time"></div>
+      <div id="fade"></div>
+      <div id="spec"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Turn s3 off and set s2 to 10 V at 180&deg;. The two paths cancel completely: a deep fade.</li>
+      <li>With the same two paths, set s2 to 0&deg;. The amplitude doubles to 20 V, which is four times the power.</li>
+      <li>Turn s1 off to block the direct path. Reflections alone can still carry the signal.</li>
+      <li>Watch the spectrum as you change the delays. The line changes height but never moves: adding delayed copies of one frequency cannot create a new one.</li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Received signal</h3>
+        <div class="tex big">r(t) = \sum_{i=1}^{3} a_i \sin(2\pi f t - \theta_i)</div>
+        <p><span class="tex">a_i</span> is the amplitude of path <span class="tex">i</span> and <span class="tex">\theta_i</span> its delay as an angle, with <span class="tex">\theta_1 = 0</span>.</p>
+      </div>
+      <div>
+        <h3>Delay and distance</h3>
+        <div class="tex big">\theta_i = 360^\circ f\,\tau_i \qquad \Delta d_i = c\,\tau_i</div>
+        <p><span class="tex">\tau_i</span> is the extra travel time, <span class="tex">\Delta d_i</span> the extra path length and <span class="tex">c</span> the speed of the wave.</p>
+      </div>
+      <div>
+        <h3>Combined amplitude</h3>
+        <div class="tex big">R = \sqrt{\Big(\sum_i a_i\cos\theta_i\Big)^2 + \Big(\sum_i a_i\sin\theta_i\Big)^2}</div>
+        <p>The sum of same-frequency waves is one wave, <span class="tex">R\sin(2\pi f t - \psi)</span>.</p>
+      </div>
+      <div>
+        <h3>Combined phase</h3>
+        <div class="tex big">\tan\psi = \frac{\sum_i a_i\sin\theta_i}{\sum_i a_i\cos\theta_i}</div>
+      </div>
+      <div>
+        <h3>Two paths</h3>
+        <div class="tex big">R^2 = a_1^2 + a_2^2 + 2a_1a_2\cos\theta_2</div>
+        <p>Largest at <span class="tex">\theta_2 = 0^\circ</span> and smallest at <span class="tex">180^\circ</span>.</p>
+      </div>
+      <div>
+        <h3>Gain compared with LOS</h3>
+        <div class="tex big">G = 20\log_{10}\frac{R}{a_1}\ \text{dB}</div>
+        <p>Negative values mean a fade.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

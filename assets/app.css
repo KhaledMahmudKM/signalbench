@@ -1,0 +1,75 @@
+/* app.css: layout and controls for the app pages. Colours come from ../style.css */
+.wide .inner{ max-width:1480px; }
+.back{ padding:6px 0; text-decoration:none; }
+.back:hover{ text-decoration:underline; }
+
+.bench{ display:grid; grid-template-columns:300px minmax(0,1fr); gap:16px; align-items:start; }
+.plots,.side{ display:grid; gap:14px; min-width:0; }
+.panel,.scope-block{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); min-width:0; }
+.panel{ padding:13px 16px 15px; }
+.panel h2{ margin:0 0 8px; font-size:15px; font-weight:600; color:var(--accent); }
+
+/* controls */
+.row{ display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:40px; font-size:14px; }
+.slider{ display:grid; grid-template-columns:1fr auto; gap:4px 8px; font-size:14px; padding:5px 0; }
+.slider input{ grid-column:1/-1; }
+.slider output{ font-weight:600; font-variant-numeric:tabular-nums; }
+.choice{ display:flex; align-items:center; gap:9px; min-height:32px; font-size:14px; cursor:pointer; }
+input[type=checkbox],input[type=radio]{ width:17px; height:17px; margin:0; flex:none; accent-color:var(--accent); cursor:pointer; }
+input[type=number],input[type=text],select{ height:34px; min-width:0; padding:0 6px 0 9px; font:14px 'IBM Plex Sans',system-ui,sans-serif; color:var(--ink); background:#fff; border:1px solid var(--line-strong); border-radius:5px; }
+input[type=number]{ width:86px; }
+input[type=text]{ width:100%; padding-right:9px; }
+input:disabled{ color:var(--ink-2); background:var(--page); }
+.text-field{ display:block; font-size:14px; margin:0 0 12px; } .text-field input,.text-field select{ margin-top:4px; width:100%; }
+
+input[type=range]{ -webkit-appearance:none; appearance:none; width:100%; height:4px; margin:9px 0; border-radius:2px; background:linear-gradient(90deg,var(--accent) var(--fill,50%),#c3cbd6 var(--fill,50%)); cursor:pointer; }
+input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:18px; height:18px; border-radius:50%; background:#fff; border:2px solid var(--accent); }
+input[type=range]::-moz-range-thumb{ width:14px; height:14px; border-radius:50%; background:#fff; border:2px solid var(--accent); }
+
+.btn{ font:600 14px 'IBM Plex Sans',system-ui,sans-serif; min-height:38px; padding:7px 14px; color:var(--accent); background:#fff; border:1px solid var(--accent); border-radius:6px; cursor:pointer; }
+.btn:hover{ background:var(--accent-soft); }
+.btn.on{ color:#fff; background:var(--accent); }
+.btn:disabled{ color:var(--ink-2); border-color:var(--line); background:var(--page); cursor:default; }
+.btn.wide{ width:100%; margin-top:8px; }
+.btns{ display:flex; gap:10px; } .btns .btn{ flex:1; }
+.hint{ font-size:13px; line-height:1.5; color:var(--ink-2); margin:8px 0 0; }
+
+.waves,.map{ width:100%; border-collapse:collapse; font-size:14px; }
+.waves th,.map th{ font-weight:400; font-size:13px; color:var(--ink-2); text-align:left; padding:0 0 5px; }
+.waves td{ padding:3px 5px 3px 0; } .waves td:first-child{ width:62px; }
+.waves input[type=number]{ width:100%; padding-left:6px; padding-right:2px; }
+.waves .choice{ gap:6px; } .waves .choice i{ width:10px; height:10px; border-radius:50%; flex:none; }
+.paths td:first-child{ width:106px; } .paths td:last-child{ padding-left:4px; }
+.map td{ padding:3px 6px 3px 0; border-top:1px solid var(--line); }
+.bits{ margin:4px 0 0; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+
+.keypad{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.keypad .btn{ padding:0; height:50px; font-size:19px; } .keypad .btn.ext:not(.on){ color:var(--ink-2); border-color:var(--line-strong); }
+
+/* graphs */
+.scope-block{ padding:10px 12px 8px; }
+.scope-label{ display:flex; justify-content:space-between; align-items:center; gap:10px; font-weight:600; margin-bottom:4px; }
+.tools{ display:flex; gap:5px; flex:none; }
+.mini-btn{ font:13px 'IBM Plex Sans',system-ui,sans-serif; color:var(--ink-2); background:#fff; border:1px solid var(--line); border-radius:4px; padding:3px 8px; cursor:pointer; }
+.mini-btn:hover{ color:var(--accent); border-color:var(--accent); }
+.screen-wrap{ position:relative; }
+.screen-wrap canvas{ display:block; width:100%; touch-action:pan-y; cursor:crosshair; }
+.legend{ display:flex; flex-wrap:wrap; gap:2px 16px; min-height:20px; line-height:20px; margin-bottom:4px; font-size:13px; color:var(--ink-2); }
+.legend span{ display:flex; align-items:center; gap:6px; } .legend i{ width:16px; height:3px; } .legend i.dot{ width:8px; height:8px; border-radius:50%; }
+.tip{ position:absolute; top:8px; z-index:2; pointer-events:none; background:#fff; border:1px solid var(--line-strong); border-radius:5px; box-shadow:0 2px 8px rgba(28,37,48,.15); padding:5px 9px; font-size:13px; line-height:1.55; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.tip i{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
+
+.readout{ display:flex; flex-wrap:wrap; gap:8px 28px; margin:0; }
+.readout dt{ font-size:13px; color:var(--ink-2); } .readout dd{ margin:0; font-size:18px; font-weight:600; font-variant-numeric:tabular-nums; }
+.warn{ background:#fdf0ee; border:1px solid #eab4ac; border-radius:6px; color:#7d1c0f; padding:9px 13px; font-size:14px; }
+.formula{ display:flex; align-items:center; min-height:70px; padding:8px 16px; overflow-x:auto; font-size:16px; }
+.katex{ font-size:1.1em; }
+.equations{ margin-top:16px; }
+.eqs{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr)); gap:0 32px; }
+.eqs > div{ border-top:1px solid var(--line); padding:12px 0; min-width:0; }
+.eqs h3{ margin:0; font-size:14px; font-weight:600; } .eqs p{ margin:0; font-size:14px; color:var(--ink-2); }
+.eqs .big{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 32px; min-height:44px; margin:4px 0; overflow-x:auto; overflow-y:hidden; } .eqs .big > span{ white-space:nowrap; }
+.try{ margin-top:16px; } .try ul{ margin:0; padding-left:20px; max-width:90ch; } .try li{ margin:5px 0; }
+
+@media (min-width:1150px){ .wide .plots{ grid-template-columns:repeat(2,minmax(0,1fr)); } .wide .plots > .panel{ grid-column:1/-1; } }
+@media (max-width:860px){ .bench{ grid-template-columns:minmax(0,1fr); } .inner{ padding:16px 12px 28px; } }

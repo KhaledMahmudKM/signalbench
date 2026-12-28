@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polar Plots | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Type a polar equation in MATLAB syntax and see its shape.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/polar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="Polar Plots | Signal Bench">
+<meta property="og:description" content="Type a polar equation in MATLAB syntax and see its shape.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/polar/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Polar Plots",
+  "url": "https://khaledmahmudkm.github.io/signalbench/polar/",
+  "description": "Type a polar equation in MATLAB syntax and see its shape.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>Polar Plots</h1>
+      <p>Polar equations</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Equation">
+        <h2>Equation</h2>
+        <label class="text-field">r(t) =<input type="text" id="eq" data-k="eq" value="1+cos(3*t).*sin(2*t)" maxlength="200" spellcheck="false"></label>
+        <label class="text-field">Examples<select id="ex"><option value="">Your own equation</option><option value="1+cos(3*t).*sin(2*t)">1+cos(3*t).*sin(2*t)</option><option value="1+cos(t)">Cardioid: 1+cos(t)</option><option value="1+2*cos(t)">Limaçon: 1+2*cos(t)</option><option value="cos(3*t)">Three-petal rose: cos(3*t)</option><option value="sin(2*t)">Four-petal rose: sin(2*t)</option><option value="sqrt(abs(cos(2*t)))">Four loops: sqrt(abs(cos(2*t)))</option><option value="t/(2*pi)">Spiral: t/(2*pi)</option><option value="abs(cos(pi/2*cos(t))./sin(t))">Half-wave dipole antenna</option><option value="abs(cos(pi/2*sin(t)))">Two antennas, half a wave apart</option></select></label>
+        <div class="row"><label for="turns">Turns of t (1 = 360&deg;)</label><input type="number" id="turns" data-k="turns" value="1" min="0.5" max="20" step="0.5"></div>
+        <p class="hint">Use MATLAB syntax. <b>t</b> is the angle in radians. Both <b>*</b> and <b>.*</b> work. Functions: sin, cos, tan, asin, acos, atan, sinh, cosh, tanh, exp, log, log10, log2, sqrt, abs, sign, floor, ceil, round, mod, min, max.</p>
+      </div>
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div class="panel formula"><span id="live"></span></div>
+      <div id="polar"></div>
+      <div id="line"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Try cos(2*t), cos(3*t), cos(4*t) and cos(5*t). An odd number gives that many petals; an even number gives twice as many.</li>
+      <li>Choose the limaçon. Its inner loop is where r is negative, so the point is drawn on the opposite side of the center.</li>
+      <li>Choose the spiral and raise the number of turns.</li>
+      <li>Compare the two antenna examples. Each shows how strongly the antenna sends in each direction; the dents are directions with almost no signal.</li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Polar to rectangular</h3>
+        <div class="tex big">x = r(t)\cos t \qquad y = r(t)\sin t</div>
+        <p><span class="tex">t</span> is the angle in radians.</p>
+      </div>
+      <div>
+        <h3>Negative r</h3>
+        <div class="tex big">(-r,\ t) = (r,\ t + \pi)</div>
+        <p>The point is drawn on the opposite side of the center.</p>
+      </div>
+      <div>
+        <h3>Rose</h3>
+        <div class="tex big">r = \cos(k t)</div>
+        <p><span class="tex">k</span> petals when <span class="tex">k</span> is odd, <span class="tex">2k</span> petals when <span class="tex">k</span> is even.</p>
+      </div>
+      <div>
+        <h3>Limaçon</h3>
+        <div class="tex big">r = a + b\cos t</div>
+        <p>A cardioid when <span class="tex">a = b</span>. An inner loop appears when <span class="tex">b &gt; a</span>.</p>
+      </div>
+      <div>
+        <h3>Half-wave dipole antenna</h3>
+        <div class="tex big">r = \left|\frac{\cos\!\left(\frac{\pi}{2}\cos t\right)}{\sin t}\right|</div>
+        <p><span class="tex">t</span> is measured from the axis of the antenna.</p>
+      </div>
+      <div>
+        <h3>Two antennas, half a wave apart</h3>
+        <div class="tex big">r = \left|\cos\!\left(\frac{\pi}{2}\sin t\right)\right|</div>
+        <p>Both fed in step. <span class="tex">t</span> is measured from the direction at right angles to the line joining them.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

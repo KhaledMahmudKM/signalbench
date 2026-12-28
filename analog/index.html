@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analog Modulation | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Modulate a carrier with a tone using AM, DSB-SC or FM and compare the waveforms and spectra.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/analog/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="Analog Modulation | Signal Bench">
+<meta property="og:description" content="Modulate a carrier with a tone using AM, DSB-SC or FM and compare the waveforms and spectra.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/analog/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Analog Modulation",
+  "url": "https://khaledmahmudkm.github.io/signalbench/analog/",
+  "description": "Modulate a carrier with a tone using AM, DSB-SC or FM and compare the waveforms and spectra.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="wide">
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>Analog Modulation</h1>
+      <p>AM, DSB-SC and FM of a tone</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Modulation">
+        <h2>Modulation</h2>
+        <label class="choice"><input type="radio" name="type" data-k="type" value="am" checked> AM (with carrier)</label>
+        <label class="choice"><input type="radio" name="type" data-k="type" value="dsb"> DSB-SC (carrier suppressed)</label>
+        <label class="choice"><input type="radio" name="type" data-k="type" value="fm"> FM</label>
+        <p class="hint" id="law"></p>
+      </div>
+      <div class="panel" role="group" aria-label="Message Tone">
+        <h2>Message tone</h2>
+        <div class="slider" id="amRow"><label for="am">Amplitude</label><output id="amOut" for="am">1 V</output><input type="range" id="am" data-k="am" data-unit=" V" value="1" min="0" max="10" step="0.1"></div>
+        <div class="slider" id="fmRow"><label for="fm">Frequency</label><output id="fmOut" for="fm">1 Hz</output><input type="range" id="fm" data-k="fm" data-unit=" Hz" value="1" min="1" max="11" step="1"></div>
+      </div>
+      <div class="panel" role="group" aria-label="Carrier">
+        <h2>Carrier</h2>
+        <div class="slider" id="acRow"><label for="ac">Amplitude</label><output id="acOut" for="ac">2 V</output><input type="range" id="ac" data-k="ac" data-unit=" V" value="2" min="0.5" max="10" step="0.1"></div>
+        <div class="slider" id="fcRow"><label for="fc">Frequency</label><output id="fcOut" for="fc">10 Hz</output><input type="range" id="fc" data-k="fc" data-unit=" Hz" value="10" min="10" max="110" step="1"></div>
+        <div class="slider" id="kfRow"><label for="kf">FM sensitivity</label><output id="kfOut" for="kf">3 Hz/V</output><input type="range" id="kf" data-k="kf" data-unit=" Hz/V" value="3" min="0.5" max="10" step="0.5"></div>
+      </div>
+      <div class="panel" role="group" aria-label="Display">
+        <h2>Display</h2>
+        <div class="row"><label for="fs">Sampling rate (Hz)</label><input type="number" id="fs" data-k="fs" value="400" min="50" max="2000" step="10"></div>
+        <div class="row"><label for="dur">Duration (s)</label><input type="number" id="dur" data-k="dur" value="5" min="1" max="10" step="1"></div>
+        <div class="slider" id="spanRow"><label for="span">Frequency scale</label><output id="spanOut" for="span">15%</output><input type="range" id="span" data-k="span" data-unit="%" value="15" min="2" max="100" step="1"></div>
+        <label class="choice"><input type="checkbox" id="env" data-k="env" checked> Show envelope</label>
+      </div>
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div class="panel formula"><span id="live"></span></div>
+      <div id="mt"></div>
+      <div id="mf"></div>
+      <div id="ct"></div>
+      <div id="cf"></div>
+      <div id="st"></div>
+      <div id="sf"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>In AM, raise the message amplitude above the carrier amplitude. The modulation index passes 100% and the envelope no longer follows the message, so a simple envelope detector would distort it.</li>
+      <li>Switch from AM to DSB-SC. The carrier line disappears and only the two sidebands remain, so no power is spent on the carrier.</li>
+      <li>In FM, raise the message amplitude. The waveform keeps a constant height, but more sidebands appear and the bandwidth grows.</li>
+      <li>In AM, raise the message frequency. The sidebands move away from the carrier: the bandwidth is always twice the message frequency.</li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Message and carrier</h3>
+        <div class="tex big">m(t) = A_m \sin(2\pi f_m t) \qquad c(t) = A_c \sin(2\pi f_c t)</div>
+      </div>
+      <div>
+        <h3>AM</h3>
+        <div class="tex big">s(t) = A_c\,[1 + \mu\sin(2\pi f_m t)]\sin(2\pi f_c t) \qquad \mu = \frac{A_m}{A_c}</div>
+        <p><span class="tex">\mu</span> is the modulation index. Each sideband has amplitude <span class="tex">\mu A_c/2</span>.</p>
+      </div>
+      <div>
+        <h3>AM power</h3>
+        <div class="tex big">P = \frac{A_c^2}{2}\left(1 + \frac{\mu^2}{2}\right) \qquad \eta = \frac{\mu^2}{2 + \mu^2}</div>
+        <p><span class="tex">\eta</span> is the share of the power in the sidebands.</p>
+      </div>
+      <div>
+        <h3>DSB-SC</h3>
+        <div class="tex big">\begin{aligned} s(t) &amp;= m(t)\,c(t) \\ &amp;= \tfrac{1}{2}A_m A_c\big[\cos 2\pi (f_c - f_m)t \\ &amp;\quad\quad\quad - \cos 2\pi (f_c + f_m)t\big] \end{aligned}</div>
+        <p>Only the two sidebands remain.</p>
+      </div>
+      <div>
+        <h3>FM</h3>
+        <div class="tex big">s(t) = A_c \sin\!\left(2\pi f_c t + 2\pi k_f \int_0^t m(u)\,du\right)</div>
+        <p><span class="tex">k_f</span> is the FM sensitivity in Hz per volt.</p>
+      </div>
+      <div>
+        <h3>FM deviation and index</h3>
+        <div class="tex big">\Delta f = k_f A_m \qquad \beta = \frac{\Delta f}{f_m}</div>
+        <p>The line at <span class="tex">f_c \pm n f_m</span> has amplitude <span class="tex">A_c\,|J_n(\beta)|</span>, where <span class="tex">J_n</span> is a Bessel function.</p>
+      </div>
+      <div>
+        <h3>Bandwidth</h3>
+        <div class="tex big">B_\text{AM} = B_\text{DSB} = 2f_m \qquad B_\text{FM} \approx 2(\Delta f + f_m)</div>
+        <p>The FM formula is Carson&rsquo;s rule.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

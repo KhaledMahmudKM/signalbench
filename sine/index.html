@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sine Wave | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Change the amplitude, frequency and phase of a sine wave and see it in the time and frequency domains.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/sine/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="Sine Wave | Signal Bench">
+<meta property="og:description" content="Change the amplitude, frequency and phase of a sine wave and see it in the time and frequency domains.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/sine/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sine Wave",
+  "url": "https://khaledmahmudkm.github.io/signalbench/sine/",
+  "description": "Change the amplitude, frequency and phase of a sine wave and see it in the time and frequency domains.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>Sine Wave</h1>
+      <p>Amplitude, frequency and phase</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Signal">
+        <h2>Signal</h2>
+        <div class="slider" id="ampRow"><label for="amp">Amplitude</label><output id="ampOut" for="amp">1 V</output><input type="range" id="amp" data-k="amp" data-unit=" V" value="1" min="1" max="100" step="1"></div>
+        <div class="slider" id="freqRow"><label for="freq">Frequency</label><output id="freqOut" for="freq">1 Hz</output><input type="range" id="freq" data-k="freq" data-unit=" Hz" value="1" min="1" max="100" step="1"></div>
+        <div class="slider" id="phaseRow"><label for="phase">Phase</label><output id="phaseOut" for="phase">60°</output><input type="range" id="phase" data-k="phase" data-unit="°" value="60" min="0" max="360" step="1"></div>
+      </div>
+      <div class="panel" role="group" aria-label="Display">
+        <h2>Display</h2>
+        <div class="row"><label for="spc">Samples per cycle</label><input type="number" id="spc" data-k="spc" value="20" min="1" max="50" step="1"></div>
+        <div class="row"><label for="dur">Duration (s)</label><input type="number" id="dur" data-k="dur" value="5" min="1" max="10" step="1"></div>
+        <div class="slider" id="tspanRow"><label for="tspan">Time scale</label><output id="tspanOut" for="tspan">100%</output><input type="range" id="tspan" data-k="tspan" data-unit="%" value="100" min="1" max="100" step="1"></div>
+        <div class="slider" id="spanRow"><label for="span">Frequency scale</label><output id="spanOut" for="span">100%</output><input type="range" id="span" data-k="span" data-unit="%" value="100" min="2" max="100" step="1"></div>
+        <label class="choice"><input type="checkbox" id="ref" data-k="ref" checked> Show zero-phase wave</label>
+        <label class="choice"><input type="checkbox" id="dots" data-k="dots" checked> Show samples</label>
+        <div class="row"><label for="sides">Spectrum</label><select id="sides" data-k="sides"><option value="two">Two-sided</option><option value="one">One-sided</option></select></div>
+        <div class="row"><label for="unit">Spectrum in</label><select id="unit" data-k="unit"><option value="power">Power (W)</option><option value="amp">Amplitude (V)</option></select></div>
+      </div>
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div class="panel formula"><span id="live"></span></div>
+      <div id="time"></div>
+      <div id="spec"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Change only the phase. The wave slides left in time, but the spectrum does not move: this spectrum shows how strong each frequency is, not when it peaks.</li>
+      <li>Switch the spectrum between two-sided and one-sided. The two-sided view splits the power equally between +f and &minus;f; the one-sided view adds them into one line.</li>
+      <li>Double the amplitude. The power goes up four times, because power depends on amplitude squared.</li>
+      <li>Set 2 samples per cycle and move the phase from 0&deg; to 90&deg;. At 0&deg; every sample lands on a zero crossing and the signal vanishes. This is why you must sample at <em>more</em> than twice the frequency.</li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Sine wave</h3>
+        <div class="tex big">s(t) = A\sin(2\pi f t + \varphi)</div>
+        <p><span class="tex">A</span> is the amplitude, <span class="tex">f</span> the frequency and <span class="tex">\varphi</span> the phase.</p>
+      </div>
+      <div>
+        <h3>Period</h3>
+        <div class="tex big">T = \frac{1}{f}</div>
+        <p>The time for one cycle.</p>
+      </div>
+      <div>
+        <h3>Time shift</h3>
+        <div class="tex big">\Delta t = \frac{\varphi}{360^\circ}\cdot\frac{1}{f}</div>
+        <p>A positive phase moves the wave earlier by <span class="tex">\Delta t</span>.</p>
+      </div>
+      <div>
+        <h3>RMS and average power</h3>
+        <div class="tex big">V_\text{rms} = \frac{A}{\sqrt{2}} \qquad P = \frac{V_\text{rms}^2}{R} = \frac{A^2}{2}</div>
+        <p>With <span class="tex">R = 1\ \Omega</span>.</p>
+      </div>
+      <div>
+        <h3>Two-sided spectrum</h3>
+        <div class="tex big">P(+f) = P(-f) = \frac{A^2}{4}</div>
+        <p>The two lines add up to <span class="tex">A^2/2</span>, the single line of the one-sided spectrum.</p>
+      </div>
+      <div>
+        <h3>Sampling</h3>
+        <div class="tex big">f_s = N_\text{cycle}\, f \qquad f_s &gt; 2f</div>
+        <p><span class="tex">N_\text{cycle}</span> is the number of samples per cycle.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

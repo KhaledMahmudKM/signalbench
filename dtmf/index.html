@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DTMF | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Press telephone keys to hear each dual tone and see its two frequencies.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/dtmf/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="DTMF | Signal Bench">
+<meta property="og:description" content="Press telephone keys to hear each dual tone and see its two frequencies.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/dtmf/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "DTMF",
+  "url": "https://khaledmahmudkm.github.io/signalbench/dtmf/",
+  "description": "Press telephone keys to hear each dual tone and see its two frequencies.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>DTMF</h1>
+      <p>Dual tone multi frequency</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Keypad">
+        <h2>Keypad</h2>
+        <input type="hidden" id="key" data-k="key" value="2">
+        <div class="keypad" id="keypad">
+          <button type="button" class="btn" data-key="1">1</button>
+          <button type="button" class="btn" data-key="2">2</button>
+          <button type="button" class="btn" data-key="3">3</button>
+          <button type="button" class="btn ext" data-key="A">A</button>
+          <button type="button" class="btn" data-key="4">4</button>
+          <button type="button" class="btn" data-key="5">5</button>
+          <button type="button" class="btn" data-key="6">6</button>
+          <button type="button" class="btn ext" data-key="B">B</button>
+          <button type="button" class="btn" data-key="7">7</button>
+          <button type="button" class="btn" data-key="8">8</button>
+          <button type="button" class="btn" data-key="9">9</button>
+          <button type="button" class="btn ext" data-key="C">C</button>
+          <button type="button" class="btn" data-key="*">*</button>
+          <button type="button" class="btn" data-key="0">0</button>
+          <button type="button" class="btn" data-key="#">#</button>
+          <button type="button" class="btn ext" data-key="D">D</button>
+        </div>
+        <p class="hint">You can also type on your keyboard. A to D are part of the standard but not on ordinary phones.</p>
+      </div>
+      <div class="panel" role="group" aria-label="Display">
+        <h2>Display</h2>
+        <div class="row"><label for="dur">Duration (ms)</label><input type="number" id="dur" data-k="dur" value="100" min="20" max="2000" step="10"></div>
+        <div class="slider"><label for="tspan">Time scale</label><output id="tspanOut" for="tspan">40%</output><input type="range" id="tspan" data-k="tspan" data-unit="%" value="40" min="5" max="100" step="1"></div>
+        <div class="slider"><label for="span">Frequency scale</label><output id="spanOut" for="span">50%</output><input type="range" id="span" data-k="span" data-unit="%" value="50" min="25" max="100" step="1"></div>
+        <label class="choice"><input type="checkbox" id="smooth" data-k="smooth" checked> Interpolated spectrum</label>
+        <label class="choice"><input type="checkbox" id="bins" data-k="bins" checked> FFT bins</label>
+        <label class="choice"><input type="checkbox" id="hann" data-k="hann"> Hann window</label>
+      </div>
+
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div class="panel formula"><span id="live"></span></div>
+      <div id="time"></div>
+      <div id="freq"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Press 1, 2 and 3. The low tone stays put and only the high tone moves, because each row has one low tone and each column one high tone.</li>
+      <li>Set the duration to 20 ms, then 500 ms. Shorter tones give wider peaks, because the bin spacing is 1 / duration.</li>
+      <li>With 100 ms, compare the FFT bins with the interpolated curve. The bins sit every 10 Hz, so key 2 reads 700 and 1340 Hz; the curve peaks close to the true 697 and 1336 Hz.</li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Dual tone</h3>
+        <div class="tex big">s(t) = \sin(2\pi f_L t) + \sin(2\pi f_H t)</div>
+        <p><span class="tex">f_L</span> comes from the row of the key and <span class="tex">f_H</span> from the column.</p>
+      </div>
+      <div>
+        <h3>Frequencies in Hz</h3>
+        <div class="tex big">\begin{array}{c|cccc} f_L \backslash f_H &amp; 1209 &amp; 1336 &amp; 1477 &amp; 1633 \\ \hline 697 &amp; 1 &amp; 2 &amp; 3 &amp; \text{A} \\ 770 &amp; 4 &amp; 5 &amp; 6 &amp; \text{B} \\ 852 &amp; 7 &amp; 8 &amp; 9 &amp; \text{C} \\ 941 &amp; * &amp; 0 &amp; \# &amp; \text{D} \end{array}</div>
+      </div>
+      <div>
+        <h3>The same signal as a product</h3>
+        <div class="tex big">s(t) = 2\cos\!\big(\pi (f_H - f_L) t\big)\,\sin\!\big(\pi (f_H + f_L) t\big)</div>
+        <p>The slow cosine is the rise and fall you see in the time graph.</p>
+      </div>
+      <div>
+        <h3>Bin spacing</h3>
+        <div class="tex big">\Delta f = \frac{1}{T}</div>
+        <p><span class="tex">T</span> is the duration: 100 ms gives 10 Hz.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="../assets/audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

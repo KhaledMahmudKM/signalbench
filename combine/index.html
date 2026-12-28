@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Combining Sine Waves | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Add up to five sine waves and see the result in the time and frequency domains.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/combine/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="Combining Sine Waves | Signal Bench">
+<meta property="og:description" content="Add up to five sine waves and see the result in the time and frequency domains.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/combine/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Combining Sine Waves",
+  "url": "https://khaledmahmudkm.github.io/signalbench/combine/",
+  "description": "Add up to five sine waves and see the result in the time and frequency domains.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>Combining Sine Waves</h1>
+      <p>Time and frequency view</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Waves">
+        <h2>Waves</h2>
+        <table class="waves">
+          <tr><th>Use</th><th>Ampl (V)</th><th>Freq (Hz)</th><th>Phase (&deg;)</th></tr>
+          <tr>
+            <td><label class="choice"><input type="checkbox" id="on1" data-k="on1" checked><i style="background:#7a4fd6"></i>S1</label></td>
+            <td><input type="number" id="a1" data-k="a1" value="10" min="0" max="100" step="1" aria-label="S1 amplitude"></td>
+            <td><input type="number" id="f1" data-k="f1" value="1" min="0" max="100" step="1" aria-label="S1 frequency"></td>
+            <td><input type="number" id="p1" data-k="p1" value="0" min="-360" max="360" step="15" aria-label="S1 phase"></td>
+          </tr>
+          <tr>
+            <td><label class="choice"><input type="checkbox" id="on2" data-k="on2"><i style="background:#d9541e"></i>S2</label></td>
+            <td><input type="number" id="a2" data-k="a2" value="7" min="0" max="100" step="1" aria-label="S2 amplitude"></td>
+            <td><input type="number" id="f2" data-k="f2" value="2" min="0" max="100" step="1" aria-label="S2 frequency"></td>
+            <td><input type="number" id="p2" data-k="p2" value="0" min="-360" max="360" step="15" aria-label="S2 phase"></td>
+          </tr>
+          <tr>
+            <td><label class="choice"><input type="checkbox" id="on3" data-k="on3" checked><i style="background:#00896f"></i>S3</label></td>
+            <td><input type="number" id="a3" data-k="a3" value="4" min="0" max="100" step="1" aria-label="S3 amplitude"></td>
+            <td><input type="number" id="f3" data-k="f3" value="4" min="0" max="100" step="1" aria-label="S3 frequency"></td>
+            <td><input type="number" id="p3" data-k="p3" value="0" min="-360" max="360" step="15" aria-label="S3 phase"></td>
+          </tr>
+          <tr>
+            <td><label class="choice"><input type="checkbox" id="on4" data-k="on4"><i style="background:#b37a00"></i>S4</label></td>
+            <td><input type="number" id="a4" data-k="a4" value="2" min="0" max="100" step="1" aria-label="S4 amplitude"></td>
+            <td><input type="number" id="f4" data-k="f4" value="5" min="0" max="100" step="1" aria-label="S4 frequency"></td>
+            <td><input type="number" id="p4" data-k="p4" value="0" min="-360" max="360" step="15" aria-label="S4 phase"></td>
+          </tr>
+          <tr>
+            <td><label class="choice"><input type="checkbox" id="on5" data-k="on5" checked><i style="background:#c93677"></i>S5</label></td>
+            <td><input type="number" id="a5" data-k="a5" value="1" min="0" max="100" step="1" aria-label="S5 amplitude"></td>
+            <td><input type="number" id="f5" data-k="f5" value="6" min="0" max="100" step="1" aria-label="S5 frequency"></td>
+            <td><input type="number" id="p5" data-k="p5" value="0" min="-360" max="360" step="15" aria-label="S5 phase"></td>
+          </tr>
+        </table>
+        <button type="button" class="btn wide" id="listen" aria-pressed="false">Listen</button>
+        <p class="hint">These frequencies are too low to hear, so the sound is played 110 times higher: 1 Hz becomes 110 Hz.</p>
+      </div>
+      <div class="panel" role="group" aria-label="Display">
+        <h2>Display</h2>
+        <div class="row"><label for="fs">Sampling rate (Hz)</label><input type="number" id="fs" data-k="fs" value="20" min="2" max="1000" step="1"></div>
+        <div class="row"><label for="dur">Duration (s)</label><input type="number" id="dur" data-k="dur" value="5" min="0.5" max="20" step="0.5"></div>
+        <label class="choice"><input type="checkbox" id="dots" data-k="dots" checked> Show samples</label>
+        <div class="row"><label for="unit">Spectrum in</label><select id="unit" data-k="unit"><option value="power">Power (W)</option><option value="amp">Amplitude (V)</option></select></div>
+        <div class="slider"><label for="span">Frequency scale</label><output id="spanOut" for="span">100%</output><input type="range" id="span" data-k="span" data-unit="%" value="100" min="5" max="100" step="1"></div>
+      </div>
+
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div class="panel formula"><span id="live"></span></div>
+      <div id="parts"></div>
+      <div id="time"></div>
+      <div id="freq"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Set S5 to 17 Hz with the sampling rate at 20. The spectrum shows a line at 3 Hz instead: that is aliasing. Raise the sampling rate to 40 and the line moves to where it belongs.</li>
+      <li>Set S1 to 1.1 Hz with a 5 second duration. The window no longer holds a whole number of cycles, so the line smears into its neighbours (spectral leakage). A 10 second duration cures it.</li>
+      <li>Change only the phases. The time plot changes shape, but the spectrum stays the same.</li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Sum of sine waves</h3>
+        <div class="tex big">s(t) = \sum_{i} A_i \sin(2\pi f_i t + \varphi_i)</div>
+        <p>The sum runs over the waves that are switched on.</p>
+      </div>
+      <div>
+        <h3>Average power</h3>
+        <div class="tex big">P = \sum_i \frac{A_i^2}{2}</div>
+        <p>For waves of different frequencies, into <span class="tex">1\ \Omega</span>.</p>
+      </div>
+      <div>
+        <h3>Discrete Fourier transform</h3>
+        <div class="tex big">X[k] = \sum_{n=0}^{N-1} x[n]\, e^{-j 2\pi k n / N}</div>
+        <p><span class="tex">x[n]</span> are the <span class="tex">N</span> samples. The FFT is a fast way to compute this.</p>
+      </div>
+      <div>
+        <h3>One-sided spectrum</h3>
+        <div class="tex big">A[k] = \frac{2\,|X[k]|}{N} \qquad P[k] = \frac{A[k]^2}{2}</div>
+        <p>At 0 Hz and <span class="tex">f_s/2</span> there is no doubling: <span class="tex">A = |X|/N</span> and <span class="tex">P = A^2</span>.</p>
+      </div>
+      <div>
+        <h3>Bin spacing</h3>
+        <div class="tex big">\Delta f = \frac{f_s}{N} = \frac{1}{T}</div>
+        <p><span class="tex">T</span> is the duration. Longer signals separate closer frequencies.</p>
+      </div>
+      <div>
+        <h3>Aliasing</h3>
+        <div class="tex big">f_\text{seen} = \left| f - f_s\,\operatorname{round}\!\left(\frac{f}{f_s}\right) \right|</div>
+        <p>Where a wave appears when <span class="tex">f</span> is above <span class="tex">f_s/2</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="../assets/audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

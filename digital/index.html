@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Modulation | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Send text or bits with ASK, PSK and FSK, in binary or 4-ary form, and compare the waveforms and spectra.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/digital/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="Digital Modulation | Signal Bench">
+<meta property="og:description" content="Send text or bits with ASK, PSK and FSK, in binary or 4-ary form, and compare the waveforms and spectra.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/digital/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Digital Modulation",
+  "url": "https://khaledmahmudkm.github.io/signalbench/digital/",
+  "description": "Send text or bits with ASK, PSK and FSK, in binary or 4-ary form, and compare the waveforms and spectra.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="wide">
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>Digital Modulation</h1>
+      <p>ASK, PSK and FSK</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Data To Send">
+        <h2>Data to send</h2>
+        <label class="choice"><input type="radio" name="src" data-k="src" value="text" checked> Text</label>
+        <label class="text-field">Text (8 bits per character)<input type="text" id="txt" data-k="txt" value="ABC" maxlength="16" spellcheck="false"></label>
+        <label class="choice"><input type="radio" name="src" data-k="src" value="bits"> Bits</label>
+        <label class="text-field">Bits<input type="text" id="bits" data-k="bits" value="000111000000000000011101" maxlength="128" spellcheck="false"></label>
+        <p class="hint" style="margin:0">Bits sent:</p><p class="bits" id="sent"></p>
+      </div>
+      <div class="panel" role="group" aria-label="Modulation">
+        <h2>Modulation</h2>
+        <label class="choice"><input type="radio" name="level" data-k="level" value="2" checked> Binary (1 bit per symbol)</label>
+        <label class="choice"><input type="radio" name="level" data-k="level" value="4"> 4-ary (2 bits per symbol)</label>
+        <div class="slider" id="rbRow"><label for="rb">Bit rate</label><output id="rbOut" for="rb">1 kbps</output><input type="range" id="rb" data-k="rb" data-unit=" kbps" value="1" min="1" max="10" step="1"></div>
+        <div class="slider" id="cpsRow"><label for="cps">Carrier cycles per symbol</label><output id="cpsOut" for="cps">2</output><input type="range" id="cps" data-k="cps" data-unit="" value="2" min="1" max="5" step="1"></div>
+        <div class="slider" id="ampRow"><label for="amp">Carrier amplitude</label><output id="ampOut" for="amp">1 V</output><input type="range" id="amp" data-k="amp" data-unit=" V" value="1" min="1" max="10" step="1"></div>
+        <div class="slider" id="lowRow"><label for="low">ASK low level</label><output id="lowOut" for="low">10%</output><input type="range" id="low" data-k="low" data-unit="%" value="10" min="0" max="100" step="5"></div>
+        <div class="row"><label for="ff">FSK high / low frequency</label><input type="number" id="ff" data-k="ff" value="2" min="1.5" max="5" step="0.5"></div>
+      </div>
+      <div class="panel" role="group" aria-label="Symbol Map">
+        <h2>Symbol map</h2>
+        <table class="map" id="map"></table>
+      </div>
+      <div class="panel" role="group" aria-label="Display">
+        <h2>Display</h2>
+        <div class="slider" id="spcRow"><label for="spc">Samples per cycle</label><output id="spcOut" for="spc">20</output><input type="range" id="spc" data-k="spc" data-unit="" value="20" min="4" max="50" step="1"></div>
+        <div class="slider" id="tspanRow"><label for="tspan">Time scale</label><output id="tspanOut" for="tspan">100%</output><input type="range" id="tspan" data-k="tspan" data-unit="%" value="100" min="5" max="100" step="1"></div>
+        <div class="slider" id="spanRow"><label for="span">Frequency scale</label><output id="spanOut" for="span">40%</output><input type="range" id="span" data-k="span" data-unit="%" value="40" min="5" max="100" step="1"></div>
+      </div>
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div id="bt"></div>
+      <div id="bf"></div>
+      <div id="at"></div>
+      <div id="af"></div>
+      <div id="pt"></div>
+      <div id="pf"></div>
+      <div id="ft"></div>
+      <div id="kt"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Set the ASK low level to 0%. The carrier now switches fully on and off, which is called on-off keying (OOK).</li>
+      <li>Switch from binary to 4-ary at the same bit rate. Each symbol carries two bits, so the symbol rate halves and the spectrum gets narrower.</li>
+      <li>Compare the ASK and PSK spectra. ASK keeps a strong line at the carrier frequency. PSK flips the carrier&rsquo;s sign, so that line shrinks when the bits hold a similar number of 0s and 1s.</li>
+      <li>Raise the FSK frequency ratio. The two humps in the spectrum move apart, and the bandwidth grows.</li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Symbol rate</h3>
+        <div class="tex big">R_s = \frac{R_b}{\log_2 M}</div>
+        <p><span class="tex">R_b</span> is the bit rate. <span class="tex">M</span> is 2 for binary and 4 for 4-ary.</p>
+      </div>
+      <div>
+        <h3>ASK</h3>
+        <div class="tex big">s_i(t) = A_i \sin(2\pi f_c t) \qquad A_i = A\left[\ell + (1-\ell)\frac{i}{M-1}\right]</div>
+        <p><span class="tex">i = 0, \dots, M-1</span> is the row in the symbol map and <span class="tex">\ell</span> the ASK low level.</p>
+      </div>
+      <div>
+        <h3>PSK</h3>
+        <div class="tex big">s_i(t) = A \sin(2\pi f_c t + \varphi_i)</div>
+        <p>Binary: <span class="tex">\varphi_i</span> is <span class="tex">180^\circ</span> or <span class="tex">0^\circ</span>. 4-ary: <span class="tex">45^\circ, 135^\circ, 225^\circ, 315^\circ</span>.</p>
+      </div>
+      <div>
+        <h3>FSK</h3>
+        <div class="tex big">s_i(t) = A \sin(2\pi f_i t + \theta) \qquad f_i = f_c\left[1 + (\rho-1)\frac{i}{M-1}\right]</div>
+        <p><span class="tex">\rho</span> is the high / low frequency ratio. <span class="tex">\theta</span> carries on from the last symbol, so the wave has no jumps.</p>
+      </div>
+      <div>
+        <h3>Bandwidth, null to null</h3>
+        <div class="tex big">B_\text{ASK} = B_\text{PSK} = 2R_s \qquad B_\text{FSK} \approx (f_\text{max} - f_\text{min}) + 2R_s</div>
+      </div>
+      <div>
+        <h3>Carrier and sampling</h3>
+        <div class="tex big">f_c = N_\text{sym} R_s \qquad f_s = N_\text{cycle} f_c</div>
+        <p><span class="tex">N_\text{sym}</span> is cycles per symbol and <span class="tex">N_\text{cycle}</span> samples per cycle.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

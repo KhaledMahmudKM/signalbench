@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spread Spectrum | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Spread data with a PN code, add a jammer, and recover the bits with the right or the wrong code.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/dsss/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="Spread Spectrum | Signal Bench">
+<meta property="og:description" content="Spread data with a PN code, add a jammer, and recover the bits with the right or the wrong code.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/dsss/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Spread Spectrum",
+  "url": "https://khaledmahmudkm.github.io/signalbench/dsss/",
+  "description": "Spread data with a PN code, add a jammer, and recover the bits with the right or the wrong code.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="wide">
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>Spread Spectrum</h1>
+      <p>Direct sequence</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Sender">
+        <h2>Sender</h2>
+        <label class="text-field">Data bits<input type="text" id="data" data-k="data" value="10110001" maxlength="32" spellcheck="false"></label>
+        <label class="text-field">PN code (chips per data bit)<input type="text" id="pn" data-k="pn" value="10101101" maxlength="64" spellcheck="false"></label>
+        <div class="row"><label for="rate">Bit rate (bit/s)</label><input type="number" id="rate" data-k="rate" value="1000" min="100" max="100000" step="100"></div>
+      </div>
+      <div class="panel" role="group" aria-label="Channel">
+        <h2>Channel</h2>
+        <div class="slider" id="jamRow"><label for="jam">Jammer amplitude</label><output id="jamOut" for="jam">0 V</output><input type="range" id="jam" data-k="jam" data-unit=" V" value="0" min="0" max="10" step="0.5"></div>
+        <p class="hint">The jammer is a single tone at a quarter of the chip rate. The signal itself is 1 V.</p>
+      </div>
+      <div class="panel" role="group" aria-label="Receiver">
+        <h2>Receiver</h2>
+        <label class="text-field" style="margin:0">Receiver uses<select id="rx" data-k="rx"><option value="same">Same code</option><option value="late">Same code, one chip late</option><option value="other">A different code</option></select></label>
+      </div>
+      <div class="panel" role="group" aria-label="Display">
+        <h2>Display</h2>
+        <div class="slider" id="spcRow"><label for="spc">Samples per chip</label><output id="spcOut" for="spc">4</output><input type="range" id="spc" data-k="spc" data-unit="" value="4" min="2" max="16" step="1"></div>
+        <div class="slider" id="tspanRow"><label for="tspan">Time scale</label><output id="tspanOut" for="tspan">100%</output><input type="range" id="tspan" data-k="tspan" data-unit="%" value="100" min="5" max="100" step="1"></div>
+        <div class="slider" id="spanRow"><label for="span">Frequency scale</label><output id="spanOut" for="span">100%</output><input type="range" id="span" data-k="span" data-unit="%" value="100" min="5" max="100" step="1"></div>
+      </div>
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div id="dt"></div>
+      <div id="df"></div>
+      <div id="ct"></div>
+      <div id="cf"></div>
+      <div id="st"></div>
+      <div id="sf"></div>
+      <div id="rt"></div>
+      <div id="rf"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Compare the data spectrum with the spectrum on the air. The same signal is now spread over a band several times wider.</li>
+      <li>Set the receiver to a different code. The bit averages collapse to zero and nothing can be read. With the example code, a receiver that is one chip late gets every bit wrong, which is why synchronization matters.</li>
+      <li>Raise the jammer to 3 V. It is far stronger than the 1 V signal on the air, yet the bits are still recovered: despreading gathers the signal and spreads the jammer.</li>
+      <li>Set the PN code to a single 1 and the jammer to 0 V. There is no spreading now, and the data and air spectra are the same.</li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Spreading</h3>
+        <div class="tex big">s(t) = d(t)\,c(t) \qquad d(t),\,c(t) \in \{-1, +1\}</div>
+        <p><span class="tex">d(t)</span> is the data and <span class="tex">c(t)</span> the PN code. Bit 1 is sent as <span class="tex">+1</span> and bit 0 as <span class="tex">-1</span>.</p>
+      </div>
+      <div>
+        <h3>Received signal</h3>
+        <div class="tex big">r(t) = s(t) + J\sin(2\pi f_J t) \qquad f_J = \frac{R_c}{4}</div>
+        <p><span class="tex">J</span> is the jammer amplitude.</p>
+      </div>
+      <div>
+        <h3>Despreading</h3>
+        <div class="tex big">\begin{aligned} r(t)\,c(t) &amp;= d(t)\,c^2(t) + J\,c(t)\sin(2\pi f_J t) \\ &amp;= d(t) + \text{spread jammer} \end{aligned}</div>
+        <p>It works because <span class="tex">c^2(t) = 1</span>. The jammer meets the code only once, so it gets spread.</p>
+      </div>
+      <div>
+        <h3>Bit decision</h3>
+        <div class="tex big">z_k = \frac{1}{T_b}\int_{kT_b}^{(k+1)T_b} r(t)\,c(t)\,dt</div>
+        <p>A positive average means 1 and a negative one means 0. If <span class="tex">|z_k| \le 0.1</span> the app shows a question mark.</p>
+      </div>
+      <div>
+        <h3>Chip rate and processing gain</h3>
+        <div class="tex big">R_c = N R_b \qquad G_p = \frac{R_c}{R_b} = N \qquad 10\log_{10} N\ \text{dB}</div>
+        <p><span class="tex">N</span> is the number of chips per bit.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

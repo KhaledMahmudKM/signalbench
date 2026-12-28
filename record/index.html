@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audio Recorder | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Record sound from the microphone or open an audio file, and see it in the time and frequency domains.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/record/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="Audio Recorder | Signal Bench">
+<meta property="og:description" content="Record sound from the microphone or open an audio file, and see it in the time and frequency domains.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/record/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Audio Recorder",
+  "url": "https://khaledmahmudkm.github.io/signalbench/record/",
+  "description": "Record sound from the microphone or open an audio file, and see it in the time and frequency domains.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>Audio Recorder</h1>
+      <p>Record, play and analyze</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Sound">
+        <h2>Sound</h2>
+        <div class="row"><label for="dur">Recording length (s)</label><input type="number" id="dur" data-k="dur" value="5" min="1" max="10" step="1"></div>
+        <button type="button" class="btn wide" id="rec">Record</button>
+        <div class="btns" style="margin-top:10px"><button type="button" class="btn" id="play" disabled>Play</button><button type="button" class="btn" id="wav" disabled>Save WAV</button></div>
+        <button type="button" class="btn wide" id="open">Open audio file</button>
+        <input type="file" id="file" accept="audio/*" hidden>
+        <p class="hint">Your sound stays on this device. Nothing is uploaded.</p>
+      </div>
+      <div class="panel" role="group" aria-label="Part To Analyze">
+        <h2>Part to analyze</h2>
+        <div class="slider" id="fromRow"><label for="from">Start</label><output id="fromOut" for="from">0%</output><input type="range" id="from" data-k="from" data-unit="%" value="0" min="0" max="99" step="1"></div>
+        <div class="slider" id="lenRow"><label for="len">Length</label><output id="lenOut" for="len">100%</output><input type="range" id="len" data-k="len" data-unit="%" value="100" min="1" max="100" step="1"></div>
+        <p class="hint">Both graphs and the Play button use only this part.</p>
+      </div>
+      <div class="panel" role="group" aria-label="Display">
+        <h2>Display</h2>
+        <div class="slider" id="fmaxRow"><label for="fmax">Show frequencies up to</label><output id="fmaxOut" for="fmax">3000 Hz</output><input type="range" id="fmax" data-k="fmax" data-unit=" Hz" value="3000" min="200" max="20000" step="100"></div>
+        <div class="row"><label for="unit">Spectrum in</label><select id="unit" data-k="unit"><option value="power">Power (W)</option><option value="amp">Amplitude (V)</option><option value="db">dB</option></select></div>
+      </div>
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link saves the settings only, not the sound.</p>
+    </form>
+
+    <main class="plots">
+      <div id="time"></div>
+      <div id="freq"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Whistle one steady note. The spectrum is close to a single line, like a sine wave.</li>
+      <li>Say &ldquo;aaa&rdquo;, then &ldquo;eee&rdquo; at the same pitch. The lines stay at the same frequencies, but their heights change: that is what makes the vowels sound different.</li>
+      <li>Say &ldquo;sss&rdquo; and show frequencies up to 12000 Hz. Its energy is spread over a wide, high band, more like noise than a tone.</li>
+      <li>Record a DTMF tone from another device and shorten the part to analyze to one key press. The two peaks tell you which key it was.</li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Spectrum</h3>
+        <div class="tex big">X[k] = \sum_{n=0}^{N-1} w[n]\,x[n]\, e^{-j 2\pi k n / N}</div>
+        <p><span class="tex">x[n]</span> are the <span class="tex">N</span> samples of the part being analyzed. Zeros are added at the end to reach a power of 2.</p>
+      </div>
+      <div>
+        <h3>Hann window</h3>
+        <div class="tex big">w[n] = \frac{1}{2}\left(1 - \cos\frac{2\pi n}{N}\right)</div>
+        <p>It fades both ends of the sound, which reduces spectral leakage.</p>
+      </div>
+      <div>
+        <h3>Amplitude and power</h3>
+        <div class="tex big">A[k] = \frac{2\,|X[k]|}{\sum_n w[n]} \qquad P[k] = \frac{A[k]^2}{2}</div>
+      </div>
+      <div>
+        <h3>Level</h3>
+        <div class="tex big">L[k] = 20\log_{10}\frac{A[k]}{1\ \text{V}}\ \text{dB}</div>
+        <p>A full-scale sine wave is 0 dB.</p>
+      </div>
+      <div>
+        <h3>Highest frequency</h3>
+        <div class="tex big">f_\text{max} = \frac{f_s}{2}</div>
+        <p><span class="tex">f_s</span> is the sampling rate.</p>
+      </div>
+      <div>
+        <h3>Nearest note</h3>
+        <div class="tex big">n = \operatorname{round}\!\left(69 + 12\log_2\frac{f}{440}\right)</div>
+        <p><span class="tex">n</span> is the MIDI note number; 69 is A4.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="../assets/audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
