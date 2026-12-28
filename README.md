@@ -92,13 +92,14 @@ Plain HTML, CSS and JavaScript, with no build step. The one library is [KaTeX](h
 
 ```
 index.html, app.js, style.css   home page and colours
-units.js                        list of apps on the home page, in groups
+units.js                        list of apps on the home page, in groups, and the date of the last update
 assets/signal.js                FFT and spectrum functions
 assets/plot.js                  graphs, hover values, and saving as PNG, SVG and CSV
 assets/ui.js                    controls, saved settings and Copy link
 assets/audio.js                 sound output
 assets/quiz.js                  the quiz at the end of each app
 assets/lecture.js               Lecture view
+assets/about.js                 the About dialog; the date and author come from units.js
 assets/math.js                  equations, written in LaTeX
 assets/app.css                  layout and controls for the app pages
 assets/fonts/                   the IBM Plex Sans font

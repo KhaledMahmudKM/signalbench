@@ -105,7 +105,7 @@ input[type=range]::-moz-range-thumb{ width:14px; height:14px; border-radius:50%;
 .lecture{ --f:calc(12px * var(--lz)); overflow:hidden; background:#fff; }
 .lecture .inner{ max-width:none; height:100vh; height:100dvh; padding:10px 18px; display:flex; flex-direction:column; }
 .lecture .page-header{ flex-wrap:nowrap; align-items:center; padding-bottom:7px; margin-bottom:8px; }
-.lecture .page-header h1{ font-size:calc(17px * var(--lz)); } .lecture .page-header p,.lecture .back,.lecture .panel h2,.lecture .hint,.lecture .tools{ display:none; }
+.lecture .page-header h1{ font-size:calc(17px * var(--lz)); } .lecture .page-header p,.lecture .back,.lecture .about-open,.lecture .panel h2,.lecture .hint,.lecture .tools{ display:none; }
 .lecture .inner > section,.lecture .inner > footer{ display:none; }
 .lecture .page-header .lec-nav .btn,.lecture .lec-pick{ display:block; font-size:max(14px, calc(9.5px * var(--lz))); white-space:nowrap; }
 .lecture .lec-pick select{ height:38px; font-size:inherit; }
