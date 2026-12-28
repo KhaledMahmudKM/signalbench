@@ -218,6 +218,7 @@ SB.Plot = (function () {
   };
 
   // Polar graph: series x is the angle in degrees, y is r. NaN breaks the line.
+  // base is added to the ring labels, so a dB scale can start at -40 in the center.
   Plot.prototype.renderPolar = function (c, W, H, hx, tip) {
     var sp = this.spec, lim = sp.limit, R = Math.min(W / 2 - 46, H / 2 - 28), cx = W / 2, cy = H / 2, s = niceStep(lim, 4), v, a;
     function px(q, i) { return cx + q.y[i] / lim * R * Math.cos(q.x[i] * Math.PI / 180); }
@@ -241,7 +242,7 @@ SB.Plot = (function () {
       c.stroke();
     });
     c.fillStyle = INK; c.textAlign = "left"; c.lineWidth = 1;
-    for (v = s; v <= lim * 1.001; v += s) c.fillText(fmt(v), cx + v / lim * R * Math.cos(1.31) + 3, cy - v / lim * R * Math.sin(1.31));
+    for (v = s; v <= lim * 1.001; v += s) c.fillText(fmt(v + (sp.base || 0)), cx + v / lim * R * Math.cos(1.31) + 3, cy - v / lim * R * Math.sin(1.31));
     if (!tip) return;
     var best = 900, hit = null, hy = this.hoverY;
     if (hx !== null) sp.series.forEach(function (q) {
@@ -250,7 +251,7 @@ SB.Plot = (function () {
     tip.hidden = !hit; if (!hit) return;
     var X = px(hit[0], hit[1]), Y = py(hit[0], hit[1]);
     c.fillStyle = hit[0].color; c.beginPath(); c.arc(X, Y, 4, 0, 7); c.fill();
-    tip.textContent = "angle " + fmt(hit[0].x[hit[1]]) + "\u00B0, r = " + fmt(hit[0].y[hit[1]]);
+    tip.textContent = "angle " + fmt(hit[0].x[hit[1]]) + "\u00B0, " + (sp.tipName == null ? "r = " : sp.tipName) + fmt(hit[0].y[hit[1]] + (sp.base || 0)) + (sp.tipUnit || "");
     tip.style.left = Math.max(2, Math.min(W - tip.offsetWidth - 2, X + 12)) + "px";
   };
 

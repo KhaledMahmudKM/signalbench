@@ -23,6 +23,8 @@ window.SITE = {
     { title: "Spread Spectrum", status: "online", url: "dsss/index.html",
       description: "Spread data with a PN code, add a jammer, and recover the bits." },
     { title: "Polar Plots", status: "online", url: "polar/index.html",
-      description: "Type a polar equation and see its shape, from roses to antenna patterns." }
+      description: "Type a polar equation and see its shape, from roses to antenna patterns." },
+    { title: "Antenna Patterns", status: "online", url: "antenna/index.html",
+      description: "Shape an antenna beam from cosine harmonics, rotate it, and measure its beamwidth and lobes." }
   ]
 };

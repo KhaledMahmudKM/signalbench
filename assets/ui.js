@@ -44,7 +44,8 @@ SB.ui = (function () {
       var o = $(r.id + "Out"); if (o) o.textContent = r.value + (r.dataset.unit || "");
     });
   }
-  function refresh() { fills(); change(); save(); }
+  // skipSave: true while something is animated, as browsers limit how often the address may change
+  function refresh(skipSave) { fills(); change(); if (skipSave !== true) save(); }
 
   function init(onChange) {
     form = $("controls"); change = onChange;

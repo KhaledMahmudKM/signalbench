@@ -22,6 +22,7 @@ Everything runs in the browser. There is nothing to install and no account to cr
 | [Digital Modulation](https://khaledmahmudkm.github.io/signalbench/digital/) | Send text or bits with ASK, PSK and FSK, in binary or 4-ary form |
 | [Spread Spectrum](https://khaledmahmudkm.github.io/signalbench/dsss/) | Spread data with a PN code, add a jammer, and recover the bits |
 | [Polar Plots](https://khaledmahmudkm.github.io/signalbench/polar/) | Plot polar equations written in MATLAB syntax |
+| [Antenna Patterns](https://khaledmahmudkm.github.io/signalbench/antenna/) | Shape a beam from cosine harmonics, rotate it, and measure beamwidth, lobes and directivity |
 
 ![Digital Modulation app](docs/digital.png)
 

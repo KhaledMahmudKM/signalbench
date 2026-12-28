@@ -46,6 +46,9 @@ input[type=range]::-moz-range-thumb{ width:14px; height:14px; border-radius:50%;
 .keypad{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
 .keypad .btn{ padding:0; height:50px; font-size:19px; } .keypad .btn.ext:not(.on){ color:var(--ink-2); border-color:var(--line-strong); }
 
+.fader{ display:grid; grid-template-columns:30px 1fr 44px; align-items:center; gap:8px; min-height:30px; font-size:14px; } .fader input{ margin:6px 0; }
+.fader output{ text-align:right; font-weight:600; font-variant-numeric:tabular-nums; } .fader sub{ font-size:.75em; }
+
 /* graphs */
 .scope-block{ padding:10px 12px 8px; }
 .scope-label{ display:flex; justify-content:space-between; align-items:center; gap:10px; font-weight:600; margin-bottom:4px; }

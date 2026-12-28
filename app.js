@@ -21,9 +21,10 @@
   function sketch(key) {
     var out = '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52H300M50 0V104M100 0V104M150 0V104M200 0V104M250 0V104" stroke="#e1e5ea" vector-effect="non-scaling-stroke"/>';
     function path(d, col) { out += '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>'; }
-    if (key === "polar") {
-      out = out.replace("none", "xMidYMid meet"); var p = "";
-      for (var i = 0; i <= 360; i++) { var t = i * PI / 180, r = 25 * (1 + Math.cos(3 * t) * S(2 * t)); p += (i ? "L" : "M") + (150 + r * Math.cos(t)).toFixed(1) + " " + (50 - r * S(t)).toFixed(1); }
+    if (key === "polar" || key === "antenna") {
+      out = out.replace("none", "xMidYMid meet"); var p = "", cx = key === "antenna" ? 122 : 150, cy = key === "antenna" ? 74 : 50;
+      for (var i = 0; i <= 360; i++) { var t = i * PI / 180, r = 25 * (1 + Math.cos(3 * t) * S(2 * t));
+        if (key === "antenna") { r = 1; for (var n = 1; n < 5; n++) r += 2 * Math.cos(n * (t - 0.6)); r = Math.abs(r) * 8.5; } p += (i ? "L" : "M") + (cx + r * Math.cos(t)).toFixed(1) + " " + (cy - r * S(t)).toFixed(1); }
       path(p, BLUE);
     } else (ART[key] || ART.sine).forEach(function (a) {
       var d = ""; for (var i = 0; i <= 600; i++) d += (i ? "L" : "M") + (i / 2) + " " + (H / 2 - a[0](i / 600) * H * 0.46).toFixed(1);

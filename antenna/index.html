@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Antenna Patterns | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Shape an antenna beam from cosine harmonics, rotate it, and measure its beamwidth and lobes.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/antenna/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="Antenna Patterns | Signal Bench">
+<meta property="og:description" content="Shape an antenna beam from cosine harmonics, rotate it, and measure its beamwidth and lobes.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/antenna/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Antenna Patterns",
+  "url": "https://khaledmahmudkm.github.io/signalbench/antenna/",
+  "description": "Shape an antenna beam from cosine harmonics, rotate it, and measure its beamwidth and lobes.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>Antenna Patterns</h1>
+      <p>Beams from cosine harmonics</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Direction">
+        <h2>Direction</h2>
+        <div class="slider"><label for="rot">Rotate the pattern</label><output id="rotOut" for="rot">13°</output><input type="range" id="rot" data-k="rot" data-unit="°" value="13" min="-180" max="180" step="1"></div>
+        <button type="button" class="btn wide" id="spin" aria-pressed="false">Start rotating</button>
+      </div>
+      <div class="panel" role="group" aria-label="Harmonic amplitudes">
+        <h2>Harmonic amplitudes</h2>
+        <label class="text-field">Example patterns<select id="ex"><option value="">Choose a pattern</option><option value="start">Rotating beam (starting pattern)</option><option value="omni">Omnidirectional</option><option value="eight">Figure of eight</option><option value="card">Cardioid</option><option value="narrow">Narrow beam</option><option value="taper">Narrow beam, low side lobes</option></select></label>
+        <div class="fader"><label for="a0">a<sub>0</sub></label><input type="range" id="a0" data-k="a0" value="0.44" min="-2" max="2" step="0.01"><output id="a0Out" for="a0">0.44</output></div>
+        <div class="fader"><label for="a1">a<sub>1</sub></label><input type="range" id="a1" data-k="a1" value="1.46" min="-2" max="2" step="0.01"><output id="a1Out" for="a1">1.46</output></div>
+        <div class="fader"><label for="a2">a<sub>2</sub></label><input type="range" id="a2" data-k="a2" value="-0.72" min="-2" max="2" step="0.01"><output id="a2Out" for="a2">-0.72</output></div>
+        <div class="fader"><label for="a3">a<sub>3</sub></label><input type="range" id="a3" data-k="a3" value="-0.35" min="-2" max="2" step="0.01"><output id="a3Out" for="a3">-0.35</output></div>
+        <div class="fader"><label for="a4">a<sub>4</sub></label><input type="range" id="a4" data-k="a4" value="-1.16" min="-2" max="2" step="0.01"><output id="a4Out" for="a4">-1.16</output></div>
+        <div class="fader"><label for="a5">a<sub>5</sub></label><input type="range" id="a5" data-k="a5" value="-0.81" min="-2" max="2" step="0.01"><output id="a5Out" for="a5">-0.81</output></div>
+        <div class="fader"><label for="a6">a<sub>6</sub></label><input type="range" id="a6" data-k="a6" value="0" min="-2" max="2" step="0.01"><output id="a6Out" for="a6">0</output></div>
+        <div class="fader"><label for="a7">a<sub>7</sub></label><input type="range" id="a7" data-k="a7" value="0" min="-2" max="2" step="0.01"><output id="a7Out" for="a7">0</output></div>
+        <div class="fader"><label for="a8">a<sub>8</sub></label><input type="range" id="a8" data-k="a8" value="0" min="-2" max="2" step="0.01"><output id="a8Out" for="a8">0</output></div>
+        <div class="fader"><label for="a9">a<sub>9</sub></label><input type="range" id="a9" data-k="a9" value="0" min="-2" max="2" step="0.01"><output id="a9Out" for="a9">0</output></div>
+        <div class="fader"><label for="a10">a<sub>10</sub></label><input type="range" id="a10" data-k="a10" value="0" min="-2" max="2" step="0.01"><output id="a10Out" for="a10">0</output></div>
+        <button type="button" class="btn wide" id="zero">Set all to zero</button>
+      </div>
+      <div class="panel" role="group" aria-label="Display">
+        <h2>Display</h2>
+        <div class="row"><label for="scale">Scale</label><select id="scale" data-k="scale"><option value="field">Field strength</option><option value="power">Power</option><option value="db">Power in dB</option></select></div>
+        <div class="row"><label for="neg">Negative values</label><select id="neg" data-k="neg"><option value="mag">True direction</option><option value="opp">Opposite side</option></select></div>
+        <p class="hint">A negative value means that lobe has the opposite phase. &ldquo;Opposite side&rdquo; draws it as an ordinary polar graph would, as in Desmos.</p>
+      </div>
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div class="panel formula"><span id="live"></span></div>
+      <div id="pattern"></div>
+      <div id="cut"></div>
+      <div id="harm"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Rotate the starting pattern. It turns as one piece: the beamwidth and the size of every lobe stay the same. <a class="setup" href="#rot=60">Set this up</a></li>
+      <li>Set every amplitude to zero except <span class="tex">a_0</span>. The antenna sends equally in all directions, so it is omnidirectional. <a class="setup" href="#a0=1&amp;a1=0&amp;a2=0&amp;a3=0&amp;a4=0&amp;a5=0&amp;a6=0&amp;a7=0&amp;a8=0&amp;a9=0&amp;a10=0&amp;rot=0">Set this up</a></li>
+      <li>Use only <span class="tex">a_1</span>. You get a figure of eight: two equal lobes with opposite phase, and nothing at the sides. A short dipole has this shape. <a class="setup" href="#a0=0&amp;a1=1&amp;a2=0&amp;a3=0&amp;a4=0&amp;a5=0&amp;a6=0&amp;a7=0&amp;a8=0&amp;a9=0&amp;a10=0&amp;rot=0">Set this up</a></li>
+      <li>Add <span class="tex">a_0 = 1</span> and <span class="tex">a_1 = 1</span>. The two lobes add in front and cancel behind, which gives a cardioid with no signal at 180°. <a class="setup" href="#a0=1&amp;a1=1&amp;a2=0&amp;a3=0&amp;a4=0&amp;a5=0&amp;a6=0&amp;a7=0&amp;a8=0&amp;a9=0&amp;a10=0&amp;rot=0">Set this up</a></li>
+      <li>From the cardioid, change <span class="tex">a_1</span> to <span class="tex">-1</span>. The beam now points the other way, without any rotation. <a class="setup" href="#a0=1&amp;a1=-1&amp;a2=0&amp;a3=0&amp;a4=0&amp;a5=0&amp;a6=0&amp;a7=0&amp;a8=0&amp;a9=0&amp;a10=0&amp;rot=0">Set this up</a></li>
+      <li>Use only <span class="tex">a_0</span> and <span class="tex">a_2</span>. The front and the back are equal: even harmonics cannot tell one from the other. <a class="setup" href="#a0=1&amp;a1=0&amp;a2=1&amp;a3=0&amp;a4=0&amp;a5=0&amp;a6=0&amp;a7=0&amp;a8=0&amp;a9=0&amp;a10=0&amp;rot=0">Set this up</a></li>
+      <li>Use all ten harmonics at full strength. The beam is only about 15° wide, because sharp shapes need high harmonics. Side lobes appear next to it. <a class="setup" href="#a0=1&amp;a1=2&amp;a2=2&amp;a3=2&amp;a4=2&amp;a5=2&amp;a6=2&amp;a7=2&amp;a8=2&amp;a9=2&amp;a10=2&amp;rot=0">Set this up</a></li>
+      <li>Now let the amplitudes fall steadily from <span class="tex">a_1</span> to <span class="tex">a_{10}</span>. The side lobes drop from about <span class="tex">-13</span> dB to about <span class="tex">-26</span> dB, but the beam gets wider. <a class="setup" href="#a0=1&amp;a1=1.82&amp;a2=1.64&amp;a3=1.45&amp;a4=1.27&amp;a5=1.09&amp;a6=0.91&amp;a7=0.73&amp;a8=0.55&amp;a9=0.36&amp;a10=0.18&amp;rot=0&amp;scale=db">Set this up</a></li>
+      <li>Show the narrow beam in dB. Side lobes that looked small on the field scale are now easy to compare. <a class="setup" href="#a0=1&amp;a1=2&amp;a2=2&amp;a3=2&amp;a4=2&amp;a5=2&amp;a6=2&amp;a7=2&amp;a8=2&amp;a9=2&amp;a10=2&amp;rot=0&amp;scale=db">Set this up</a></li>
+      <li>On the starting pattern, switch negative values between true direction and opposite side. The lobes behind the antenna jump to the front, so a plain polar graph can mislead you about where the power goes. <a class="setup" href="#neg=opp">Set this up</a></li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Pattern</h3>
+        <div class="tex big">E(\theta) = a_0 + \sum_{n=1}^{10} a_n \cos\!\big(n(\theta - \theta_0)\big)</div>
+        <p><span class="tex">\theta</span> is the direction and <span class="tex">\theta_0</span> the rotation. The pattern is a Fourier series in angle instead of time.</p>
+      </div>
+      <div>
+        <h3>Finding the amplitudes</h3>
+        <div class="tex big">a_0 = \frac{1}{2\pi}\int_0^{2\pi} E(\theta)\,d\theta \qquad a_n = \frac{1}{\pi}\int_0^{2\pi} E(\theta)\cos(n\theta)\,d\theta</div>
+        <p>For a pattern that is symmetric about <span class="tex">\theta = 0</span>.</p>
+      </div>
+      <div>
+        <h3>Power pattern</h3>
+        <div class="tex big">P(\theta) = |E(\theta)|^2 \qquad P_\text{dB}(\theta) = 20\log_{10}\frac{|E(\theta)|}{|E|_\text{max}}</div>
+        <p>The dB scale is relative to the strongest direction, which is 0 dB.</p>
+      </div>
+      <div>
+        <h3>Half-power beamwidth</h3>
+        <div class="tex big">|E(\theta)| = \frac{|E|_\text{max}}{\sqrt{2}} \approx 0.707\,|E|_\text{max}</div>
+        <p>The width of the main lobe between the two directions where the power is half, or 3 dB lower.</p>
+      </div>
+      <div>
+        <h3>Front-to-back ratio</h3>
+        <div class="tex big">20\log_{10}\frac{|E(\theta_\text{max})|}{|E(\theta_\text{max} + 180^\circ)|}\ \text{dB}</div>
+      </div>
+      <div>
+        <h3>Directivity in this plane</h3>
+        <div class="tex big">D = \frac{|E|_\text{max}^2}{a_0^2 + \frac{1}{2}\sum_{n=1}^{10} a_n^2}</div>
+        <p>The strongest power divided by the average over all directions. A real antenna also has a pattern in the vertical direction, which is not included here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
