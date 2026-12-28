@@ -76,6 +76,11 @@
         <div class="slider" id="fmaxRow"><label for="fmax">Show frequencies up to</label><output id="fmaxOut" for="fmax">3000 Hz</output><input type="range" id="fmax" data-k="fmax" data-unit=" Hz" value="3000" min="200" max="20000" step="100"></div>
         <div class="row"><label for="unit">Spectrum in</label><select id="unit" data-k="unit"><option value="power">Power (W)</option><option value="amp">Amplitude (V)</option><option value="db">dB</option></select></div>
       </div>
+      <div class="panel" role="group" aria-label="Spectrogram">
+        <h2>Spectrogram</h2>
+        <label class="text-field" style="margin-bottom:4px">Window<select id="win" data-k="win"><option value="512">Short: best detail in time</option><option value="2048" selected>Medium</option><option value="8192">Long: best detail in frequency</option></select></label>
+        <div class="slider"><label for="range">Level range</label><output id="rangeOut" for="range">70 dB</output><input type="range" id="range" data-k="range" data-unit=" dB" value="70" min="30" max="110" step="5"></div>
+      </div>
       <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
       <div class="btns">
         <button type="reset" class="btn">Reset</button>
@@ -87,6 +92,7 @@
     <main class="plots">
       <div id="time"></div>
       <div id="freq"></div>
+      <div id="spec"></div>
       <div class="panel"><dl class="readout" id="readout"></dl></div>
     </main>
   </div>
@@ -98,6 +104,9 @@
       <li>Hum one steady note. You see several lines at equal spacing. The spacing is the pitch of your voice. <a class="setup" href="#fmax=1500">Set this up</a></li>
       <li>Say &ldquo;aaa&rdquo;, then &ldquo;eee&rdquo; at the same pitch. The lines stay at the same frequencies, but their heights change: that is what makes the vowels sound different.</li>
       <li>Say &ldquo;sss&rdquo; and show frequencies up to 12000 Hz. Its energy is spread over a wide, high band, more like noise than a tone. <a class="setup" href="#fmax=12000">Set this up</a></li>
+      <li>Whistle a note that slides up and down. The spectrogram draws the melody as a line, which the ordinary spectrum cannot show. <a class="setup" href="#fmax=4000">Set this up</a></li>
+      <li>Press several keys in the DTMF app and record them. In the spectrogram, each key is a pair of short bars, and you can read the whole number in order. <a class="setup" href="#fmax=2000">Set this up</a></li>
+      <li>Clap twice, then compare the short and the long spectrogram window. The short one shows exactly when each clap happened; the long one blurs them in time. <a class="setup" href="#fmax=12000&amp;win=512">Set this up</a></li>
       <li>Clap once. A very short sound has no clear pitch, and its spectrum covers a wide range. <a class="setup" href="#fmax=12000">Set this up</a></li>
       <li>Record a steady note, then shorten the part to analyze to 2%. The lines get wider: a short piece of sound gives less detail in frequency. <a class="setup" href="#len=2">Set this up</a></li>
       <li>Record a quiet room and switch the spectrum to dB. You may find a line at 60 Hz (50 Hz in many countries), which is hum from the power supply. <a class="setup" href="#unit=db&amp;fmax=400">Set this up</a></li>

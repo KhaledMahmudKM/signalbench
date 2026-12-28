@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Line Coding | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Send the same bits with NRZ, AMI, Manchester and other line codes, and compare their shapes, spectra and timing.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/linecode/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="Line Coding | Signal Bench">
+<meta property="og:description" content="Send the same bits with NRZ, AMI, Manchester and other line codes, and compare their shapes, spectra and timing.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/linecode/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Line Coding",
+  "url": "https://khaledmahmudkm.github.io/signalbench/linecode/",
+  "description": "Send the same bits with NRZ, AMI, Manchester and other line codes, and compare their shapes, spectra and timing.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="wide">
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>Line Coding</h1>
+      <p>The same bits as different voltage patterns</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Data">
+        <h2>Data</h2>
+        <label class="text-field">Bits to send<input type="text" id="bits" data-k="bits" value="01001100011" maxlength="64" spellcheck="false"></label>
+        <div class="row"><label for="rate">Bit rate (kbps)</label><input type="number" id="rate" data-k="rate" value="1" min="1" max="1000" step="1"></div>
+      </div>
+      <div class="panel" role="group" aria-label="Line codes">
+        <h2>Line codes</h2>
+        <label class="choice"><input type="checkbox" id="unrz" data-k="unrz"> Unipolar NRZ</label>
+        <label class="choice"><input type="checkbox" id="nrzl" data-k="nrzl" checked> Polar NRZ-L</label>
+        <label class="choice"><input type="checkbox" id="nrzi" data-k="nrzi"> NRZI</label>
+        <label class="choice"><input type="checkbox" id="rz" data-k="rz"> Polar RZ</label>
+        <label class="choice"><input type="checkbox" id="ami" data-k="ami" checked> Bipolar AMI</label>
+        <label class="choice"><input type="checkbox" id="pseudo" data-k="pseudo"> Pseudoternary</label>
+        <label class="choice"><input type="checkbox" id="manch" data-k="manch" checked> Manchester</label>
+        <label class="choice"><input type="checkbox" id="dman" data-k="dman"> Differential Manchester</label>
+        <label class="choice"><input type="checkbox" id="mlt3" data-k="mlt3"> MLT-3</label>
+        <label class="choice"><input type="checkbox" id="b8zs" data-k="b8zs"> B8ZS</label>
+        <label class="choice"><input type="checkbox" id="hdb3" data-k="hdb3"> HDB3</label>
+      </div>
+      <div class="panel" role="group" aria-label="Spectrum">
+        <h2>Spectrum</h2>
+        <label class="text-field">Calculate it from<select id="data" data-k="data"><option value="random">Long random data</option><option value="message">The bits above</option></select></label>
+        <div class="slider" id="spanRow"><label for="span">Show up to (× bit rate)</label><output id="spanOut" for="span"></output><input type="range" id="span" data-k="span" data-unit="" value="2.5" min="1" max="4" step="0.5"></div>
+        <p class="hint">Random data shows the typical spectrum of a code. A short message has its own shape.</p>
+      </div>
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div id="unrzT"></div>
+      <div id="unrzF"></div>
+      <div id="nrzlT"></div>
+      <div id="nrzlF"></div>
+      <div id="nrziT"></div>
+      <div id="nrziF"></div>
+      <div id="rzT"></div>
+      <div id="rzF"></div>
+      <div id="amiT"></div>
+      <div id="amiF"></div>
+      <div id="pseudoT"></div>
+      <div id="pseudoF"></div>
+      <div id="manchT"></div>
+      <div id="manchF"></div>
+      <div id="dmanT"></div>
+      <div id="dmanF"></div>
+      <div id="mlt3T"></div>
+      <div id="mlt3F"></div>
+      <div id="b8zsT"></div>
+      <div id="b8zsF"></div>
+      <div id="hdb3T"></div>
+      <div id="hdb3F"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+      <div class="panel" style="overflow-x:auto"><table class="map compare" id="table"></table></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Compare NRZ-L, AMI and Manchester in the spectrum. NRZ-L is strongest at 0 Hz, while the other two have nothing there, so they pass through transformers.</li>
+      <li>Send eight 1s. NRZ-L never changes, so the receiver cannot tell where one bit ends. AMI and Manchester keep changing. <a class="setup" href="#bits=11111111">Set this up</a></li>
+      <li>Send eight 0s. Now AMI is silent too, and only Manchester still changes. <a class="setup" href="#bits=00000000">Set this up</a></li>
+      <li>Send 1000000001 with AMI, B8ZS and HDB3. The last two replace the long run of 0s with pulses that break the alternating rule, so the receiver can find them and take them out. <a class="setup" href="#bits=1000000001&amp;nrzl=0&amp;manch=0&amp;b8zs=1&amp;hdb3=1">Set this up</a></li>
+      <li>Compare NRZ-L and Manchester. Manchester always has a change in the middle of a bit, but its spectrum is twice as wide. <a class="setup" href="#ami=0">Set this up</a></li>
+      <li>Compare NRZI and MLT-3 with only 1s. MLT-3 takes four bits for one full cycle, so its frequency is half that of NRZI. Fast Ethernet uses it to keep the frequency low on copper cable. <a class="setup" href="#bits=11111111&amp;nrzl=0&amp;ami=0&amp;manch=0&amp;nrzi=1&amp;mlt3=1">Set this up</a></li>
+      <li>Look at unipolar NRZ. Its average voltage is not zero, which wastes power, and the spectrum has a tall line at 0 Hz. <a class="setup" href="#unrz=1&amp;ami=0&amp;manch=0">Set this up</a></li>
+      <li>Compare AMI and pseudoternary. They are the same code with the roles of 0 and 1 swapped, so their spectra are equal. <a class="setup" href="#nrzl=0&amp;manch=0&amp;pseudo=1">Set this up</a></li>
+      <li>Follow differential Manchester by hand for 0100. Look only at the start of each bit: a change there means 0. <a class="setup" href="#bits=0100&amp;nrzl=0&amp;ami=0&amp;manch=0&amp;dman=1">Set this up</a></li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Polar NRZ</h3>
+        <div class="tex big">S(f) = V^2 T_b\, \operatorname{sinc}^2(f T_b)</div>
+        <p><span class="tex">T_b = 1/R_b</span> is the time per bit and <span class="tex">V</span> the voltage. All spectra here are divided by <span class="tex">V^2T_b</span>, so this one starts at 1. <span class="tex">\operatorname{sinc}(u) = \sin(\pi u)/(\pi u)</span>.</p>
+      </div>
+      <div>
+        <h3>Unipolar NRZ</h3>
+        <div class="tex big">S(f) = \frac{V^2 T_b}{4}\operatorname{sinc}^2(f T_b) + \frac{V^2}{4}\,\delta(f)</div>
+        <p>The last part is a line at 0 Hz: the DC level.</p>
+      </div>
+      <div>
+        <h3>Bipolar AMI</h3>
+        <div class="tex big">S(f) = V^2 T_b\, \operatorname{sinc}^2(f T_b)\,\sin^2(\pi f T_b)</div>
+        <p>Zero at 0 Hz, so there is no DC level.</p>
+      </div>
+      <div>
+        <h3>Manchester</h3>
+        <div class="tex big">S(f) = V^2 T_b\, \operatorname{sinc}^2\!\left(\frac{f T_b}{2}\right)\sin^2\!\left(\frac{\pi f T_b}{2}\right)</div>
+        <p>No DC level, but twice the bandwidth of NRZ.</p>
+      </div>
+      <div>
+        <h3>Signal changes</h3>
+        <div class="tex big">D = \frac{\text{signal elements}}{\text{second}} = \frac{R_b}{r}</div>
+        <p><span class="tex">D</span> is the signalling rate in baud and <span class="tex">r</span> the bits per signal element. For NRZ <span class="tex">r = 1</span>. Manchester needs two elements per bit, so <span class="tex">r = \tfrac{1}{2}</span>.</p>
+      </div>
+      <div>
+        <h3>Average voltage</h3>
+        <div class="tex big">V_\text{DC} = \frac{1}{N T_b}\int_0^{N T_b} v(t)\,dt</div>
+        <p>For the bits you typed.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

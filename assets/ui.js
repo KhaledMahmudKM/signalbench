@@ -15,7 +15,8 @@ SB.ui = (function () {
     if (!isFinite(v)) v = parseFloat(e.defaultValue);
     if (e.min !== "") v = Math.max(+e.min, v);
     if (e.max !== "") v = Math.min(+e.max, v);
-    return v;
+    // data-log sliders move evenly from 20 to 20000 and so on: the slider holds log10 of the value
+    return "log" in e.dataset ? +Math.pow(10, v).toPrecision(3) : v;
   }
   function radio(name) { return document.querySelector('input[name="' + name + '"]:checked').value; }
 
@@ -26,6 +27,7 @@ SB.ui = (function () {
       var v = q.get(k);
       if (e.type === "radio") { if (e.value === v) e.checked = true; }
       else if (e.type === "checkbox") e.checked = v === "1";
+      else if ("log" in e.dataset) { if (+v > 0) e.value = Math.log10(+v); }
       else if (e.tagName !== "SELECT" || Array.prototype.some.call(e.options, function (o) { return o.value === v; })) e.value = v;
     });
   }
@@ -34,14 +36,14 @@ SB.ui = (function () {
     controls().forEach(function (e) {
       if (e.type === "radio") { if (e.checked) q.set(e.dataset.k, e.value); }
       else if (e.type === "checkbox") q.set(e.dataset.k, e.checked ? "1" : "0");
-      else q.set(e.dataset.k, e.value);
+      else q.set(e.dataset.k, "log" in e.dataset ? num(e.id) : e.value);
     });
     try { history.replaceState(null, "", "#" + q); } catch (err) { /* some previews block this */ }
   }
   function fills() {
     Array.prototype.forEach.call(document.querySelectorAll("input[type=range]"), function (r) {
       r.style.setProperty("--fill", (r.value - r.min) / (r.max - r.min) * 100 + "%");
-      var o = $(r.id + "Out"); if (o) o.textContent = r.value + (r.dataset.unit || "");
+      var o = $(r.id + "Out"); if (o) o.textContent = ("log" in r.dataset ? num(r.id) : r.value) + (r.dataset.unit || "");
     });
   }
   // skipSave: true while something is animated, as browsers limit how often the address may change

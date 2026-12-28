@@ -2,7 +2,10 @@
 // Usage:  var p = new SB.Plot("elementId", { title, xLabel, yLabel });
 // Add legend: true to always keep a legend line, so the page never shifts.
 //         p.draw({ x:[min,max], y:[min,max], series:[{ type, name, x, y, color }] });
-// Series types: "line", "stem", "dots".
+// Series types: "line", "stem", "dots" (in order of x) and "scatter" (any order).
+// Also: logX / logY (give log10 of the values), labels: [{ x, y, text }],
+//       heat: { image, x0, x1, y0, y1, at(x, y), lo, hi, unit, csv() } for a spectrogram,
+//       and square: true in the options for equal scales on both axes.
 window.SB = window.SB || {};
 
 SB.Plot = (function () {
@@ -19,6 +22,15 @@ SB.Plot = (function () {
     var a = Math.abs(v);
     return String(+v.toFixed(a >= 1000 ? 1 : a >= 100 ? 2 : a >= 1 ? 3 : 4));
   }
+  function short(v) { return v >= 1000 ? fmt(+(v / 1000).toPrecision(3)) + "k" : fmt(+v.toPrecision(3)); }
+  function power10(v) { return v === 0 ? "1" : "10" + String(Math.round(v)).replace(/./g, function (c) { return c === "-" ? "\u207B" : "\u2070\u00B9\u00B2\u00B3\u2074\u2075\u2076\u2077\u2078\u2079"[c]; }); }
+  // one hue from white (0) to dark blue (1), for heat maps
+  var HEAT = [[255, 255, 255], [198, 221, 243], [92, 152, 212], [10, 95, 180], [5, 34, 74]];
+  function heatRGB(v) {
+    var p = Math.max(0, Math.min(1, v)) * (HEAT.length - 1), i = Math.min(HEAT.length - 2, Math.floor(p)), f = p - i;
+    return [0, 1, 2].map(function (k) { return Math.round(HEAT[i][k] + f * (HEAT[i + 1][k] - HEAT[i][k])); });
+  }
+  function heatColour(v) { return "rgb(" + heatRGB(v).join(",") + ")"; }
   function nearest(xs, v) {
     var lo = 0, hi = xs.length - 1;
     while (hi - lo > 1) { var m = (lo + hi) >> 1; if (xs[m] < v) lo = m; else hi = m; }
@@ -67,6 +79,9 @@ SB.Plot = (function () {
     c.fill = function () { path.forEach(function (p) { if (p[0] === "O") body.push('<circle cx="' + p[1] + '" cy="' + p[2] + '" r="' + p[3] + '" fill="' + c.fillStyle + '"' + extra() + "/>"); }); };
     c.fillRect = function (x, y, w2, h2) { body.push('<rect x="' + r(x) + '" y="' + r(y) + '" width="' + r(w2) + '" height="' + r(h2) + '" fill="' + c.fillStyle + '"' + extra() + "/>"); };
     c.measureText = function (t) { meter.font = c.font; return meter.measureText(t); };
+    c.drawImage = function (im, x, y, w2, h2) {
+      body.push('<image x="' + r(x) + '" y="' + r(y) + '" width="' + r(w2) + '" height="' + r(h2) + '" preserveAspectRatio="none" href="' + im.toDataURL("image/png") + '"' + extra() + "/>");
+    };
     c.fillText = function (t, x, y) {
       var size = parseFloat(c.font.match(/([\d.]+)px/)[1]);
       // shift by hand: Word and some editors ignore SVG baseline settings
@@ -79,6 +94,8 @@ SB.Plot = (function () {
         "<defs>" + defs.join("") + "</defs>\n" + body.join("\n") + "\n</svg>\n";
     };
   }
+
+  function place(tip, x, W, z) { tip.style.left = Math.max(2, Math.min((W * z) - tip.offsetWidth - 2, x * z)) + "px"; }
 
   function Plot(id, opts) {
     var self = this, root = document.getElementById(id);
@@ -115,7 +132,7 @@ SB.Plot = (function () {
     this.legend.hidden = !show;
     if (show) named.forEach(function (s) {
       var i = document.createElement("span"), k = document.createElement("i");
-      k.style.background = s.color; if (s.type === "dots") k.className = "dot"; if (s.dash) { k.style.background = "none"; k.style.borderTop = "2px dashed " + s.color; }
+      k.style.background = s.color; if (s.type === "dots" || s.type === "scatter") k.className = "dot"; if (s.dash) { k.style.background = "none"; k.style.borderTop = "2px dashed " + s.color; }
       i.appendChild(k); i.appendChild(document.createTextNode(s.name)); this.appendChild(i);
     }, this.legend);
     this.paint();
@@ -126,34 +143,47 @@ SB.Plot = (function () {
     var cv = this.cv, d = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
     if (!W) return;
     if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
-    var c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, W, H);
-    this.render(c, W, H, this.hover, this.tip);
+    // zoom enlarges text and lines together (lecture view), but never so much that a graph gets crowded
+    var z = this.z = Math.max(1, Math.min(Plot.zoom, W / 340, H / 140));
+    var c = cv.getContext("2d"); c.setTransform(d * z, 0, 0, d * z, 0, 0); c.clearRect(0, 0, W, H);
+    this.hy = this.hoverY / z;
+    this.render(c, W / z, H / z, this.hover === null ? null : this.hover / z, this.tip);
   };
 
   // Draw axes and series into any canvas context (screen or saved image).
   Plot.prototype.render = function (c, W, H, hx, tip) {
     var sp = this.spec;
-    var L = 58, R = 20, T = 12, B = 38, x0 = sp.x[0], x1 = sp.x[1], y0 = sp.y[0], y1 = sp.y[1];
+    var L = 64, R = sp.heat ? 78 : 20, T = 12, B = 38, x0 = sp.x[0], x1 = sp.x[1], y0 = sp.y[0], y1 = sp.y[1];
+    if (this.o.square) { var room = W - L - R - Math.min(W - L - R, H - T - B); if (room > 0) { L += room / 2; R += room / 2; } else B = H - T - (W - L - R); }
     function X(v) { return L + (v - x0) / (x1 - x0) * (W - L - R); }
     function Y(v) { return H - B - (v - y0) / (y1 - y0) * (H - T - B); }
 
     c.font = "12px " + FONT; c.lineWidth = 1; c.fillStyle = INK;
     if (this.o.polar) return this.renderPolar(c, W, H, hx, tip);
     var s = niceStep(x1 - x0, Math.max(3, W / 85)), v;
+    if (sp.heat) { c.drawImage(sp.heat.image, X(sp.heat.x0), Y(sp.heat.y1), X(sp.heat.x1) - X(sp.heat.x0), Y(sp.heat.y0) - Y(sp.heat.y1)); }
+    var grid = sp.heat ? "rgba(61,71,83,0.18)" : GRID;
     c.textAlign = "center"; c.textBaseline = "top";
-    for (v = Math.ceil(x0 / s - 1e-9) * s; v <= x1 + s * 1e-6; v += s) {
-      c.strokeStyle = GRID; c.beginPath(); c.moveTo(X(v), T); c.lineTo(X(v), H - B); c.stroke();
+    if (sp.logX) {
+      var wide = (W - L - R) / (x1 - x0) > 105;      // room for 2 and 5 between the powers of ten
+      for (var d = Math.floor(x0); d <= x1; d++) for (var m = 1; m < 10; m++) {
+        v = d + Math.log10(m); if (v < x0 - 1e-9 || v > x1 + 1e-9) continue;
+        c.strokeStyle = GRID; c.beginPath(); c.moveTo(X(v), T); c.lineTo(X(v), H - B); c.stroke();
+        if (m === 1 || (wide && (m === 2 || m === 5))) c.fillText(short(Math.pow(10, v)), X(v), H - B + 5);
+      }
+    } else for (v = Math.ceil(x0 / s - 1e-9) * s; v <= x1 + s * 1e-6; v += s) {
+      c.strokeStyle = grid; c.beginPath(); c.moveTo(X(v), T); c.lineTo(X(v), H - B); c.stroke();
       c.fillText(fmt(v), X(v), H - B + 5);
     }
-    s = niceStep(y1 - y0, H / 48);
+    s = sp.logY ? 1 : niceStep(y1 - y0, H / 48);
     c.textAlign = "right"; c.textBaseline = "middle";
     for (v = Math.ceil(y0 / s - 1e-9) * s; v <= y1 + s * 1e-6; v += s) {
-      c.strokeStyle = Math.abs(v) < s * 1e-6 ? AXIS : GRID;
+      c.strokeStyle = Math.abs(v) < s * 1e-6 && !sp.logY ? AXIS : grid;
       c.beginPath(); c.moveTo(L, Y(v)); c.lineTo(W - R, Y(v)); c.stroke();
-      c.fillText(fmt(v), L - 6, Y(v));
+      c.fillText(sp.logY ? power10(v) : fmt(v), L - 6, Y(v));
     }
-    c.textAlign = "center"; c.textBaseline = "bottom"; c.fillText(this.o.xLabel, (L + W - R) / 2, H - 3);
-    c.save(); c.translate(11, (T + H - B) / 2); c.rotate(-Math.PI / 2); c.textBaseline = "middle";
+    c.textAlign = "center"; c.textBaseline = "bottom"; c.fillText(this.o.xLabel, (L + W - R) / 2, H - B + 35);
+    c.save(); c.translate(L - 54, (T + H - B) / 2); c.rotate(-Math.PI / 2); c.textBaseline = "middle";
     c.fillText(sp.yLabel || this.o.yLabel, 0, 0); c.restore();
 
     // marks: { step, text: [...] } labels each bit or symbol along the top
@@ -173,7 +203,9 @@ SB.Plot = (function () {
       c.strokeStyle = c.fillStyle = q.color; c.globalAlpha = q.alpha || 1; c.lineWidth = q.width || 2;
       c.lineJoin = "round"; c.setLineDash(q.dash ? [5, 4] : []);
       var i, n = q.x.length, a, b;
-      if (q.type === "line") {
+      if (q.type === "scatter") {
+        for (i = 0; i < n; i++) { c.beginPath(); c.arc(X(q.x[i]), Y(q.y[i]), q.r || 2, 0, 7); c.fill(); }
+      } else if (q.type === "line") {
         c.beginPath();
         for (i = 0; i < n; i++) { if (i && q.x[i - 1] > x1) break; a = X(q.x[i]); b = Y(q.y[i]); i ? c.lineTo(a, b) : c.moveTo(a, b); }
         c.stroke();
@@ -191,10 +223,24 @@ SB.Plot = (function () {
       }
     });
     c.restore(); c.globalAlpha = 1; c.setLineDash([]);
+    if (sp.labels) { c.fillStyle = INK; c.textAlign = "center"; c.textBaseline = "bottom"; sp.labels.forEach(function (l) { c.fillText(l.text, X(l.x), Y(l.y) - 6); }); }
+    if (sp.heat) {
+      // colour key on the right
+      var kx = W - R + 14, kh = H - T - B, h = sp.heat;
+      for (var ki = 0; ki < 40; ki++) { c.fillStyle = heatColour(1 - ki / 39); c.fillRect(kx, T + ki * kh / 40, 12, kh / 40 + 0.6); }
+      c.fillStyle = INK; c.textAlign = "left"; c.textBaseline = "middle";
+      [0, 0.5, 1].forEach(function (f) { c.fillText(fmt(Math.round(h.lo + f * (h.hi - h.lo))) + (f === 1 ? " " + h.unit : ""), kx + 16, T + (1 - f) * kh); });
+      if (!tip) return;
+      if (hx === null || hx < L || hx > W - R || this.hy < T || this.hy > H - B) { tip.hidden = true; return; }
+      var hv = x0 + (hx - L) / (W - L - R) * (x1 - x0), hf = y1 - (this.hy - T) / kh * (y1 - y0);
+      tip.textContent = fmt(+hv.toFixed(3)) + " " + this.o.xUnit + ", " + Math.round(hf) + " " + this.o.yUnit + ": " + h.at(hv, hf).toFixed(0) + " " + h.unit;
+      tip.hidden = false; place(tip, hx + 14, W, this.z);
+      return;
+    }
 
     // hover: snap to the nearest point of the first series, read them all there
     if (!tip) return;
-    if (hx === null || hx < L - 8 || hx > W - R + 8) { tip.hidden = true; return; }
+    if (sp.noHover || hx === null || hx < L - 8 || hx > W - R + 8) { tip.hidden = true; return; }
     var at = x0 + (hx - L) / (W - L - R) * (x1 - x0), ref = sp.series[0];
     if (!ref || !ref.x.length) { tip.hidden = true; return; }
     if (sp.snap === "peak") at = peakNear(ref, at, 14 / (W - L - R) * (x1 - x0));
@@ -204,17 +250,17 @@ SB.Plot = (function () {
     c.beginPath(); c.moveTo(X(at), T); c.lineTo(X(at), H - B); c.stroke();
     tip.textContent = "";
     function row(t, col) { var e = document.createElement("div"); if (col) { var k = document.createElement("i"); k.style.background = col; e.appendChild(k); } e.appendChild(document.createTextNode(t)); tip.appendChild(e); }
-    row(fmt(at) + " " + (this.o.xUnit || ""));
+    row(fmt(sp.logX ? Math.pow(10, at) : at) + " " + (this.o.xUnit || ""));
     var unit = sp.yUnit || this.o.yUnit || "";
     sp.series.slice(0, 7).forEach(function (q) {
       if (!q.x.length || q.noTip) return;
       var i = nearest(q.x, at);
       c.fillStyle = q.color; c.beginPath(); c.arc(X(q.x[i]), Y(q.y[i]), 4, 0, 7); c.fill();
-      row((q.name ? q.name + ": " : "") + fmt(q.y[i]) + " " + unit, q.color);
+      row((q.name ? q.name + ": " : "") + (sp.logY ? Math.pow(10, q.y[i]).toExponential(1) : fmt(q.y[i])) + " " + unit, q.color);
     });
     tip.hidden = false;
-    var tw = tip.offsetWidth, px = X(at);
-    tip.style.left = Math.max(2, px + 12 + tw > W ? px - 12 - tw : px + 12) + "px";
+    var tw = tip.offsetWidth / this.z, px = X(at);
+    place(tip, px + 12 + tw > W ? px - 12 - tw : px + 12, W, this.z);
   };
 
   // Polar graph: series x is the angle in degrees, y is r. NaN breaks the line.
@@ -244,7 +290,7 @@ SB.Plot = (function () {
     c.fillStyle = INK; c.textAlign = "left"; c.lineWidth = 1;
     for (v = s; v <= lim * 1.001; v += s) c.fillText(fmt(v + (sp.base || 0)), cx + v / lim * R * Math.cos(1.31) + 3, cy - v / lim * R * Math.sin(1.31));
     if (!tip) return;
-    var best = 900, hit = null, hy = this.hoverY;
+    var best = 900, hit = null, hy = this.hy;
     if (hx !== null) sp.series.forEach(function (q) {
       for (var i = 0; i < q.x.length; i++) if (Math.abs(q.y[i]) <= lim) { var d = Math.pow(px(q, i) - hx, 2) + Math.pow(py(q, i) - hy, 2); if (d < best) { best = d; hit = [q, i]; } }
     });
@@ -252,7 +298,7 @@ SB.Plot = (function () {
     var X = px(hit[0], hit[1]), Y = py(hit[0], hit[1]);
     c.fillStyle = hit[0].color; c.beginPath(); c.arc(X, Y, 4, 0, 7); c.fill();
     tip.textContent = "angle " + fmt(hit[0].x[hit[1]]) + "\u00B0, " + (sp.tipName == null ? "r = " : sp.tipName) + fmt(hit[0].y[hit[1]] + (sp.base || 0)) + (sp.tipUnit || "");
-    tip.style.left = Math.max(2, Math.min(W - tip.offsetWidth - 2, X + 12)) + "px";
+    place(tip, X + 12, W, this.z);
   };
 
   // The graph with its title and legend. The size is fixed, whatever the
@@ -275,7 +321,7 @@ SB.Plot = (function () {
     c.font = "12px " + FONT; c.lineWidth = 2;
     items.forEach(function (i) {
       c.strokeStyle = c.fillStyle = i.s.color; c.beginPath();
-      if (i.s.type === "dots") { c.arc(i.x + 7, i.y, 3.5, 0, 7); c.fill(); }
+      if (i.s.type === "dots" || i.s.type === "scatter") { c.arc(i.x + 7, i.y, 3.5, 0, 7); c.fill(); }
       else { c.setLineDash(i.s.dash ? [4, 3] : []); c.moveTo(i.x, i.y); c.lineTo(i.x + 14, i.y); c.stroke(); c.setLineDash([]); }
       c.fillStyle = INK; c.fillText(i.s.name, i.x + 20, i.y);
     });
@@ -308,18 +354,22 @@ SB.Plot = (function () {
 
   Plot.prototype.csv = function () {
     var sp = this.spec; if (!sp) return;
+    if (sp.heat) return save(new Blob([sp.heat.csv()], { type: "text/csv" }), this.o.title, ".csv");
     var o = this.o, head = [], cols = [], n = 0;
+    function undo(log, a) { return log ? Array.prototype.map.call(a, function (v) { return Math.pow(10, v); }) : a; }
     sp.series.forEach(function (q, i) {
       var name = (q.name || "Series " + (i + 1)).replace(/"/g, "'");
       head.push('"' + name + " - " + o.xLabel + '"', '"' + name + " - " + (sp.yLabel || o.yLabel) + '"');
       var d = q.raw ? q.raw() : q;      // full data where the graph shows a thinned version
-      cols.push(d.x, d.y); n = Math.max(n, d.x.length);
+      cols.push(undo(sp.logX, d.x), undo(sp.logY, d.y)); n = Math.max(n, d.x.length);
     });
     var out = [head.join(",")];
     for (var i = 0; i < n; i++) out.push(cols.map(function (a) { return i < a.length && isFinite(a[i]) ? +a[i].toPrecision(8) : ""; }).join(","));
     save(new Blob([out.join("\n")], { type: "text/csv" }), o.title, ".csv");
   };
   Plot.fmt = fmt;
+  Plot.zoom = 1;
+  Plot.heatRGB = heatRGB;
 
   // Round a peak value up to a tidy axis limit.
   Plot.limit = function (v) { if (!(v > 1e-9)) return 1; var s = niceStep(v * 1.08, 4); return Math.ceil(v * 1.08 / s) * s; };

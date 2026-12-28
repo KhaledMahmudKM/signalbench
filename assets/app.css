@@ -46,6 +46,7 @@ input[type=range]::-moz-range-thumb{ width:14px; height:14px; border-radius:50%;
 .keypad{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
 .keypad .btn{ padding:0; height:50px; font-size:19px; } .keypad .btn.ext:not(.on){ color:var(--ink-2); border-color:var(--line-strong); }
 
+.compare{ min-width:620px; } .compare th,.compare td{ padding:6px 14px 6px 0; }
 .fader{ display:grid; grid-template-columns:30px 1fr 44px; align-items:center; gap:8px; min-height:30px; font-size:14px; } .fader input{ margin:6px 0; }
 .fader output{ text-align:right; font-weight:600; font-variant-numeric:tabular-nums; } .fader sub{ font-size:.75em; }
 
@@ -95,3 +96,40 @@ input[type=range]::-moz-range-thumb{ width:14px; height:14px; border-radius:50%;
 .quiz-note{ margin:8px 0 0; padding:8px 12px; background:var(--accent-soft); border-radius:6px; font-size:14px; }
 .quiz-bar{ display:flex; align-items:center; gap:14px; margin-top:18px; } .quiz-score{ font-weight:600; }
 .quiz code{ font-size:.95em; background:var(--page); padding:1px 4px; border-radius:3px; }
+
+/* ---------- lecture view (assets/lecture.js) ---------- */
+.lec-nav{ display:flex; align-items:center; gap:14px; }
+.lec-pick,.lec-nav .btn[title^="Show or"]{ display:none; }
+@media (max-width:860px){ .page-header .lec-nav .btn{ display:none; } }
+
+.lecture{ --f:calc(12px * var(--lz)); overflow:hidden; background:#fff; }
+.lecture .inner{ max-width:none; height:100vh; height:100dvh; padding:10px 18px; display:flex; flex-direction:column; }
+.lecture .page-header{ flex-wrap:nowrap; align-items:center; padding-bottom:7px; margin-bottom:8px; }
+.lecture .page-header h1{ font-size:calc(17px * var(--lz)); } .lecture .page-header p,.lecture .back,.lecture .panel h2,.lecture .hint,.lecture .tools{ display:none; }
+.lecture .inner > section,.lecture .inner > footer{ display:none; }
+.lecture .page-header .lec-nav .btn,.lecture .lec-pick{ display:block; font-size:max(14px, calc(9.5px * var(--lz))); white-space:nowrap; }
+.lecture .lec-pick select{ height:38px; font-size:inherit; }
+.lecture .bench{ flex:1; min-height:0; display:flex; flex-direction:column; align-items:stretch; gap:8px; }
+.lecture .panel,.lecture .scope-block{ border:0; padding:0; }
+
+/* the slim bar: only the main controls */
+.lecture:not(.lec-all) .side{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 30px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+.lecture:not(.lec-all) .side .panel{ display:contents; }
+.lecture:not(.lec-all) .side .panel > :not(.lec-main),.lecture:not(.lec-all) .side > .btns{ display:none; }
+.lecture:not(.lec-all) .side :is(.choice,.slider,.row,.text-field,.btn){ font-size:max(15px, var(--f)); margin:0; }
+.lecture:not(.lec-all) .side .slider{ flex:1 1 230px; max-width:420px; }
+.lecture:not(.lec-all) .side .btn{ width:auto; }
+.lecture:not(.lec-all) .side .warn{ order:9; flex-basis:100%; padding:5px 12px; font-size:max(14px, calc(10px * var(--lz))); }
+/* "More controls": the usual column on the left */
+.lecture.lec-all .bench{ display:grid; grid-template-columns:300px minmax(0,1fr); gap:22px; }
+.lecture.lec-all .side{ overflow-y:auto; align-content:start; padding-right:10px; } .lecture.lec-all .panel h2,.lecture.lec-all .hint{ display:block; }
+
+.lecture .plots{ flex:1; min-height:0; height:100%; gap:8px 22px; grid-template-columns:repeat(var(--cols),minmax(0,1fr)) !important; grid-template-rows:auto repeat(var(--rows),minmax(0,1fr)) auto; }
+.lecture .plots > .panel{ grid-column:1 / -1; }
+.lecture .formula{ min-height:0 !important; font-size:calc(12.5px * var(--lz)); overflow:hidden; }
+/* title and legend share one line */
+.lecture .scope-block{ display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); align-items:baseline; column-gap:24px; } .lecture .lec-off{ display:none; }
+.lecture .scope-label{ font-size:calc(12.5px * var(--lz)); margin:0; } .lecture .legend{ font-size:var(--f); min-height:0; line-height:1.4; margin:0; }
+.lecture .screen-wrap{ grid-column:1 / -1; grid-row:2; align-self:stretch; min-height:0; } .lecture .screen-wrap canvas{ position:absolute; inset:0; height:100% !important; }
+.lecture .tip{ font-size:var(--f); }
+.lecture .readout{ gap:2px 34px; } .lecture .readout > div{ display:flex; align-items:baseline; gap:8px; } .lecture .readout dt{ font-size:calc(10.5px * var(--lz)); } .lecture .readout dd{ font-size:calc(13px * var(--lz)); }

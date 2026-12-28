@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noise and Constellations | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Add noise to BPSK, QPSK, 8-PSK and QAM signals, count the bit errors, and compare them with theory and the Shannon limit.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/noise/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="Noise and Constellations | Signal Bench">
+<meta property="og:description" content="Add noise to BPSK, QPSK, 8-PSK and QAM signals, count the bit errors, and compare them with theory and the Shannon limit.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/noise/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Noise and Constellations",
+  "url": "https://khaledmahmudkm.github.io/signalbench/noise/",
+  "description": "Add noise to BPSK, QPSK, 8-PSK and QAM signals, count the bit errors, and compare them with theory and the Shannon limit.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body class="wide">
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>Noise and Constellations</h1>
+      <p>Bit errors and the Shannon limit</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Modulation">
+        <h2>Modulation</h2>
+        <label class="choice"><input type="radio" name="mod" data-k="mod" value="bpsk"> BPSK (1 bit per symbol)</label>
+        <label class="choice"><input type="radio" name="mod" data-k="mod" value="qpsk" checked> QPSK (2 bits)</label>
+        <label class="choice"><input type="radio" name="mod" data-k="mod" value="psk8"> 8-PSK (3 bits)</label>
+        <label class="choice"><input type="radio" name="mod" data-k="mod" value="qam16"> 16-QAM (4 bits)</label>
+        <label class="choice"><input type="radio" name="mod" data-k="mod" value="qam64"> 64-QAM (6 bits)</label>
+      </div>
+      <div class="panel" role="group" aria-label="Noise">
+        <h2>Noise</h2>
+        <div class="slider" id="ebRow"><label for="eb">Eb/N0</label><output id="ebOut" for="eb"></output><input type="range" id="eb" data-k="eb" data-unit=" dB" value="6" min="-4" max="24" step="0.5"></div>
+        <button type="button" class="btn wide" id="again">New noise</button>
+        <p class="hint">E<sub>b</sub>/N<sub>0</sub> compares the energy of one bit with the noise. A higher value means a cleaner signal.</p>
+      </div>
+      <div class="panel" role="group" aria-label="Display">
+        <h2>Display</h2>
+        <div class="slider" id="showRow"><label for="show">Symbols drawn</label><output id="showOut" for="show"></output><input type="range" id="show" data-k="show" data-unit="" value="2000" min="100" max="6000" step="100"></div>
+        <label class="choice"><input type="checkbox" id="lines" data-k="lines" checked> Show decision borders</label>
+        <label class="choice"><input type="checkbox" id="codes" data-k="codes" checked> Show the bits of each symbol</label>
+      </div>
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div class="panel formula"><span id="live"></span></div>
+      <div id="con"></div>
+      <div id="ber"></div>
+      <div id="cap" style="grid-column:1/-1"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Lower Eb/N0 step by step with QPSK. The clouds grow until they cross the borders, and the red points are symbols read wrongly. <a class="setup" href="#eb=2">Set this up</a></li>
+      <li>Go from 4 to 6 and then 8 dB with QPSK. Each small step cuts the errors much more than the one before. This steep drop is called the waterfall. <a class="setup" href="#eb=8">Set this up</a></li>
+      <li>Switch to 16-QAM at the same 6 dB. It sends twice as many bits per symbol, but the points are closer together, so there are many more errors. <a class="setup" href="#mod=qam16">Set this up</a></li>
+      <li>Compare BPSK and QPSK at the same Eb/N0. Their bit error rates are equal, yet QPSK sends twice as many bits in the same bandwidth. <a class="setup" href="#mod=bpsk">Set this up</a></li>
+      <li>Look at where the red points lie in 16-QAM. Nearly all errors land in the square next door, and thanks to Gray coding that costs just one bit. <a class="setup" href="#mod=qam16&amp;eb=8">Set this up</a></li>
+      <li>Set 64-QAM and find the Eb/N0 that gives about 1 error in 1000 bits. Then do the same for QPSK. The difference, about 8 dB, is the price of the higher speed. <a class="setup" href="#mod=qam64&amp;eb=14.5">Set this up</a></li>
+      <li>Set 64-QAM at 5 dB. The point is now above the Shannon limit, so no code of any kind could make this link reliable. <a class="setup" href="#mod=qam64&amp;eb=5">Set this up</a></li>
+      <li>Press New noise several times at 9 dB with QPSK. The measured rate jumps around because errors are rare. Counting rare errors takes a lot of bits. <a class="setup" href="#eb=9">Set this up</a></li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Received symbol</h3>
+        <div class="tex big">r = s + n \qquad \sigma^2 = \frac{N_0}{2}</div>
+        <p><span class="tex">s</span> is the point that was sent. The noise <span class="tex">n</span> is Gaussian, with spread <span class="tex">\sigma</span> in each direction.</p>
+      </div>
+      <div>
+        <h3>Energy per bit and per symbol</h3>
+        <div class="tex big">\frac{E_s}{N_0} = \frac{E_b}{N_0}\log_2 M</div>
+        <p><span class="tex">M</span> is the number of points. In dB, add <span class="tex">10\log_{10}(\log_2 M)</span>.</p>
+      </div>
+      <div>
+        <h3>BPSK and QPSK</h3>
+        <div class="tex big">P_b = Q\!\left(\sqrt{\frac{2E_b}{N_0}}\right)</div>
+        <p><span class="tex">Q(x)</span> is the chance that Gaussian noise is more than <span class="tex">x</span> times its spread above zero.</p>
+      </div>
+      <div>
+        <h3>8-PSK</h3>
+        <div class="tex big">P_b \approx \frac{2}{3}\,Q\!\left(\sqrt{\frac{6E_b}{N_0}}\,\sin\frac{\pi}{8}\right)</div>
+        <p>With Gray coding, when errors are rare.</p>
+      </div>
+      <div>
+        <h3>Square QAM</h3>
+        <div class="tex big">P_b \approx \frac{4}{\log_2 M}\left(1 - \frac{1}{\sqrt{M}}\right) Q\!\left(\sqrt{\frac{3\log_2 M}{M-1}\cdot\frac{E_b}{N_0}}\right)</div>
+        <p>With Gray coding, when errors are rare.</p>
+      </div>
+      <div>
+        <h3>Shannon limit</h3>
+        <div class="tex big">C = B\log_2\!\left(1 + \frac{S}{N}\right)</div>
+        <p>The highest error-free bit rate <span class="tex">C</span> in a bandwidth <span class="tex">B</span>. The graph shows <span class="tex">C/B</span>, with <span class="tex">S/N = E_s/N_0</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

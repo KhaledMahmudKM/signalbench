@@ -43,7 +43,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../assets/app.css">
 </head>
-<body class="wide">
+<body class="wide" data-lecture="type am fm kf">
 <div class="inner">
 
   <header class="page-header">
@@ -65,13 +65,13 @@
       </div>
       <div class="panel" role="group" aria-label="Message Tone">
         <h2>Message tone</h2>
-        <div class="slider" id="amRow"><label for="am">Amplitude</label><output id="amOut" for="am">1 V</output><input type="range" id="am" data-k="am" data-unit=" V" value="1" min="0" max="10" step="0.1"></div>
-        <div class="slider" id="fmRow"><label for="fm">Frequency</label><output id="fmOut" for="fm">1 Hz</output><input type="range" id="fm" data-k="fm" data-unit=" Hz" value="1" min="1" max="11" step="1"></div>
+        <div class="slider" id="amRow"><label for="am">Message amplitude</label><output id="amOut" for="am">1 V</output><input type="range" id="am" data-k="am" data-unit=" V" value="1" min="0" max="10" step="0.1"></div>
+        <div class="slider" id="fmRow"><label for="fm">Message frequency</label><output id="fmOut" for="fm">1 Hz</output><input type="range" id="fm" data-k="fm" data-unit=" Hz" value="1" min="1" max="11" step="1"></div>
       </div>
       <div class="panel" role="group" aria-label="Carrier">
         <h2>Carrier</h2>
-        <div class="slider" id="acRow"><label for="ac">Amplitude</label><output id="acOut" for="ac">2 V</output><input type="range" id="ac" data-k="ac" data-unit=" V" value="2" min="0.5" max="10" step="0.1"></div>
-        <div class="slider" id="fcRow"><label for="fc">Frequency</label><output id="fcOut" for="fc">10 Hz</output><input type="range" id="fc" data-k="fc" data-unit=" Hz" value="10" min="10" max="110" step="1"></div>
+        <div class="slider" id="acRow"><label for="ac">Carrier amplitude</label><output id="acOut" for="ac">2 V</output><input type="range" id="ac" data-k="ac" data-unit=" V" value="2" min="0.5" max="10" step="0.1"></div>
+        <div class="slider" id="fcRow"><label for="fc">Carrier frequency</label><output id="fcOut" for="fc">10 Hz</output><input type="range" id="fc" data-k="fc" data-unit=" Hz" value="10" min="10" max="110" step="1"></div>
         <div class="slider" id="kfRow"><label for="kf">FM sensitivity</label><output id="kfOut" for="kf">3 Hz/V</output><input type="range" id="kf" data-k="kf" data-unit=" Hz/V" value="3" min="0.5" max="10" step="0.5"></div>
       </div>
       <div class="panel" role="group" aria-label="Display">
@@ -170,5 +170,6 @@
 <script src="app.js"></script>
 <script src="quiz.js"></script>
 <script src="../assets/quiz.js"></script>
+<script src="../assets/lecture.js"></script>
 </body>
 </html>

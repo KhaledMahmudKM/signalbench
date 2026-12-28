@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sampling and Quantization | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Turn a wave into bits: change the sampling rate and the number of bits, then see and hear the result.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/sampling/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="Sampling and Quantization | Signal Bench">
+<meta property="og:description" content="Turn a wave into bits: change the sampling rate and the number of bits, then see and hear the result.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/sampling/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sampling and Quantization",
+  "url": "https://khaledmahmudkm.github.io/signalbench/sampling/",
+  "description": "Turn a wave into bits: change the sampling rate and the number of bits, then see and hear the result.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>Sampling and Quantization</h1>
+      <p>From a smooth wave to bits, and back</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Signal">
+        <h2>Signal</h2>
+        <label class="choice"><input type="radio" name="src" data-k="src" value="one" checked> One sine wave</label>
+        <label class="choice"><input type="radio" name="src" data-k="src" value="two"> Two sine waves (f and 1.5 f)</label>
+        <div class="slider" id="fRow"><label for="f">Frequency f</label><output id="fOut" for="f"></output><input type="range" id="f" data-k="f" data-unit=" Hz" value="440" min="50" max="8000" step="10"></div>
+        <div class="slider" id="ampRow"><label for="amp">Amplitude (% of full scale)</label><output id="ampOut" for="amp"></output><input type="range" id="amp" data-k="amp" data-unit="%" value="90" min="1" max="100" step="1"></div>
+      </div>
+      <div class="panel" role="group" aria-label="Digital conversion">
+        <h2>Digital conversion</h2>
+        <div class="slider" id="fsRow"><label for="fs">Sampling rate</label><output id="fsOut" for="fs"></output><input type="range" id="fs" data-k="fs" data-unit=" kHz" value="8" min="1" max="48" step="0.5"></div>
+        <div class="slider" id="bitsRow"><label for="bits">Bits per sample</label><output id="bitsOut" for="bits"></output><input type="range" id="bits" data-k="bits" data-unit="" value="3" min="1" max="16" step="1"></div>
+      </div>
+      <div class="panel" role="group" aria-label="Output">
+        <h2>Output</h2>
+        <label class="text-field">Turn samples back into a wave<select id="out" data-k="out"><option value="hold">Staircase (hold each value)</option><option value="smooth">Smooth (ideal low-pass filter)</option></select></label>
+        <div class="btns" style="margin-top:8px"><button type="button" class="btn" id="playIn">Original</button><button type="button" class="btn" id="playOut">Output</button></div>
+        <p class="hint">Press a button to listen. Start with the volume low.</p>
+      </div>
+      <div class="panel" role="group" aria-label="Display">
+        <h2>Display</h2>
+        <div class="slider" id="spanRow"><label for="span">Time shown</label><output id="spanOut" for="span"></output><input type="range" id="span" data-k="span" data-unit=" ms" value="3" min="1" max="50" step="1"></div>
+      </div>
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div class="panel formula"><span id="live"></span></div>
+      <div id="time"></div>
+      <div id="err"></div>
+      <div id="freq"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Raise the bits per sample from 3 to 4, 5 and 6. Each extra bit halves the steps and adds about 6 dB to the signal-to-noise ratio. <a class="setup" href="#bits=4">Set this up</a></li>
+      <li>Use 1 bit. Only two levels are left, so the output is a square wave, but you can still recognize the note. Compare the original and the output by ear. <a class="setup" href="#bits=1">Set this up</a></li>
+      <li>Use 3 bits and lower the amplitude to 10%. The wave now moves between only two levels, and the noise is almost as strong as the signal. <a class="setup" href="#amp=10">Set this up</a></li>
+      <li>Set the frequency to 5000 Hz with an 8 kHz sampling rate. The output is a 3000 Hz tone: aliasing. Listen to both. <a class="setup" href="#f=5000&amp;bits=12">Set this up</a></li>
+      <li>Set the frequency to 4000 Hz with an 8 kHz sampling rate. Every sample lands on zero, so the tone is lost. You need more than two samples per cycle. <a class="setup" href="#f=4000&amp;bits=12&amp;span=2">Set this up</a></li>
+      <li>Use 3000 Hz, 12 bits and the staircase output. There are under three samples per cycle, and it looks nothing like a sine wave. <a class="setup" href="#f=3000&amp;bits=12&amp;span=2">Set this up</a></li>
+      <li>Now switch that signal to the smooth output. The original wave comes back almost exactly: enough samples really are enough. <a class="setup" href="#f=3000&amp;bits=12&amp;span=2&amp;out=smooth">Set this up</a></li>
+      <li>Set 8 kHz and 8 bits, as in digital telephone lines. The bit rate is 64 kbps, a number you will meet again in networking. <a class="setup" href="#bits=8">Set this up</a></li>
+      <li>Set 44 kHz and 16 bits, close to a CD. The error is too small to see, and the noise is about 97 dB below the signal. <a class="setup" href="#fs=44&amp;bits=16">Set this up</a></li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Sampling</h3>
+        <div class="tex big">x[n] = x(n T_s) \qquad T_s = \frac{1}{f_s}</div>
+        <p><span class="tex">f_s</span> is the sampling rate.</p>
+      </div>
+      <div>
+        <h3>Sampling theorem</h3>
+        <div class="tex big">f_s &gt; 2 f_\text{max}</div>
+        <p>Then the samples hold everything needed to rebuild the wave exactly.</p>
+      </div>
+      <div>
+        <h3>Levels and step size</h3>
+        <div class="tex big">L = 2^b \qquad \Delta = \frac{2 V_\text{FS}}{L}</div>
+        <p><span class="tex">b</span> is the number of bits per sample. Here the full scale is <span class="tex">V_\text{FS} = 1</span> V, so the range is <span class="tex">-1</span> to <span class="tex">+1</span> V.</p>
+      </div>
+      <div>
+        <h3>Quantization</h3>
+        <div class="tex big">k = \left\lfloor \frac{x + V_\text{FS}}{\Delta} \right\rfloor \qquad x_q = -V_\text{FS} + \Delta\left(k + \tfrac{1}{2}\right)</div>
+        <p><span class="tex">k</span> is the number that is stored, in binary. The output is the middle of its step.</p>
+      </div>
+      <div>
+        <h3>Quantization error</h3>
+        <div class="tex big">|e| \le \frac{\Delta}{2} \qquad P_e \approx \frac{\Delta^2}{12}</div>
+        <p>The power formula assumes that every error between the limits is equally likely.</p>
+      </div>
+      <div>
+        <h3>Signal-to-noise ratio</h3>
+        <div class="tex big">\text{SNR} \approx 6.02\,b + 1.76 + 20\log_{10}\frac{A}{V_\text{FS}}\ \text{dB}</div>
+        <p>For one sine wave of amplitude <span class="tex">A</span>. Each extra bit adds about 6 dB.</p>
+      </div>
+      <div>
+        <h3>Rebuilding the wave</h3>
+        <div class="tex big">y(t) = \sum_n x_q[n]\,\operatorname{sinc}\!\left(\frac{t - nT_s}{T_s}\right)</div>
+        <p><span class="tex">\operatorname{sinc}(u) = \sin(\pi u)/(\pi u)</span>. This is the smooth output.</p>
+      </div>
+      <div>
+        <h3>Bit rate</h3>
+        <div class="tex big">R_b = b\, f_s</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="../assets/audio.js"></script>
+<script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

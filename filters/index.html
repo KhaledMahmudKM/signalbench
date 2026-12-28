@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filters | Signal Bench by Khaled Mahmud</title>
+<meta name="description" content="Apply low-pass, high-pass, band-pass and band-stop filters to test signals or your own audio, and hear the result.">
+<meta name="author" content="Khaled Mahmud">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://khaledmahmudkm.github.io/signalbench/filters/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Signal Bench">
+<meta property="og:title" content="Filters | Signal Bench">
+<meta property="og:description" content="Apply low-pass, high-pass, band-pass and band-stop filters to test signals or your own audio, and hear the result.">
+<meta property="og:url" content="https://khaledmahmudkm.github.io/signalbench/filters/">
+<meta property="og:image" content="https://khaledmahmudkm.github.io/signalbench/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal Bench: interactive signal processing tools">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Filters",
+  "url": "https://khaledmahmudkm.github.io/signalbench/filters/",
+  "description": "Apply low-pass, high-pass, band-pass and band-stop filters to test signals or your own audio, and hear the result.",
+  "author": {
+    "@type": "Person",
+    "name": "Khaled Mahmud"
+  },
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Signal Bench",
+    "url": "https://khaledmahmudkm.github.io/signalbench/"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../assets/app.css">
+</head>
+<body>
+<div class="inner">
+
+  <header class="page-header">
+    <div>
+      <h1>Filters</h1>
+      <p>Keep some frequencies, remove others</p>
+    </div>
+    <a class="back" href="../index.html">&larr; All apps</a>
+  </header>
+
+  <div class="bench">
+    <form class="side" id="controls" autocomplete="off">
+      <div class="panel" role="group" aria-label="Signal">
+        <h2>Signal</h2>
+        <label class="text-field">Input<select id="src" data-k="src"><option value="square">Square wave</option><option value="saw">Sawtooth wave</option><option value="two">Two tones (f and 10 f)</option><option value="hiss">Tone with hiss</option><option value="hum">Tone with 60 Hz hum</option><option value="white">White noise</option><option value="file">Audio file</option></select></label>
+        <div class="slider" id="fRow"><label for="f">Frequency f</label><output id="fOut" for="f"></output><input type="range" id="f" data-k="f" data-log data-unit=" Hz" value="2.30103" min="1.69897" max="3.30103" step="0.0001"></div>
+        <div class="slider" id="startRow"><label for="start">Part shown</label><output id="startOut" for="start"></output><input type="range" id="start" data-k="start" data-unit="%" value="0" min="0" max="100" step="1"></div>
+        <button type="button" class="btn wide" id="open">Open audio file</button>
+        <input type="file" id="file" accept="audio/*" hidden>
+      </div>
+      <div class="panel" role="group" aria-label="Filter">
+        <h2>Filter</h2>
+        <label class="choice"><input type="radio" name="kind" data-k="kind" value="lp" checked> Low-pass</label>
+        <label class="choice"><input type="radio" name="kind" data-k="kind" value="hp"> High-pass</label>
+        <label class="choice"><input type="radio" name="kind" data-k="kind" value="bp"> Band-pass</label>
+        <label class="choice"><input type="radio" name="kind" data-k="kind" value="bs"> Band-stop</label>
+        <div class="slider" id="fcRow"><label for="fc"><span id="fcName">Cut-off frequency</span></label><output id="fcOut" for="fc"></output><input type="range" id="fc" data-k="fc" data-log data-unit=" Hz" value="3" min="1.30103" max="4.20412" step="0.0001"></div>
+        <div class="slider" id="fc2Row"><label for="fc2">Upper cut-off</label><output id="fc2Out" for="fc2"></output><input type="range" id="fc2" data-k="fc2" data-log data-unit=" Hz" value="3.47712" min="1.30103" max="4.20412" step="0.0001"></div>
+        <div class="slider" id="orderRow"><label for="order">Order</label><output id="orderOut" for="order"></output><input type="range" id="order" data-k="order" data-unit="" value="4" min="1" max="8" step="1"></div>
+      </div>
+      <div class="panel" role="group" aria-label="Listen">
+        <h2>Listen</h2>
+        <div class="btns" style="margin-top:8px"><button type="button" class="btn" id="playIn">Before</button><button type="button" class="btn" id="playOut">After</button></div>
+        <p class="hint">Start with the volume low.</p>
+      </div>
+      <div class="panel" role="group" aria-label="Display">
+        <h2>Display</h2>
+        <div class="slider" id="spanRow"><label for="span">Time shown</label><output id="spanOut" for="span"></output><input type="range" id="span" data-k="span" data-unit=" ms" value="20" min="2" max="200" step="1"></div>
+      </div>
+      <p class="warn" id="warn" role="status" hidden style="margin:0"></p>
+      <div class="btns">
+        <button type="reset" class="btn">Reset</button>
+        <button type="button" class="btn" id="copyLink">Copy link</button>
+      </div>
+      <p class="hint" style="margin:0">Copy link gives you a web address that reopens this app with the settings you have now.</p>
+    </form>
+
+    <main class="plots">
+      <div class="panel formula"><span id="live"></span></div>
+      <div id="resp"></div>
+      <div id="time"></div>
+      <div id="freq"></div>
+      <div class="panel"><dl class="readout" id="readout"></dl></div>
+    </main>
+  </div>
+
+  <section class="panel try">
+    <h2>Things to try</h2>
+    <ul>
+      <li>Low-pass the 200 Hz square wave at 300 Hz. Only the first harmonic gets through at nearly full strength, so the square turns into a sine wave. <a class="setup" href="#fc=300">Set this up</a></li>
+      <li>Raise the cut-off to 700, 1500 and 5000 Hz. Each harmonic that gets through makes the edges steeper. Compare this with the Fourier Analysis app. <a class="setup" href="#fc=700">Set this up</a></li>
+      <li>High-pass the square wave at 2000 Hz. Only the edges remain as short spikes, because fast changes need high frequencies. <a class="setup" href="#kind=hp&amp;fc=2000">Set this up</a></li>
+      <li>Raise the order from 1 to 8. The gain at the cut-off stays at −3 dB, but beyond it the drop gets much steeper. <a class="setup" href="#order=1">Set this up</a></li>
+      <li>Low-pass the square wave at 2000 Hz with order 8. The edges overshoot and ring: that is the price of a very sharp filter. <a class="setup" href="#fc=2000&amp;order=8">Set this up</a></li>
+      <li>Choose the tone with 60 Hz hum and press Before, then After. A high-pass filter at 200 Hz removes the hum and keeps the 500 Hz tone. <a class="setup" href="#src=hum&amp;f=500&amp;kind=hp&amp;fc=200&amp;span=50">Set this up</a></li>
+      <li>Remove the same hum with a narrow band-stop filter from 50 to 70 Hz. This is a notch filter: it leaves the frequencies on both sides alone. <a class="setup" href="#src=hum&amp;f=500&amp;kind=bs&amp;fc=50&amp;fc2=70&amp;order=2&amp;span=50">Set this up</a></li>
+      <li>Choose the tone with hiss and keep only 400 to 600 Hz. Most of the hiss is gone. This is how a radio receiver picks out one channel. <a class="setup" href="#src=hiss&amp;f=500&amp;kind=bp&amp;fc=400&amp;fc2=600&amp;span=20">Set this up</a></li>
+      <li>Open a voice recording and keep 300 to 3400 Hz. It sounds like a telephone, but you can still understand every word. <a class="setup" href="#kind=bp&amp;fc=300&amp;fc2=3400&amp;src=file">Set this up</a></li>
+    </ul>
+  </section>
+
+  <section class="panel equations">
+    <h2>Equations</h2>
+    <div class="eqs">
+      <div>
+        <h3>Low-pass (Butterworth)</h3>
+        <div class="tex big">|H(f)| = \frac{1}{\sqrt{1 + (f/f_c)^{2n}}}</div>
+        <p><span class="tex">f_c</span> is the cut-off frequency and <span class="tex">n</span> the order. The app uses a digital version, which follows this closely below about 10 kHz.</p>
+      </div>
+      <div>
+        <h3>High-pass</h3>
+        <div class="tex big">|H(f)| = \frac{1}{\sqrt{1 + (f_c/f)^{2n}}}</div>
+        <p>The mirror image of the low-pass filter.</p>
+      </div>
+      <div>
+        <h3>Gain in dB</h3>
+        <div class="tex big">G = 20\log_{10}|H(f)| \qquad G(f_c) \approx -3\ \text{dB}</div>
+        <p>At the cut-off, half of the power gets through.</p>
+      </div>
+      <div>
+        <h3>Roll-off</h3>
+        <div class="tex big">20\,n\ \text{dB per decade} \approx 6\,n\ \text{dB per octave}</div>
+        <p>How fast the gain falls well beyond the cut-off.</p>
+      </div>
+      <div>
+        <h3>Band-pass</h3>
+        <div class="tex big">f_0 = \sqrt{f_1 f_2} \qquad W = f_2 - f_1</div>
+        <p><span class="tex">f_1</span> and <span class="tex">f_2</span> are the lower and upper cut-offs, <span class="tex">f_0</span> the center and <span class="tex">W</span> the bandwidth.</p>
+      </div>
+      <div>
+        <h3>Output spectrum</h3>
+        <div class="tex big">|Y(f)| = |H(f)|\,|X(f)|</div>
+        <p>Each frequency is only scaled. A filter like this cannot create new frequencies.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel check">
+    <h2>Check your understanding</h2>
+    <div id="quiz"></div>
+  </section>
+
+  <footer>Signal Bench, &copy; Khaled Mahmud</footer>
+</div>
+<script src="../assets/signal.js"></script>
+<script src="../assets/plot.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/math.js"></script>
+<script src="../assets/ui.js"></script>
+<script src="../assets/audio.js"></script>
+<script src="app.js"></script>
+<script src="quiz.js"></script>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
