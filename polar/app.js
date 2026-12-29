@@ -22,26 +22,29 @@
     function wrap(a, least) { return a.p < least ? "\\left(" + a.x + "\\right)" : a.x; }
     function sum() { var a = product(); while (op("+") || op("-")) { var s = tok[i++].op, b = product(); a = join(a, b, s); } return a; }
     function product() { var a = unary(); while (op("*") || op("/")) { var s = tok[i++].op, b = unary(); a = join(a, b, s); } return a; }
-    function minus(a) { return { f: function (t) { return -a.f(t); }, x: "-" + wrap(a, 2), p: 1 }; }
+    // the same piece as program text for the Code panel: c[0] is Python, c[1] is MATLAB
+    function code(a, least, i) { return a.p < least ? "(" + a.c[i] + ")" : a.c[i]; }
+    function pair(a, b, left, right, ops) { return [0, 1].map(function (i) { return code(a, left, i) + ops[i] + code(b, right, i); }); }
+    function minus(a) { return { f: function (t) { return -a.f(t); }, x: "-" + wrap(a, 2), p: 1, c: ["-" + code(a, 2, 0), "-" + code(a, 2, 1)] }; }
     function unary() { if (op("-")) { i++; return minus(unary()); } if (op("+")) { i++; return unary(); } return power(); }
     // MATLAB: -2^2 is -4, and 2^3^2 is (2^3)^2
     function power() { var a = atom(); while (op("^")) { i++; var neg = 1; while (op("-") || op("+")) { if (tok[i++].op === "-") neg = -neg; } var b = atom(); a = join(a, neg > 0 ? b : minus(b), "^"); } return a; }
     function join(a, b, s) {
       var f = a.f, g = b.f;
-      if (s === "+") return { f: function (t) { return f(t) + g(t); }, x: a.x + " + " + (b.x[0] === "-" ? wrap(b, 2) : b.x), p: 1 };
-      if (s === "-") return { f: function (t) { return f(t) - g(t); }, x: a.x + " - " + wrap(b, 2), p: 1 };
-      if (s === "*") { var r = wrap(b, 2); return { f: function (t) { return f(t) * g(t); }, x: wrap(a, 2) + (/^[\d]|^\\frac|^\{/.test(r) ? " \\cdot " : "\\,") + r, p: 2 }; }
-      if (s === "/") return { f: function (t) { return f(t) / g(t); }, x: "\\frac{" + a.x + "}{" + b.x + "}", p: 2 };
-      return { f: function (t) { return Math.pow(f(t), g(t)); }, x: a.trig && /^\d+$/.test(b.x) ? a.trig + "^{" + b.x + "}" + a.arg : "{" + wrap(a, 4) + "}^{" + b.x + "}", p: 3 };
+      if (s === "+") return { f: function (t) { return f(t) + g(t); }, x: a.x + " + " + (b.x[0] === "-" ? wrap(b, 2) : b.x), p: 1, c: pair(a, b, 1, b.x[0] === "-" ? 2 : 1, [" + ", " + "]) };
+      if (s === "-") return { f: function (t) { return f(t) - g(t); }, x: a.x + " - " + wrap(b, 2), p: 1, c: pair(a, b, 1, 2, [" - ", " - "]) };
+      if (s === "*") { var r = wrap(b, 2); return { f: function (t) { return f(t) * g(t); }, x: wrap(a, 2) + (/^[\d]|^\\frac|^\{/.test(r) ? " \\cdot " : "\\,") + r, p: 2, c: pair(a, b, 2, 3, [" * ", " .* "]) }; }
+      if (s === "/") return { f: function (t) { return f(t) / g(t); }, x: "\\frac{" + a.x + "}{" + b.x + "}", p: 2, c: pair(a, b, 2, 3, [" / ", " ./ "]) };
+      return { f: function (t) { return Math.pow(f(t), g(t)); }, x: a.trig && /^\d+$/.test(b.x) ? a.trig + "^{" + b.x + "}" + a.arg : "{" + wrap(a, 4) + "}^{" + b.x + "}", p: 3, c: pair(a, b, 4, 4, ["**", ".^"]) };
     }
     function atom() {
       var k = tok[i++];
       if (!k) throw new Error("The equation stops too early.");
-      if ("n" in k) return { f: function () { return k.n; }, x: String(k.n).replace(/e\+?(-?\d+)/, " \\cdot 10^{$1}"), p: /e/.test(k.n) ? 2 : 4 };
+      if ("n" in k) return { f: function () { return k.n; }, x: String(k.n).replace(/e\+?(-?\d+)/, " \\cdot 10^{$1}"), p: /e/.test(k.n) ? 2 : 4, c: [String(k.n), String(k.n)] };
       if (k.op === "(") { var a = sum(); need(")"); return a; }
       if (k.op) throw new Error("Something is missing before \u201C" + k.op + "\u201D.");
-      if (k.id === "t" || k.id === "theta") return { f: function (t) { return t; }, x: "t", p: 4 };
-      if (k.id === "pi") return { f: function () { return Math.PI; }, x: "\\pi", p: 4 };
+      if (k.id === "t" || k.id === "theta") return { f: function (t) { return t; }, x: "t", p: 4, c: ["t", "t"] };
+      if (k.id === "pi") return { f: function () { return Math.PI; }, x: "\\pi", p: 4, c: ["np.pi", "pi"] };
       if (!Object.prototype.hasOwnProperty.call(FN, k.id)) throw new Error("I don\u2019t know \u201C" + k.id + "\u201D. Use t for the angle.");
       if (!op("(")) throw new Error("Write " + k.id + " with brackets, such as " + k.id + "(t).");
       i++; var x = sum(), y = null;
@@ -51,6 +54,8 @@
       var out = { f: y ? function (t) { return f(x.f(t), y.f(t)); } : function (t) { return f(x.f(t)); }, p: 4 }, arg = "\\left(" + x.x + (y ? ",\\, " + y.x : "") + "\\right)";
       var special = { sqrt: "\\sqrt{" + x.x + "}", abs: "\\left|" + x.x + "\\right|", exp: "e^{" + x.x + "}", floor: "\\left\\lfloor " + x.x + "\\right\\rfloor", ceil: "\\left\\lceil " + x.x + "\\right\\rceil" };
       var name = { asin: "\\arcsin", acos: "\\arccos", atan: "\\arctan", log: "\\ln", log10: "\\log_{10}", log2: "\\log_{2}", sign: "\\operatorname{sgn}", round: "\\operatorname{round}", mod: "\\operatorname{mod}" }[k.id] || "\\" + k.id;
+      var np = { asin: "arcsin", acos: "arccos", atan: "arctan", min: "minimum", max: "maximum" }[k.id] || k.id;
+      out.c = [k.id === "round" ? "(np.sign(" + x.c[0] + ") * np.floor(np.abs(" + x.c[0] + ") + 0.5))" : "np." + np + "(" + x.c[0] + (y ? ", " + y.c[0] : "") + ")", k.id + "(" + x.c[1] + (y ? ", " + y.c[1] : "") + ")"];
       out.x = special[k.id] || name + arg;
       if (k.id === "exp") out.p = 3; else if (!special[k.id]) { out.p = 3; if (/^(sin|cos|tan|sinh|cosh|tanh)$/.test(k.id)) { out.trig = name; out.arg = arg; } }
       return out;
@@ -66,6 +71,7 @@
     var eqn, f, err = "";
     try { eqn = last = parse(eq); } catch (e) { err = e.message; eqn = last; }   // while typing, keep the last good curve
     if (!eqn) return ui.warn(err);
+    SB.equation = eqn.c;      // for the Code panel
     f = eqn.f; SB.math.live("r(t) = " + eqn.x);
     var turns = num("turns"), n = Math.ceil(1440 * turns), X = [], R = [], big = [];
     for (var i = 0; i <= n; i++) { var r = f(i / n * turns * 2 * Math.PI); X.push(i / n * turns * 360); R.push(isFinite(r) ? r : NaN); if (isFinite(r)) big.push(Math.abs(r)); }

@@ -90,7 +90,7 @@
     </form>
 
     <main class="plots">
-      <div class="panel formula"><span id="live"></span></div>
+      <div class="panel formula budget"><div id="chain"></div><span id="live"></span></div>
       <div id="steps"></div>
       <div id="pow"></div>
       <div id="rate" style="grid-column:1/-1"></div>
@@ -101,7 +101,7 @@
   <section class="panel try">
     <h2>Things to try</h2>
     <ul>
-      <li>Follow the first graph from left to right for Wi-Fi at home. The path takes away about 82 dB: only about 6 parts in a billion of the power are left.</li>
+      <li>Follow the diagram at the top from the input to the output for Wi-Fi at home. The path takes away about 82 dB: only about 6 parts in a billion of the power are left.</li>
       <li>In free space, double the distance from 100 m to 200 m. The received power falls by 6 dB, a quarter of what it was. <a class="setup" href="#n=2&amp;loss=0&amp;d=200">Set this up</a></li>
       <li>Raise the path loss exponent from 3 to 4, as in a building with many thick walls. The path now costs 12 dB more, although you did not move. <a class="setup" href="#n=4">Set this up</a></li>
       <li>Set the frequency to 2400 MHz instead of 5200 MHz. The received power rises by almost 7 dB, which is why 2.4 GHz Wi-Fi reaches farther. <a class="setup" href="#f=2400">Set this up</a></li>
@@ -171,6 +171,8 @@
 <script src="../assets/quiz.js"></script>
 <script src="../assets/lecture.js"></script>
 <script src="../units.js"></script>
+<script src="code.js"></script>
+<script src="../assets/code.js"></script>
 <script src="../assets/about.js"></script>
 </body>
 </html>

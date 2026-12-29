@@ -45,7 +45,7 @@ Everything runs in the browser. There is nothing to install and no account to cr
 | [Spread Spectrum](https://khaledmahmudkm.github.io/signalbench/dsss/) | Spread data with a PN code, add a jammer, and recover the bits |
 | [CDMA](https://khaledmahmudkm.github.io/signalbench/cdma/) | Four users on one frequency, Walsh and random codes, and the near-far problem |
 | [Frequency Hopping](https://khaledmahmudkm.github.io/signalbench/fhss/) | Hopping with a shared key against interference, jammers and listeners |
-| [Link Budget](https://khaledmahmudkm.github.io/signalbench/link/) | Received power, range and bit rate of a wireless link, with six typical examples |
+| [Link Budget](https://khaledmahmudkm.github.io/signalbench/link/) | Received power, range and bit rate of a wireless link, with a block diagram and six typical examples |
 | [Polar Plots](https://khaledmahmudkm.github.io/signalbench/polar/) | Plot polar equations written in MATLAB syntax |
 | [Antenna Patterns](https://khaledmahmudkm.github.io/signalbench/antenna/) | Shape a beam from cosine harmonics, rotate it, and measure beamwidth, lobes and directivity |
 
@@ -61,6 +61,15 @@ Everything runs in the browser. There is nothing to install and no account to cr
 ## Lecture view
 
 Every app has a **Lecture view** button that fills the screen with large graphs for a projector. The **Show** menu enlarges one graph; keys 1 to 9 do the same, 0 shows them all, and Esc leaves (in DTMF the number keys press the phone keypad instead). Analog Modulation, Line Coding, Digital Modulation and Spread Spectrum can also show only the waveforms or only the spectra. To open an app directly in this view, add `?view=lecture` to its address, before any `#`.
+
+## Python and MATLAB code
+
+Below its graphs, every app shows a program in **Python** or **MATLAB** that draws the same graphs with the current settings. Copy it, or save it as a `.py` or `.m` file, and run it on your own computer. The **Code** button on a graph shows the program for that graph alone.
+
+- **Python** needs `pip install numpy matplotlib`, and Filters also needs `scipy`.
+- **MATLAB** programs use no extra toolboxes, except Filters, which needs the Signal Processing Toolbox. They also run in the free [GNU Octave](https://octave.org), where Filters needs the `signal` package.
+
+The programs are in the `code.js` file of each app.
 
 ## For teaching
 
@@ -99,6 +108,7 @@ assets/ui.js                    controls, saved settings and Copy link
 assets/audio.js                 sound output
 assets/quiz.js                  the quiz at the end of each app
 assets/lecture.js               Lecture view
+assets/code.js                  the Code panel
 assets/about.js                 the About dialog; the date and author come from units.js
 assets/math.js                  equations, written in LaTeX
 assets/app.css                  layout and controls for the app pages

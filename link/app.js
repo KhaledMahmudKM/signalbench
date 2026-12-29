@@ -19,6 +19,36 @@
   function rateText(r) { return r >= 1000 ? fmt(+(r / 1000).toPrecision(3)) + " Gbit/s" : r >= 1 ? fmt(+r.toPrecision(3)) + " Mbit/s" : r >= 1e-3 ? fmt(+(r * 1000).toPrecision(3)) + " kbit/s" : fmt(+(r * 1e6).toPrecision(2)) + " bit/s"; }
   function s1(v) { return v.toFixed(1).replace(/^-0\.0$/, "0.0").replace("-", "\u2212"); }
 
+  // ---- block diagram: gains and losses in boxes, the power on the lines between them
+  var chain = $("chain"), parts = null;
+  function drawChain() {
+    if (!parts || !chain.clientWidth) return;
+    var z = document.body.classList.contains("lecture") ? Math.max(1, SB.Plot.zoom / 1.25) : 1, W = chain.clientWidth / z, wide = W >= 820, out = "";
+    function text(x, y, t, cls, anchor) { out += '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" class="' + cls + '" text-anchor="' + anchor + '">' + t + "</text>"; }
+    function sub(s) { return s.replace(/_(\w)(.*)/, '<tspan dy="3" font-size="10">$1</tspan><tspan dy="-3">$2</tspan>'); }
+    var n = parts.boxes.length, H, bw, bh = 58, i, line, at = 0;
+    if (wide) { bw = Math.min(150, Math.max(84, W * 0.125)); line = (W - n * bw) / (n + 1); H = 84; }
+    else { bw = Math.min(180, W * 0.56); line = 46; H = (n + 1) * line + n * bh; }
+    var mid = wide ? 42 : bw / 2 + 4;
+    for (i = 0; i <= n; i++) {
+      var end = at + line, half = at + line / 2, p = parts.powers[i];
+      if (wide) {
+        out += '<path class="wire" d="M' + at.toFixed(1) + " " + mid + "H" + (end - 7).toFixed(1) + '"/><path class="tip-arrow" d="M' + end.toFixed(1) + " " + mid + 'l-9 -5v10z"/><circle class="node" cx="' + half.toFixed(1) + '" cy="' + mid + '" r="4"/>';
+        text(half, mid - 11, p.value, "power", "middle"); text(half, mid + 20, sub(p.name), "what", "middle");
+      } else {
+        out += '<path class="wire" d="M' + mid + " " + at + "V" + (end - 7) + '"/><path class="tip-arrow" d="M' + mid + " " + end + 'l-5 -9h10z"/><circle class="node" cx="' + mid + '" cy="' + half + '" r="4"/>';
+        text(mid + 13, half + 5, p.value + (p.name ? '<tspan class="what" dx="7">' + sub(p.name) + "</tspan>" : ""), "power", "start");
+      }
+      if (i === n) break;
+      var b = parts.boxes[i], kind = Math.abs(b.db) < 0.05 ? "same" : b.db < 0 ? "loss" : "gain", x = wide ? end : 4, y = wide ? mid - bh / 2 : end;
+      out += '<rect class="box ' + kind + '" x="' + x.toFixed(1) + '" y="' + y + '" width="' + bw.toFixed(1) + '" height="' + bh + '" rx="6"/>';
+      text(x + bw / 2, y + 23, b.name, "name", "middle"); text(x + bw / 2, y + 44, (kind === "gain" ? "+" : "") + s1(b.db) + " dB", "change " + kind, "middle");
+      at = end + (wide ? bw : bh);
+    }
+    chain.innerHTML = '<svg viewBox="0 0 ' + W.toFixed(1) + " " + H + '" width="' + (W * z).toFixed(1) + '" height="' + (H * z).toFixed(1) + '" role="img" aria-label="' + parts.words + '">' + out + "</svg>";      // numbers and fixed text only
+  }
+  new ResizeObserver(drawChain).observe(chain);
+
   function update() {
     var pt = num("pt"), gt = num("gt"), gr = num("gr"), f = num("f"), d = num("d"), n = num("n"), loss = num("loss"), bw = num("bw"), nf = num("nf"), need = num("need");
     $("fOut").textContent = f >= 1000 ? fmt(+(f / 1000).toPrecision(3)) + " GHz" : fmt(f) + " MHz";
@@ -35,6 +65,11 @@
       series: [{ type: "line", name: "Signal after each step", color: BLUE, x: [0, 1, 2, 3, 4], y: at }, { type: "scatter", name: "Level", noLegend: true, noTip: true, color: BLUE, r: 4, x: [0, 1, 2, 3, 4], y: at },
         { type: "line", name: "Level the receiver needs", color: AMBER, dash: true, noTip: true, x: [-0.5, 4.5], y: [sens, sens] }, { type: "line", name: "Noise floor", color: RED, dash: true, noTip: true, x: [-0.5, 4.5], y: [floor, floor] }],
       labels: at.map(function (v, i) { return { x: i === 2 ? 2.25 : i, y: v, text: s1(v) }; }) });
+
+    parts = { boxes: [{ name: "TX antenna", db: gt }, { name: "Path", db: -path(d, n) }, { name: "Other losses", db: -loss }, { name: "RX antenna", db: gr }],
+      powers: at.map(function (v, i) { return { value: s1(v) + " dBm", name: ["P_t (input)", "EIRP", "", "", "P_r (output)"][i] }; }) };
+    parts.words = "Transmit power " + parts.powers[0].value + parts.boxes.map(function (b, i) { return ", " + b.name + " " + (b.db < 0 ? "" : "+") + s1(b.db) + " dB gives " + parts.powers[i + 1].value; }).join("");
+    drawChain();
 
     var end = Math.max(2, Math.min(9, Math.ceil(log(Math.max(d, Math.min(range, 1e9))) + 0.3))), X = [], P = [], F = [], C = [];
     for (var v = 0; v <= end + 1e-9; v += 0.02) { var m = Math.pow(10, v); X.push(v); P.push(got(m, n)); F.push(got(m, 2)); C.push(Math.max(-9, log(shannon(got(m, n) - floor)))); }

@@ -159,3 +159,20 @@ button.cell{ cursor:pointer; } button.cell:hover{ border-color:var(--accent); ba
 .lecture .frame{ gap:4px; } .lecture .frame-row{ font-size:var(--f); margin-top:4px; } .lecture .frame-name{ width:6em; } .lecture .cell{ width:calc(20px * var(--lz)); height:calc(22px * var(--lz)); font-size:calc(12.5px * var(--lz)); }
 .users td:first-child{ width:56px; } .users td:nth-child(2) input{ width:100%; } .users td:nth-child(3){ width:70px; }
 .lecture:not(.lec-all) .users td:nth-child(2)::after{ content:none; } .lecture:not(.lec-all) .users td:nth-child(3)::after{ content:" V"; } .lecture:not(.lec-all) .users input[type=text]{ width:6em; font-size:inherit; }
+
+/* ---------- Code panel (assets/code.js) ---------- */
+.code{ margin-top:16px; scroll-margin-top:12px; } .code > p{ margin:0 0 12px; max-width:75ch; }
+.code-bar{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin-bottom:10px; } .code-bar .btn{ width:auto; margin:0; }
+.code-tabs{ display:flex; } .code-tabs button{ min-height:38px; padding:0 16px; font:600 14px 'IBM Plex Sans',system-ui,sans-serif; color:var(--accent); background:#fff; border:1px solid var(--accent); cursor:pointer; }
+.code-tabs button:first-child{ border-radius:6px 0 0 6px; } .code-tabs button:last-child{ border-radius:0 6px 6px 0; border-left:0; } .code-tabs button[aria-pressed=true]{ color:#fff; background:var(--accent); }
+.code-pick{ display:flex; align-items:center; gap:8px; margin-right:auto; min-width:0; } .code-pick select{ width:auto; max-width:min(320px,60vw); }
+.code pre{ margin:0; max-height:460px; overflow:auto; padding:14px 16px; background:#f7f9fb; border:1px solid var(--line); border-radius:6px; font:13px/1.5 ui-monospace,'Cascadia Mono',Consolas,Menlo,monospace; tab-size:4; }
+.code pre + .hint{ margin-top:10px; } .code code{ font:inherit; } .c-note{ color:#1b6e3c; } .c-text{ color:#a2142f; }
+
+/* block diagram (Link Budget) */
+.budget{ flex-direction:column; align-items:stretch; gap:12px; padding-top:16px; padding-bottom:14px; } #chain{ min-width:0; } #chain svg{ display:block; font-family:'IBM Plex Sans',system-ui,sans-serif; }
+#chain .wire{ stroke:var(--ink); stroke-width:1.6; fill:none; } #chain .tip-arrow,#chain .node{ fill:var(--ink); }
+#chain .box{ fill:#fff; stroke-width:1.6; } #chain .box.same{ stroke:var(--line-strong); } #chain .box.gain{ fill:#eef7f1; stroke:#1b7a43; } #chain .box.loss{ fill:#fdf0ee; stroke:var(--warn); }
+#chain text{ fill:var(--ink); } #chain .name{ font-size:13px; } #chain .change{ font-size:16px; font-weight:600; } #chain .change.gain{ fill:#1b6e3c; } #chain .change.loss{ fill:var(--warn); }
+#chain .power{ font-size:14px; font-weight:600; } #chain .what{ font-size:12px; font-weight:400; fill:var(--ink-2); }
+.lecture .budget{ gap:4px; padding:0; }

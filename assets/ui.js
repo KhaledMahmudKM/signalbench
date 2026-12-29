@@ -47,7 +47,8 @@ SB.ui = (function () {
     });
   }
   // skipSave: true while something is animated, as browsers limit how often the address may change
-  function refresh(skipSave) { fills(); change(); if (skipSave !== true) save(); }
+  function refresh(skipSave) { fills(); change(); if (skipSave !== true) { save(); tell(); } }
+  function tell() { document.dispatchEvent(new Event("signalbench:change")); }      // the Code panel listens for this
 
   function init(onChange) {
     form = $("controls"); change = onChange;
@@ -56,7 +57,7 @@ SB.ui = (function () {
     form.addEventListener("input", refresh);
     form.addEventListener("change", function (e) { if (e.target.type === "number") { e.target.value = num(e.target.id); refresh(); } });
     form.addEventListener("reset", function () { setTimeout(refresh, 0); });
-    window.addEventListener("hashchange", function () { load(); fills(); change(); });
+    window.addEventListener("hashchange", function () { load(); fills(); change(); tell(); });
     var c = $("copyLink");
     c.addEventListener("click", function () {
       function say(t) { c.textContent = t; setTimeout(function () { c.textContent = "Copy link"; }, 1800); }
