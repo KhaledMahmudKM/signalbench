@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hidden Data in Audio | Signal Bench by Khaled Mahmud</title>
+<title>Hidden Data in Audio | Signal Bench</title>
 <meta name="description" content="Hide a message in the lowest bits of a sound, listen for the difference, and see how it can be found or destroyed.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -120,6 +120,28 @@
       <li>Turn off the repeating. A 13-character message needs only 136 of the 48,000 samples, so almost nothing in the sound changes. <a class="setup" href="#fill=0&amp;start=0">Set this up</a></li>
       <li>Save the sound as a WAV file, then open it with Find a message in a WAV file. The message comes back from the file alone.</li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>A few samples, before and after</h3>
+        <p>Digital sound is a list of numbers. In 16-bit sound each lies between <span class="tex">-32768</span> and <span class="tex">32767</span>. The lowest bit is worth just 1 of these steps, so replacing it moves a sample by at most 1. On the graph both versions lie on top of each other.</p>
+      </div>
+      <div>
+        <h3>Change to each sample</h3>
+        <p>The change is random, because message bits have nothing to do with the sound. Using <span class="tex">b</span> low bits allows changes of up to <span class="tex">2^b - 1</span> steps. More space for data therefore means more noise.</p>
+      </div>
+      <div>
+        <h3>Spectrum</h3>
+        <p>A random change is noise, and its power spreads evenly over all frequencies. With one low bit it lies about 90 dB below full scale, far weaker than the sound. The ear does not notice weak noise next to a louder sound. This is called masking.</p>
+      </div>
+      <div>
+        <h3>How often the lowest bit is 1</h3>
+        <p>Real silence has zeros in the lowest bit. Hidden data has a mix of zeros and ones everywhere. Such statistics reveal hidden data that nobody can hear. Finding it is called steganalysis.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OFDM | Signal Bench by Khaled Mahmud</title>
+<title>OFDM | Signal Bench</title>
 <meta name="description" content="Send data on 64 subcarriers at once, add an echo, and see how the cyclic prefix and the equalizer protect it.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -106,6 +106,28 @@
       <li>Raise the echo strength to 95%. Some subcarriers nearly vanish, and the equalizer amplifies their noise, so errors appear there. Real systems spread error-correcting codes over all subcarriers. <a class="setup" href="#echo=95">Set this up</a></li>
       <li>Switch to 64-QAM. The bit rate rises by half, but the faded subcarriers now make errors. Real systems use 64-QAM only when the signal is good enough. <a class="setup" href="#mod=qam64">Set this up</a></li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>Received symbols, all subcarriers</h3>
+        <p>Every subcarrier holds its own QAM point, and all of them are drawn in one graph. Tight clouds mean that the equalizer worked. Large clouds come from noise on weak subcarriers, or from symbols that run into each other when an echo is longer than the cyclic prefix.</p>
+      </div>
+      <div>
+        <h3>Channel gain at each subcarrier</h3>
+        <p>An echo adds to some frequencies and cancels others, which gives this wave of peaks and dips. The dips are <span class="tex">1/\tau</span> apart in frequency for an echo that comes <span class="tex">\tau</span> later. Each subcarrier is so narrow that its gain is nearly constant, so one complex number per subcarrier repairs it.</p>
+      </div>
+      <div>
+        <h3>Eight neighboring subcarriers</h3>
+        <p>A symbol of length <span class="tex">T</span> has a spectrum of the shape <span class="tex">\sin(\pi f T)/(\pi f T)</span>, with zeros every <span class="tex">1/T</span>. Placing the subcarriers exactly <span class="tex">1/T</span> apart puts each peak on the zeros of all the others. They overlap without disturbing each other, which saves bandwidth.</p>
+      </div>
+      <div>
+        <h3>One OFDM symbol</h3>
+        <p>The sum of all subcarriers looks like noise. The end of the symbol is copied to the front as the cyclic prefix. The echo of the symbol before dies out during the prefix, which the receiver throws away.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

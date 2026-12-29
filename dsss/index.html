@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Spread Spectrum | Signal Bench by Khaled Mahmud</title>
+<title>Spread Spectrum | Signal Bench</title>
 <meta name="description" content="Spread data with a PN code, add a jammer, and recover the bits with the right or the wrong code.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -110,6 +110,28 @@
       <li>Keep the 3 V jammer and set the PN code to a single 1, so there is no spreading. Now there are bit errors. <a class="setup" href="#jam=3&amp;pn=1">Set this up</a></li>
       <li>Go back to the 8-chip code and raise the jammer until errors appear, at about 6 V. Then change the PN code to 1001000110101111 with the same jammer. The errors are gone. <a class="setup" href="#jam=6">Set this up</a></li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>Data bits and their spectrum</h3>
+        <p>The data changes slowly, so its spectrum is narrow: the first zero is at the bit rate.</p>
+      </div>
+      <div>
+        <h3>PN code and its spectrum</h3>
+        <p>The PN code is a fast pattern of chips that looks random but is known to both sides. It repeats once for each bit, so its spectrum is made of separate lines, spaced by the bit rate and spread over the chip rate.</p>
+      </div>
+      <div>
+        <h3>Signal on the air and its spectrum</h3>
+        <p>Data times code changes as fast as the code. The same power is now spread over a band <span class="tex">L</span> times as wide, where <span class="tex">L</span> is the number of chips per bit. It can lie below the noise, which makes the signal hard to notice and hard to jam. A jammer shows as a narrow line.</p>
+      </div>
+      <div>
+        <h3>Despread at the receiver and its spectrum</h3>
+        <p>Multiplying by the same code a second time removes it, since <span class="tex">c(t)^2 = 1</span>. The data becomes narrow again. The jammer is multiplied only once, so it is spread out instead. Averaging over each bit then removes most of it. The improvement is the processing gain, <span class="tex">10\log_{10} L</span> in dB.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

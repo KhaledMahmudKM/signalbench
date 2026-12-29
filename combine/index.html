@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Combining Sine Waves | Signal Bench by Khaled Mahmud</title>
+<title>Combining Sine Waves | Signal Bench</title>
 <meta name="description" content="Add up to five sine waves and see the result in the time and frequency domains.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -133,6 +133,28 @@
       <li>Use amplitudes 9, 3 and 1.8 V at 1, 3 and 5 Hz. The sum starts to look like a square wave. The Fourier Analysis app takes this further. <a class="setup" href="#on2=1&amp;on5=0&amp;a1=9&amp;a2=3&amp;f2=3&amp;a3=1.8&amp;f3=5&amp;fs=50">Set this up</a></li>
       <li>Set S1 to 2 Hz and S2 to 3 Hz, then press Listen. The 3:2 ratio is the musical interval called a perfect fifth. <a class="setup" href="#on3=0&amp;on5=0&amp;on2=1&amp;f1=2&amp;f2=3">Set this up</a></li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>Component signals</h3>
+        <p>These are the separate sine waves. Any signal that repeats can be built from sine waves like these, with the right amplitudes, frequencies and phases.</p>
+      </div>
+      <div>
+        <h3>Combined signal, time domain</h3>
+        <p>The voltages add at every moment. Where the waves are in step they strengthen each other, and where they are opposite they cancel. The shape can look complicated even with only two or three waves.</p>
+      </div>
+      <div>
+        <h3>Combined signal, frequency domain</h3>
+        <p>The spectrum separates the waves again: one line for each. The lines are <span class="tex">1/T</span> apart, where <span class="tex">T</span> is the length of the recording. A wave between two bins leaks into its neighbors. A wave above <span class="tex">f_s/2</span> folds back to a lower frequency, which is called aliasing.</p>
+      </div>
+      <div>
+        <h3>Why this works</h3>
+        <p>The Fourier transform is linear: the spectrum of a sum is the sum of the spectra. Different frequencies do not disturb each other, so their powers simply add.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

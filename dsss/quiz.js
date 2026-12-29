@@ -65,5 +65,49 @@ window.QUIZ = {"questions": [
     ],
     "answer": 0,
     "explanation": "The receiver must be synchronized to within a fraction of a chip. Good PN codes make the mismatch easy to detect."
+  },
+  {
+    "q": "What happens to the total power of a signal when it is spread?",
+    "options": [
+      "It stays the same, over a wider band",
+      "It grows in step with the code length",
+      "It falls to zero",
+      "It doubles"
+    ],
+    "answer": 0,
+    "explanation": "The power per hertz falls, but the total does not change."
+  },
+  {
+    "q": "GPS uses 1023 chips in each code period. What processing gain does that give?",
+    "options": [
+      "10 dB",
+      "1023 dB",
+      "30 dB",
+      "3 dB"
+    ],
+    "answer": 2,
+    "explanation": "$10\\log_{10} 1023 \\approx 30$ dB. This is why GPS works below the noise."
+  },
+  {
+    "q": "Why should a PN code look random?",
+    "options": [
+      "It is then easier for both sides to remember it",
+      "It uses less power",
+      "It makes the bits longer",
+      "It then matches only itself, in the right position"
+    ],
+    "answer": 3,
+    "explanation": "The receiver can then find the right timing and ignore other signals."
+  },
+  {
+    "q": "A listener sees only what looks like noise on a wide band. What could be there?",
+    "options": [
+      "Certainly nothing",
+      "A spread signal below the noise",
+      "Only thermal noise",
+      "A signal that uses no power at all"
+    ],
+    "answer": 1,
+    "explanation": "Without the code it is hard to tell the two apart."
   }
 ]};

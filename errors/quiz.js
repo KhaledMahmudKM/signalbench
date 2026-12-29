@@ -65,5 +65,49 @@ window.QUIZ = {"questions": [
     ],
     "answer": 3,
     "explanation": "Anyone can calculate a CRC, checksum or Hamming code. An HMAC cannot be calculated without the key."
+  },
+  {
+    "q": "What is the Hamming distance between 10110 and 10011?",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "They differ in the third and the fifth bit."
+  },
+  {
+    "q": "A code has a smallest distance of 3 between valid frames. What can it do?",
+    "options": [
+      "Repair one wrong bit in a frame",
+      "Repair any three wrong bits in a frame",
+      "Find no errors",
+      "Encrypt the frame"
+    ],
+    "answer": 0,
+    "explanation": "A frame with one wrong bit is still closest to the right one."
+  },
+  {
+    "q": "Random noise replaces a whole frame with a CRC-16. How often does it look valid, about?",
+    "options": [
+      "1 in 16",
+      "Never",
+      "1 in 256",
+      "1 in 65,536"
+    ],
+    "answer": 3,
+    "explanation": "$2^{-16} = 1/65{,}536$."
+  },
+  {
+    "q": "Memory in servers repairs single-bit errors. Why not just detect them?",
+    "options": [
+      "Repair needs fewer check bits",
+      "Memory cannot ask the sender to send again",
+      "Detection is slower",
+      "Errors in memory always come in pairs of two bits"
+    ],
+    "answer": 1,
+    "explanation": "The original value is gone, so the check bits must be enough to restore it."
   }
 ]};

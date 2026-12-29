@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DTMF | Signal Bench by Khaled Mahmud</title>
+<title>DTMF | Signal Bench</title>
 <meta name="description" content="Press telephone keys to hear each dual tone and see its two frequencies.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -117,6 +117,24 @@
       <li>Turn on the Hann window. The small ripples beside each peak almost disappear, but the peaks get wider. <a class="setup" href="#hann=1">Set this up</a></li>
       <li>Telephone lines carry roughly 300 to 3400 Hz. Check that all eight tones fit inside that range.</li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>Time domain</h3>
+        <p>Each key sends two sine waves at the same time, one from the low group and one from the high group. Their sum swells and fades as the two waves move in and out of step.</p>
+      </div>
+      <div>
+        <h3>Frequency domain</h3>
+        <p>The spectrum shows the two tones as separate peaks, which gives the row and the column of the key. A short tone cannot fill just one frequency: its peak is about <span class="tex">1/T</span> wide. The dots are the FFT bins, also <span class="tex">1/T</span> apart. The curve between them comes from adding zeros, which draws the peak more finely but adds no new information.</p>
+      </div>
+      <div>
+        <h3>Why these frequencies</h3>
+        <p>No DTMF frequency is a multiple of another, and no sum or difference of two of them gives a third. Distortion on the line, which creates multiples, sums and differences, therefore cannot imitate a key.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

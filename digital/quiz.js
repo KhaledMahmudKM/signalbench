@@ -65,5 +65,49 @@ window.QUIZ = {"questions": [
     ],
     "answer": 3,
     "explanation": "Noise usually turns a symbol into its neighbour. With this Gray code, that gives one wrong bit instead of two."
+  },
+  {
+    "q": "Going from binary to 4-ary PSK at the same bit rate, what happens to the bandwidth?",
+    "options": [
+      "It doubles",
+      "It stays the same",
+      "It halves",
+      "It becomes four times as large"
+    ],
+    "answer": 2,
+    "explanation": "Two bits per symbol means half as many symbols per second."
+  },
+  {
+    "q": "Which signal suffers most when the amplitude changes on the way?",
+    "options": [
+      "ASK",
+      "PSK",
+      "FSK",
+      "All the same"
+    ],
+    "answer": 0,
+    "explanation": "ASK holds the data in the amplitude itself."
+  },
+  {
+    "q": "What does multiplying the data by a carrier do to its spectrum?",
+    "options": [
+      "It makes it narrower",
+      "It removes the side lobes on both sides",
+      "It turns it into one line",
+      "It moves it to the carrier frequency"
+    ],
+    "answer": 3,
+    "explanation": "The shape stays the same, but it is now centered on the carrier."
+  },
+  {
+    "q": "How many bits does each symbol carry with 16 different symbols?",
+    "options": [
+      "2",
+      "4",
+      "8",
+      "16"
+    ],
+    "answer": 1,
+    "explanation": "$\\log_2 16 = 4$ bits."
   }
 ]};

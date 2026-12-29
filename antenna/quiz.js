@@ -65,5 +65,49 @@ window.QUIZ = {"questions": [
     ],
     "answer": 3,
     "explanation": "Rotation adds the same angle to every part of the pattern, so its shape and all measurements of the shape stay the same."
+  },
+  {
+    "q": "You lower the higher harmonics smoothly instead of cutting them off. What happens?",
+    "options": [
+      "Lower side lobes, but a wider beam",
+      "A narrower beam and higher side lobes",
+      "The beam turns",
+      "Nothing"
+    ],
+    "answer": 0,
+    "explanation": "This tapering is also used in real antenna arrays."
+  },
+  {
+    "q": "Why are side lobes a security concern?",
+    "options": [
+      "They use another frequency that nobody checks",
+      "They encrypt the signal",
+      "They send the signal where you did not intend",
+      "They stop the main beam"
+    ],
+    "answer": 2,
+    "explanation": "Someone beside or behind the antenna may still receive enough."
+  },
+  {
+    "q": "An antenna is used to receive instead of send. How does its pattern change?",
+    "options": [
+      "It becomes a circle",
+      "It stays the same",
+      "It is turned by 180°",
+      "The side lobes disappear"
+    ],
+    "answer": 1,
+    "explanation": "Antennas work the same way in both directions. This is called reciprocity."
+  },
+  {
+    "q": "A network camera must reach one far access point. Which pattern is best?",
+    "options": [
+      "The same in all directions",
+      "Two equal beams",
+      "A wide beam upwards",
+      "One narrow beam towards it"
+    ],
+    "answer": 3,
+    "explanation": "It puts the power where it is needed and collects less interference."
   }
 ]};

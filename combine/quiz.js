@@ -65,5 +65,49 @@ window.QUIZ = {"questions": [
     ],
     "answer": 0,
     "explanation": "The limit is $f_s/2$. That is just above the highest frequency people can hear, about 20,000 Hz."
+  },
+  {
+    "q": "Waves of 100 Hz and 104 Hz play together at equal strength. What do you hear?",
+    "options": [
+      "Two tones that take turns every quarter second",
+      "A single steady tone",
+      "One tone that pulses 4 times a second",
+      "Silence"
+    ],
+    "answer": 2,
+    "explanation": "The waves drift in and out of step 4 times a second. This is called beating."
+  },
+  {
+    "q": "A recording lasts 2 s. How far apart are the lines of its spectrum?",
+    "options": [
+      "0.5 Hz",
+      "1 Hz",
+      "2 Hz",
+      "4 Hz"
+    ],
+    "answer": 0,
+    "explanation": "The spacing is $1/T = 1/2$ Hz."
+  },
+  {
+    "q": "What does it mean that the Fourier transform is linear?",
+    "options": [
+      "Its graph is a straight line",
+      "It works only for sine waves",
+      "The strongest wave decides where the lines are",
+      "The spectrum of a sum is the sum of the spectra"
+    ],
+    "answer": 3,
+    "explanation": "This is why each wave keeps its own line, whatever else is in the signal."
+  },
+  {
+    "q": "You raise the sampling rate but keep the recording length. What changes in the spectrum?",
+    "options": [
+      "The lines move closer together",
+      "It covers higher frequencies",
+      "The waves get stronger",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "The range is $f_s/2$. The spacing depends only on the length."
   }
 ]};

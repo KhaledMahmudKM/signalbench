@@ -65,5 +65,49 @@ window.QUIZ = {"questions": [
     ],
     "answer": 2,
     "explanation": "In its pattern, $r$ is zero at $t = 0^\\circ$ and $180^\\circ$, which is the line of the wire."
+  },
+  {
+    "q": "What does the constant equation r = 2 look like in a polar plot?",
+    "options": [
+      "A straight line",
+      "A spiral",
+      "A point",
+      "A circle"
+    ],
+    "answer": 3,
+    "explanation": "The distance is the same in every direction."
+  },
+  {
+    "q": "How do you turn a polar shape by 30° without changing it?",
+    "options": [
+      "Multiply r by 30 and divide by 360",
+      "Replace t by t minus 30°",
+      "Add 30 to r",
+      "Use more turns"
+    ],
+    "answer": 1,
+    "explanation": "Every value of r then appears 30° later."
+  },
+  {
+    "q": "In the graph of r against angle, the curve touches zero at 90°. What does an antenna with this pattern do there?",
+    "options": [
+      "It sends its strongest signal in that direction",
+      "It sends backwards",
+      "It sends almost nothing in that direction",
+      "It changes frequency"
+    ],
+    "answer": 2,
+    "explanation": "A zero of r is a null of the pattern."
+  },
+  {
+    "q": "Which equation gives a spiral?",
+    "options": [
+      "`t/(2*pi)`",
+      "`cos(t)`",
+      "`sin(4*t)`",
+      "`1`"
+    ],
+    "answer": 0,
+    "explanation": "The distance keeps growing as the angle grows."
   }
 ]};

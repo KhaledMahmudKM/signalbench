@@ -65,5 +65,49 @@ window.QUIZ = {"questions": [
     ],
     "answer": 2,
     "explanation": "Fading both ends avoids the sudden start and stop that spread energy into nearby bins."
+  },
+  {
+    "q": "You want to see the exact moment of a hand clap. Which spectrogram window is best?",
+    "options": [
+      "A long one",
+      "The length does not matter",
+      "A short one",
+      "No window at all"
+    ],
+    "answer": 2,
+    "explanation": "Short windows show timing well and frequency poorly."
+  },
+  {
+    "q": "What can a spectrogram show that a single spectrum cannot?",
+    "options": [
+      "When each frequency was present",
+      "Which frequencies were present",
+      "The loudness of the sound",
+      "The sampling rate"
+    ],
+    "answer": 0,
+    "explanation": "A single spectrum averages over the whole part you chose."
+  },
+  {
+    "q": "A spoken \"s\" fills a wide band without separate lines. Why?",
+    "options": [
+      "It is louder than other sounds",
+      "It is a noise and has no pitch",
+      "Its pitch is too low to see",
+      "The microphone cannot record it"
+    ],
+    "answer": 1,
+    "explanation": "Without a repeating pattern there are no harmonics."
+  },
+  {
+    "q": "One tone is at −20 dB and another at −60 dB. How do their amplitudes compare?",
+    "options": [
+      "3 times",
+      "40 times",
+      "10,000 times",
+      "100 times"
+    ],
+    "answer": 3,
+    "explanation": "A difference of 40 dB is a factor of $10^{40/20} = 100$ in amplitude."
   }
 ]};

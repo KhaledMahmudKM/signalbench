@@ -65,5 +65,49 @@ window.QUIZ = {"questions": [
     ],
     "answer": 2,
     "explanation": "With exactly two samples per cycle, the result depends on the phase. The rule is $f_s > 2f$, not $f_s = 2f$."
+  },
+  {
+    "q": "Why does a sine wave show two lines in the two-sided spectrum?",
+    "options": [
+      "The FFT cannot tell a wave from its mirror image",
+      "It is the sum of two arrows that turn in opposite directions",
+      "It holds two different tones",
+      "One line is the signal and the other is the noise around it"
+    ],
+    "answer": 1,
+    "explanation": "Each arrow is one line, at $+f$ and at $-f$. Together they give a real signal."
+  },
+  {
+    "q": "You double the amplitude of a sine wave. What happens to its power?",
+    "options": [
+      "It stays the same",
+      "It doubles",
+      "It becomes four times as large",
+      "It becomes eight times as large"
+    ],
+    "answer": 2,
+    "explanation": "Power goes with the square of the amplitude: $P = A^2/2$."
+  },
+  {
+    "q": "Mains voltage of 120 V RMS is a sine wave. What is its amplitude, about?",
+    "options": [
+      "170 V",
+      "120 V",
+      "85 V",
+      "240 V"
+    ],
+    "answer": 0,
+    "explanation": "$A = \\sqrt{2} \\cdot 120 \\approx 170$ V."
+  },
+  {
+    "q": "Two 100 Hz waves have a phase difference of 180°. How far apart are they in time?",
+    "options": [
+      "10 ms",
+      "1.8 ms",
+      "2.5 ms",
+      "5 ms"
+    ],
+    "answer": 3,
+    "explanation": "180° is half a cycle, and one cycle of 100 Hz lasts 10 ms."
   }
 ]};

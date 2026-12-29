@@ -65,5 +65,49 @@ window.QUIZ = {"questions": [
     ],
     "answer": 1,
     "explanation": "If someone finds the message, it is still unreadable. Encrypted data also looks random, which makes it harder to notice."
+  },
+  {
+    "q": "Why is the hidden data harder to hear in loud music than in silence?",
+    "options": [
+      "Loud sound masks weak noise",
+      "Loud music uses more bits",
+      "Silence has a higher sampling rate",
+      "The message is shorter in music"
+    ],
+    "answer": 0,
+    "explanation": "The ear does not notice a weak noise next to a stronger sound."
+  },
+  {
+    "q": "You use 2 low bits instead of 1. What happens?",
+    "options": [
+      "The message is encrypted twice",
+      "Nothing changes",
+      "Twice the space, but more noise",
+      "Half the space and less noise"
+    ],
+    "answer": 2,
+    "explanation": "Each extra bit adds space and makes the change 6 to 7 dB stronger."
+  },
+  {
+    "q": "What is steganalysis?",
+    "options": [
+      "Hiding data in pictures",
+      "Encrypting data before it is hidden",
+      "Compressing sound",
+      "Finding out whether data is hidden"
+    ],
+    "answer": 3,
+    "explanation": "It uses statistics, such as how often the lowest bit is 1."
+  },
+  {
+    "q": "How could a company stop hidden data from leaving in audio files?",
+    "options": [
+      "Rename the files",
+      "Convert every file to a lossy format such as MP3",
+      "Check that the length of every file is still the same",
+      "Play them at half volume"
+    ],
+    "answer": 1,
+    "explanation": "The lowest bits do not survive the conversion."
   }
 ]};

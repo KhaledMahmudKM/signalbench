@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Error Detection and Correction | Signal Bench by Khaled Mahmud</title>
+<title>Error Detection and Correction | Signal Bench</title>
 <meta name="description" content="Flip bits in a frame and see whether parity, a checksum, a CRC or a Hamming code finds or repairs the damage.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -105,6 +105,28 @@
       <li>Flip two bits in the same block of 7. The repair now changes a third bit, and the result is wrong. Spread the two errors over two blocks, and both are repaired. <a class="setup" href="#method=hamming&amp;flip=2.4">Set this up</a></li>
       <li>Let an attacker change the message and update the check bits. The CRC accepts it. Error detection protects against accidents, not against people. <a class="setup" href="#flip=4&amp;attack=1">Set this up</a></li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>Damaged frames that slip through</h3>
+        <p>Every method adds check bits, so only some of all possible frames are valid. Damage goes unnoticed only when it turns one valid frame into another. The number of bits this takes is the Hamming distance. Parity has distance 2: one flip is always found, two never. With <span class="tex">r</span> check bits, a random frame looks valid with a chance of about <span class="tex">2^{-r}</span>.</p>
+      </div>
+      <div>
+        <h3>Frames against channel quality</h3>
+        <p>On a bad channel, almost every long frame is damaged. The gray line shows how often the message would be wrong without any code. The other line shows what remains after checking or repairing. It is steeper, because several bits must flip in just the right places.</p>
+      </div>
+      <div>
+        <h3>Finding or repairing</h3>
+        <p>To find errors, valid frames must differ in at least 2 bits, and the receiver then asks again. To repair, they must be far enough apart that a damaged frame is still closest to the right one. That takes more check bits.</p>
+      </div>
+      <div>
+        <h3>Accidents and attacks</h3>
+        <p>All of these methods are public calculations. They catch random damage. An attacker can simply calculate the right check bits for a false message, so security needs a secret key.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

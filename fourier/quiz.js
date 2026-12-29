@@ -65,5 +65,49 @@ window.QUIZ = {"questions": [
     ],
     "answer": 3,
     "explanation": "Sudden jumps need strong high frequencies. The triangular wave has corners but no jumps, so its harmonics fade faster."
+  },
+  {
+    "q": "A rectangular wave repeats 200 times a second. Where is its third harmonic?",
+    "options": [
+      "203 Hz",
+      "400 Hz",
+      "600 Hz",
+      "66.7 Hz"
+    ],
+    "answer": 2,
+    "explanation": "$3 \\times 200 = 600$ Hz."
+  },
+  {
+    "q": "Why does a sawtooth wave have even harmonics too?",
+    "options": [
+      "Its half cycles are not mirror images",
+      "It has a DC level",
+      "It is louder",
+      "It has no sudden jump, so it needs more of them"
+    ],
+    "answer": 0,
+    "explanation": "Only waves with that symmetry are limited to odd harmonics."
+  },
+  {
+    "q": "What gives a digital pulse its sharp edges?",
+    "options": [
+      "The DC level",
+      "The first harmonic",
+      "A high amplitude",
+      "The high harmonics"
+    ],
+    "answer": 3,
+    "explanation": "This is why a channel with little bandwidth makes the edges round."
+  },
+  {
+    "q": "A violin and a flute play the same note. Why do they sound different?",
+    "options": [
+      "Their first harmonics differ in frequency",
+      "Their harmonics have different strengths",
+      "One of them has no harmonics",
+      "They have different DC levels"
+    ],
+    "answer": 1,
+    "explanation": "The same frequencies in a different mix give a different sound."
   }
 ]};

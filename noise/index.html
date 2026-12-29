@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Noise and Constellations | Signal Bench by Khaled Mahmud</title>
+<title>Noise and Constellations | Signal Bench</title>
 <meta name="description" content="Add noise to BPSK, QPSK, 8-PSK and QAM signals, count the bit errors, and compare them with theory and the Shannon limit.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -105,6 +105,24 @@
       <li>Set 64-QAM at 5 dB. The point is now above the Shannon limit, so no code of any kind could make this link reliable. <a class="setup" href="#mod=qam64&amp;eb=5">Set this up</a></li>
       <li>Press New noise several times at 9 dB with QPSK. The measured rate jumps around because errors are rare. Counting rare errors takes a lot of bits. <a class="setup" href="#eb=9">Set this up</a></li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>Constellation</h3>
+        <p>Each symbol is one point: its distance from the center is the amplitude and its angle is the phase. Noise moves every received point a little in a random direction. The receiver picks the nearest sent point, so the lines between the areas lie halfway between neighbors. An error happens when noise carries a point across a line.</p>
+      </div>
+      <div>
+        <h3>Bit error rate</h3>
+        <p>Large noise values are rare, so the error rate falls very fast as the signal gets stronger. The chance of crossing a line is <span class="tex">Q(x)</span>, where <span class="tex">x</span> is the distance to the line divided by the spread of the noise. Modulations with more points have smaller distances and need more energy per bit, <span class="tex">E_b/N_0</span>.</p>
+      </div>
+      <div>
+        <h3>Shannon limit</h3>
+        <p>Shannon proved that every channel has a highest rate for error-free data: <span class="tex">\log_2(1 + \text{SNR})</span> bits per second for each hertz. No system can work above the curve. The distance from a green point to the curve shows how much better coding could do.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

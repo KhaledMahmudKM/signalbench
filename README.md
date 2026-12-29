@@ -46,7 +46,7 @@ Everything runs in the browser. There is nothing to install and no account to cr
 | [CDMA](https://khaledmahmudkm.github.io/signalbench/cdma/) | Four users on one frequency, Walsh and random codes, and the near-far problem |
 | [Frequency Hopping](https://khaledmahmudkm.github.io/signalbench/fhss/) | Hopping with a shared key against interference, jammers and listeners |
 | [Link Budget](https://khaledmahmudkm.github.io/signalbench/link/) | Received power, range and bit rate of a wireless link, with a block diagram and six typical examples |
-| [Polar Plots](https://khaledmahmudkm.github.io/signalbench/polar/) | Plot polar equations written in MATLAB syntax |
+| [Polar Plots](https://khaledmahmudkm.github.io/signalbench/polar/) | Plot polar equations written in MATLAB syntax, with about 40 example shapes |
 | [Antenna Patterns](https://khaledmahmudkm.github.io/signalbench/antenna/) | Shape a beam from cosine harmonics, rotate it, and measure beamwidth, lobes and directivity |
 
 ### Networking and security
@@ -77,9 +77,10 @@ The programs are in the `code.js` file of each app.
 
 ## For teaching
 
+- **Theory:** a short explanation of what each graph shows and why.
 - **Equations:** each app lists the equations behind it, and most show the equation of the current signal as you change it.
 - **Things to try:** each app has 8 to 11 short exercises. Many have a "Set this up" link that applies the settings for you.
-- **Check your understanding:** each app ends with a six-question quiz. Answers and explanations appear after the student submits.
+- **Check your understanding:** each app ends with a ten-question quiz. Answers and explanations appear after the student submits.
 - **Copy link:** copies an address that reopens the app with your current settings. Use it in lab sheets, slides or student submissions.
 - **Save any graph:** copy it as an image, or save it as PNG, SVG or CSV.
 

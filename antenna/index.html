@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Antenna Patterns | Signal Bench by Khaled Mahmud</title>
+<title>Antenna Patterns | Signal Bench</title>
 <meta name="description" content="Shape an antenna beam from cosine harmonics, rotate it, and measure its beamwidth and lobes.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -114,6 +114,28 @@
       <li>Show the narrow beam in dB. Side lobes that looked small on the field scale are now easy to compare. <a class="setup" href="#a0=1&amp;a1=2&amp;a2=2&amp;a3=2&amp;a4=2&amp;a5=2&amp;a6=2&amp;a7=2&amp;a8=2&amp;a9=2&amp;a10=2&amp;rot=0&amp;scale=db">Set this up</a></li>
       <li>On the starting pattern, switch negative values between true direction and opposite side. The lobes behind the antenna jump to the front, so a plain polar graph can mislead you about where the power goes. <a class="setup" href="#neg=opp">Set this up</a></li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>Antenna pattern</h3>
+        <p>The distance from the center shows how strongly the antenna sends, or receives, in each direction. The largest lobe is the main beam, the smaller ones are side lobes, and the directions with nothing are nulls. Red parts have the opposite phase, not less power.</p>
+      </div>
+      <div>
+        <h3>Pattern against angle</h3>
+        <p>On straight axes, widths and levels are easier to read. The dashed line marks half the power, which is 71% of the field or <span class="tex">-3</span> dB. The angle between the two crossings is the beamwidth.</p>
+      </div>
+      <div>
+        <h3>Harmonic amplitudes</h3>
+        <p>A pattern repeats every 360°, so it is a Fourier series of the angle. The harmonics play the same role here as in a sound: <span class="tex">a_0</span> is the average in all directions, and higher harmonics add finer detail. Narrow beams need high harmonics, just as sharp edges do in time.</p>
+      </div>
+      <div>
+        <h3>Width against side lobes</h3>
+        <p>With equal harmonics the beam is narrow, but the side lobes are high. Letting the amplitudes fall off smoothly lowers the side lobes and widens the beam. The same trade appears when you choose a window for an FFT.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

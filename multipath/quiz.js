@@ -65,5 +65,49 @@ window.QUIZ = {"questions": [
     ],
     "answer": 2,
     "explanation": "A few centimetres is a large part of a wavelength, enough to turn a strong spot into a fade."
+  },
+  {
+    "q": "A direct path of 10 V meets a 4 V reflection at 180°. What is left?",
+    "options": [
+      "14 V",
+      "6 V",
+      "Nothing",
+      "4 V"
+    ],
+    "answer": 1,
+    "explanation": "The arrows point in opposite directions: $10 - 4 = 6$ V."
+  },
+  {
+    "q": "An echo hits some frequencies of a wide signal but not others. What is this called?",
+    "options": [
+      "Aliasing",
+      "Frequency-dependent leakage",
+      "Quantization",
+      "Frequency-selective fading"
+    ],
+    "answer": 3,
+    "explanation": "The same delay is a different phase shift at each frequency."
+  },
+  {
+    "q": "At 2.4 GHz the wavelength is 12.5 cm. How far apart should two antennas be, about, to avoid fading at the same time?",
+    "options": [
+      "Half a wavelength or more, about 6 cm",
+      "1 mm",
+      "Exactly one full meter, never closer",
+      "It makes no difference"
+    ],
+    "answer": 0,
+    "explanation": "At that distance the paths add differently. This is one reason why routers have several antennas."
+  },
+  {
+    "q": "Why do the paths of a fixed sine wave add up to another sine wave of the same frequency?",
+    "options": [
+      "The reflections are much too weak to change it",
+      "The receiver filters them",
+      "Shifting and adding do not change the frequency",
+      "The paths have equal lengths"
+    ],
+    "answer": 2,
+    "explanation": "Only amplitude and phase change."
   }
 ]};

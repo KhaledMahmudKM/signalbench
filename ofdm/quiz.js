@@ -65,5 +65,49 @@ window.QUIZ = {"questions": [
     ],
     "answer": 0,
     "explanation": "With slow symbols, the same delay is only a small part of one symbol, and the prefix can absorb it."
+  },
+  {
+    "q": "How does the sender create all subcarriers at once?",
+    "options": [
+      "With one oscillator for each",
+      "With an inverse FFT",
+      "With a bank of filters",
+      "By sending them one after another"
+    ],
+    "answer": 1,
+    "explanation": "This made OFDM cheap enough for phones and Wi-Fi."
+  },
+  {
+    "q": "An echo comes 1 µs later than the direct signal. How far apart are the dips in the channel gain?",
+    "options": [
+      "1 kHz",
+      "15 kHz",
+      "1 MHz",
+      "1 GHz"
+    ],
+    "answer": 2,
+    "explanation": "$1/\\tau = 1/(1\\ \\mu\\text{s}) = 1$ MHz."
+  },
+  {
+    "q": "Why does each subcarrier need only one complex number to repair the channel?",
+    "options": [
+      "The gain is almost constant across it",
+      "It carries only one bit",
+      "The echo is too short to reach any of them",
+      "The prefix repairs it first"
+    ],
+    "answer": 0,
+    "explanation": "A wide signal would need a long filter instead."
+  },
+  {
+    "q": "The sender and receiver frequencies differ slightly. Why is that a problem for OFDM?",
+    "options": [
+      "The cyclic prefix becomes shorter than the echo",
+      "The bit rate doubles",
+      "The echo gets stronger",
+      "The peaks no longer lie on the zeros of the others"
+    ],
+    "answer": 3,
+    "explanation": "The subcarriers then disturb each other, so receivers must correct the frequency carefully."
   }
 ]};

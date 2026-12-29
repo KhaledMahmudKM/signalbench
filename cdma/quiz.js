@@ -65,5 +65,49 @@ window.QUIZ = {"questions": [
     ],
     "answer": 1,
     "explanation": "The codes of public systems are known. Secrecy needs encryption of the data."
+  },
+  {
+    "q": "What is correlation in a CDMA receiver?",
+    "options": [
+      "Adding a delay so that all signals line up",
+      "Measuring how well the signal matches a code",
+      "Removing the carrier",
+      "Counting the users"
+    ],
+    "answer": 1,
+    "explanation": "Multiply chip by chip and average: a large result means a good match."
+  },
+  {
+    "q": "Codes of length 8 are used. At most how many users can have fully orthogonal codes?",
+    "options": [
+      "4",
+      "16",
+      "64",
+      "8"
+    ],
+    "answer": 3,
+    "explanation": "There are only as many orthogonal codes as there are chips."
+  },
+  {
+    "q": "You make random codes 4 times as long. What happens to the interference from another user?",
+    "options": [
+      "It halves",
+      "It stays the same",
+      "It doubles",
+      "It becomes 16 times smaller"
+    ],
+    "answer": 0,
+    "explanation": "It goes as $1/\\sqrt{L}$, and $\\sqrt{4} = 2$."
+  },
+  {
+    "q": "Why are random-like codes used from phone to tower, instead of only Walsh codes?",
+    "options": [
+      "They work without any power control",
+      "They are shorter",
+      "Phones do not all arrive in step",
+      "They carry more bits"
+    ],
+    "answer": 2,
+    "explanation": "Walsh codes are orthogonal only when they start together."
   }
 ]};

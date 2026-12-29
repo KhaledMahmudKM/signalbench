@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sine Wave | Signal Bench by Khaled Mahmud</title>
+<title>Sine Wave | Signal Bench</title>
 <meta name="description" content="Change the amplitude, frequency and phase of a sine wave and see it in the time and frequency domains.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -102,6 +102,24 @@
       <li>Set 4 samples per cycle. The dots alone hardly look like a sine wave, yet the spectrum is still exact. <a class="setup" href="#spc=4">Set this up</a></li>
       <li>Set 2 samples per cycle and move the phase from 0° to 90°. At 0° every sample lands on a zero crossing and the signal vanishes. This is why you must sample at more than twice the frequency. <a class="setup" href="#spc=2&amp;phase=0">Set this up</a></li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>Time domain</h3>
+        <p>A sine wave is the simplest signal that repeats. The amplitude <span class="tex">A</span> is its largest value, the frequency <span class="tex">f</span> is how many cycles fit in a second, and the phase <span class="tex">\varphi</span> says where in the cycle it starts. The red dots are the samples: the only values a computer keeps.</p>
+      </div>
+      <div>
+        <h3>Frequency domain</h3>
+        <p>The Fourier transform asks how much of each frequency is in the signal. A sine wave has only one, so there is one line. In the two-sided view the same power is shared between <span class="tex">+f</span> and <span class="tex">-f</span>, because a real sine wave is the sum of two rotating arrows that turn in opposite directions.</p>
+      </div>
+      <div>
+        <h3>Power of a sine wave</h3>
+        <p>Power into 1 Ω is the average of the voltage squared. The average of <span class="tex">\sin^2</span> is one half, so <span class="tex">P = A^2/2</span>. The steady voltage that would give the same power is the RMS value, <span class="tex">A/\sqrt{2}</span>.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Multipath | Signal Bench by Khaled Mahmud</title>
+<title>Multipath | Signal Bench</title>
 <meta name="description" content="Combine a direct signal with delayed copies and see how multipath makes it stronger or weaker.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -115,6 +115,24 @@
       <li>Turn s1 off to block the direct path. Reflections alone can still carry the signal. <a class="setup" href="#on1=0">Set this up</a></li>
       <li>Watch the spectrum as you change the delays. The line changes height but never moves: adding delayed copies of one frequency cannot create a new one.</li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>Paths and combined signal</h3>
+        <p>Radio waves reach the receiver directly and by reflection. Every copy has the same frequency but its own delay, which appears as a phase shift. The sum is again a sine wave of the same frequency, stronger or weaker than the direct one.</p>
+      </div>
+      <div>
+        <h3>Combined amplitude against delay</h3>
+        <p>Waves of one frequency add like arrows. In step (0°) their lengths add, and opposite (180°) they subtract. The deepest fade is where the arrows point in opposite directions, and it is complete only when the lengths are equal.</p>
+      </div>
+      <div>
+        <h3>Combined signal, frequency domain</h3>
+        <p>Reflection does not change the frequency, so there is still one line and only its height changes. A real signal holds many frequencies, and each gets its own phase shift. Some then fade while others do not, which is called frequency-selective fading.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

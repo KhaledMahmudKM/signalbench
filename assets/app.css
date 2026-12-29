@@ -181,3 +181,7 @@ button.cell{ cursor:pointer; } button.cell:hover{ border-color:var(--accent); ba
 .code textarea + .code-result + .hint,.code .hint{ margin-top:10px; } .code-bar .run{ color:#fff; background:var(--accent); min-width:74px; }
 .code-result{ margin-top:14px; } .code-result.elsewhere{ display:none; } .code-state{ margin:0 0 8px; font-weight:600; } .code .code-result pre{ max-height:240px; margin-bottom:10px; } .code .code-problem{ color:var(--warn); background:#fdf0ee; border-color:#eab8b0; }
 .code-figures{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr)); gap:12px; align-items:start; } .code-figures img{ display:block; width:100%; height:auto; background:#fff; border:1px solid var(--line); border-radius:6px; }
+
+/* Theory */
+.theory{ margin-top:16px; } .theory-parts{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:0 32px; } .theory-parts > div{ border-top:1px solid var(--line); padding:12px 0; min-width:0; }
+.theory-parts h3{ margin:0 0 3px; font-size:14px; font-weight:600; } .theory-parts p{ margin:0; font-size:14.5px; max-width:75ch; }

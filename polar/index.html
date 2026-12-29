@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Polar Plots | Signal Bench by Khaled Mahmud</title>
+<title>Polar Plots | Signal Bench</title>
 <meta name="description" content="Type a polar equation in MATLAB syntax and see its shape.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -59,7 +59,7 @@
       <div class="panel" role="group" aria-label="Equation">
         <h2>Equation</h2>
         <label class="text-field">r(t) =<input type="text" id="eq" data-k="eq" value="1+cos(3*t).*sin(2*t)" maxlength="200" spellcheck="false"></label>
-        <label class="text-field">Examples<select id="ex"><option value="">Your own equation</option><option value="1+cos(3*t).*sin(2*t)">1+cos(3*t).*sin(2*t)</option><option value="1+cos(t)">Cardioid: 1+cos(t)</option><option value="1+2*cos(t)">Limaçon: 1+2*cos(t)</option><option value="cos(3*t)">Three-petal rose: cos(3*t)</option><option value="sin(2*t)">Four-petal rose: sin(2*t)</option><option value="sqrt(abs(cos(2*t)))">Four loops: sqrt(abs(cos(2*t)))</option><option value="t/(2*pi)">Spiral: t/(2*pi)</option><option value="abs(cos(pi/2*cos(t))./sin(t))">Half-wave dipole antenna</option><option value="abs(cos(pi/2*sin(t)))">Two antennas, half a wave apart</option></select></label>
+        <label class="text-field">Examples<select id="ex"><option value="">Your own equation</option><optgroup label="Simple curves"><option value="1" data-turns="1">Circle</option><option value="2*cos(t)" data-turns="1">Circle through the center</option><option value="1+cos(t)" data-turns="1">Cardioid</option><option value="1+2*cos(t)" data-turns="1">Limaçon with a loop</option><option value="1.5+cos(t)" data-turns="1">Limaçon with a dent</option><option value="1./(1+0.6*cos(t))" data-turns="1">Ellipse (a planet&#x27;s orbit)</option><option value="sqrt(max(cos(2*t),0))" data-turns="1">Infinity sign</option><option value="sin(t).^3+cos(t).^3" data-turns="1">Bean</option><option value="sqrt(abs(cos(2*t)))" data-turns="1">Four loops</option></optgroup><optgroup label="Roses and flowers"><option value="cos(3*t)" data-turns="1">Three-petal rose</option><option value="sin(2*t)" data-turns="1">Four-petal rose</option><option value="sin(5*t)" data-turns="1">Five-petal rose</option><option value="cos(6*t)" data-turns="1">Twelve-petal rose</option><option value="cos(2*t/3)" data-turns="3">Overlapping petals</option><option value="sin(8*t/5)" data-turns="5">Woven rose</option><option value="2+cos(12*t)" data-turns="1">Daisy</option><option value="1+abs(cos(4*t))" data-turns="1">Round-petal flower</option><option value="1+2*cos(5*t)" data-turns="1">Flower inside a flower</option><option value="0.3+abs(cos(2.5*t-pi/4)).^0.6-0.2*exp(-20*sin(2.5*t-pi/4).^2)" data-turns="1">Cherry blossom</option></optgroup><optgroup label="Spirals"><option value="t/(2*pi)" data-turns="3">Steady spiral</option><option value="exp(0.15*t)" data-turns="4">Shell spiral</option><option value="sqrt(t)" data-turns="6">Sunflower spiral</option><option value="t/(2*pi)+0.2*sin(10*t)" data-turns="4">Wavy spiral</option></optgroup><optgroup label="Nature and objects"><option value="exp(sin(t))-2*cos(4*t)+sin((2*t-pi)/24).^5" data-turns="12">Butterfly</option><option value="2-2*sin(t)+sin(t).*sqrt(abs(cos(t)))./(sin(t)+1.4)" data-turns="1">Heart</option><option value="1+0.5*sin(5*t)" data-turns="1">Starfish</option><option value="0.35+0.9*abs(cos(3*t)).^20+0.35*abs(cos(9*t)).^8" data-turns="1">Snowflake</option><option value="1+0.35*abs(sin(8*t))" data-turns="1">Sun</option><option value="1+0.1*tanh(8*sin(12*t))" data-turns="1">Gear</option><option value="1./max(abs(cos(t)),abs(sin(t)))" data-turns="1">Square</option><option value="1./cos(mod(t,pi/3)-pi/6)" data-turns="1">Hexagon</option><option value="1./(cos(2*asin(sin(2.5*t-pi/4))/5)+3.08*abs(sin(2*asin(sin(2.5*t-pi/4))/5)))" data-turns="1">Five-pointed star</option><option value="2+sin(9*t/4)" data-turns="4">Guitar rosette</option><option value="1+cos(3*t).*sin(2*t)" data-turns="1">Mixed wave</option></optgroup><optgroup label="Antennas and microphones"><option value="abs(cos(pi/2*cos(t)))./max(abs(sin(t)),0.001)" data-turns="1">Half-wave dipole antenna</option><option value="abs(cos(pi/2*sin(t)))" data-turns="1">Two antennas, half a wave apart</option><option value="abs(cos(pi*sin(t)))" data-turns="1">Two antennas, one wave apart</option><option value="abs(sin(2*pi*sin(t))./(4*sin(pi/2*sin(t))))" data-turns="1">Four antennas in a row</option><option value="0.5+0.5*cos(t)" data-turns="1">Cardioid microphone</option><option value="abs(0.37+0.63*cos(t))" data-turns="1">Supercardioid microphone</option><option value="abs(cos(t))" data-turns="1">Figure-eight microphone</option></optgroup></select></label>
         <div class="row"><label for="turns">Turns of t (1 = 360&deg;)</label><input type="number" id="turns" data-k="turns" value="1" min="0.5" max="20" step="0.5"></div>
         <p class="hint">Use MATLAB syntax. <b>t</b> is the angle in radians. Both <b>*</b> and <b>.*</b> work. Functions: sin, cos, tan, asin, acos, atan, sinh, cosh, tanh, exp, log, log10, log2, sqrt, abs, sign, floor, ceil, round, mod, min, max.</p>
       </div>
@@ -90,9 +90,31 @@
       <li>Choose the spiral and raise the number of turns. <a class="setup" href="#eq=t%2F%282%2Api%29&amp;turns=3">Set this up</a></li>
       <li>Plot cos(2*t/3) with 1 turn. The curve does not close. Raise the turns to 3. <a class="setup" href="#eq=cos%282%2At%2F3%29">Set this up</a></li>
       <li>Plot 1/cos(t). In polar form this is a straight line. <a class="setup" href="#eq=1%2Fcos%28t%29">Set this up</a></li>
-      <li>Compare the two antenna examples. Each shows how strongly the antenna sends in each direction; the dents are directions with almost no signal. <a class="setup" href="#eq=abs%28cos%28pi%2F2%2Acos%28t%29%29.%2Fsin%28t%29%29">Set this up</a></li>
+      <li>Compare the half-wave dipole with two antennas half a wave apart. Each shows how strongly the antenna sends in each direction; the dents are directions with almost no signal. <a class="setup" href="#eq=abs%28cos%28pi%2F2%2Acos%28t%29%29%29.%2Fmax%28abs%28sin%28t%29%29%2C0.001%29">Set this up</a></li>
       <li>Plot abs(cos(pi*sin(t))): two antennas a full wave apart. There are now four beams instead of two. <a class="setup" href="#eq=abs%28cos%28pi%2Asin%28t%29%29%29">Set this up</a></li>
+      <li>Choose the butterfly and start with 1 turn. Raise the turns one at a time and watch the wings fill up. <a class="setup" href="#eq=exp%28sin%28t%29%29-2%2Acos%284%2At%29%2Bsin%28%282%2At-pi%29%2F24%29.%5E5&amp;turns=1">Set this up</a></li>
+      <li>Choose four antennas in a row. More antennas make the main beams narrower but add small side lobes. <a class="setup" href="#eq=abs%28sin%282%2Api%2Asin%28t%29%29.%2F%284%2Asin%28pi%2F2%2Asin%28t%29%29%29%29&amp;turns=1">Set this up</a></li>
+      <li>Compare the three microphones. The cardioid ignores sound from behind (180°), and the figure-eight ignores sound from the sides (90° and 270°). <a class="setup" href="#eq=0.5%2B0.5%2Acos%28t%29&amp;turns=1">Set this up</a></li>
+      <li>Choose the hexagon and change both 3 and 6 to other numbers in the same ratio, such as pi/4 and pi/8. The number of sides changes. <a class="setup" href="#eq=1.%2Fcos%28mod%28t%2Cpi%2F3%29-pi%2F6%29&amp;turns=1">Set this up</a></li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>Polar plot</h3>
+        <p>A polar graph places each point by its angle <span class="tex">t</span> and its distance <span class="tex">r</span> from the center. This suits anything that depends on direction, such as an antenna, a microphone or a loudspeaker. As <span class="tex">t</span> grows, the point runs around the center while <span class="tex">r</span> moves it in and out. When <span class="tex">r</span> is negative, the point lies on the opposite side.</p>
+      </div>
+      <div>
+        <h3>r against angle</h3>
+        <p>This is the same function on straight axes. Each hump of the curve becomes a petal or lobe, and each zero is a place where the shape touches the center. A constant <span class="tex">r</span> is a flat line here and a circle in the polar plot.</p>
+      </div>
+      <div>
+        <h3>Symmetry and repeats</h3>
+        <p>If <span class="tex">r</span> depends only on <span class="tex">\cos t</span>, the shape is the same above and below the horizontal axis. A term such as <span class="tex">\cos(k t)</span> repeats <span class="tex">k</span> times in one turn. When <span class="tex">k</span> is a fraction, the curve needs several turns before it closes.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

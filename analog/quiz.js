@@ -65,5 +65,49 @@ window.QUIZ = {"questions": [
     ],
     "answer": 1,
     "explanation": "The height stays constant. This helps against noise, which mostly disturbs the height of a signal."
+  },
+  {
+    "q": "Why is speech moved to a higher frequency before it is sent by radio?",
+    "options": [
+      "High frequencies carry more meaning",
+      "It removes the noise",
+      "A practical antenna is then possible",
+      "It makes speech private"
+    ],
+    "answer": 2,
+    "explanation": "An antenna works well when its size is close to the wavelength. For 1 kHz the wavelength is 300 km."
+  },
+  {
+    "q": "Why does AM need twice the bandwidth of the message?",
+    "options": [
+      "It has two sidebands",
+      "The carrier is twice as strong",
+      "It is sent twice",
+      "The envelope has two sides"
+    ],
+    "answer": 0,
+    "explanation": "The upper and lower sidebands hold the same message."
+  },
+  {
+    "q": "Why can an AM signal be received with a simple diode circuit?",
+    "options": [
+      "It has no sidebands",
+      "Its frequency is low",
+      "Its amplitude never changes",
+      "Its envelope is the message"
+    ],
+    "answer": 3,
+    "explanation": "The circuit just follows the envelope. This fails when the index is above 100%."
+  },
+  {
+    "q": "Noise mostly changes the amplitude of a signal. Why does that hurt FM less than AM?",
+    "options": [
+      "FM has no carrier",
+      "FM uses less bandwidth",
+      "FM holds the message in the frequency",
+      "FM receivers are simply more sensitive"
+    ],
+    "answer": 2,
+    "explanation": "An FM receiver can remove amplitude changes before it reads the message."
   }
 ]};

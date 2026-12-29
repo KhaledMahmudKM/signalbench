@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Filters | Signal Bench by Khaled Mahmud</title>
+<title>Filters | Signal Bench</title>
 <meta name="description" content="Apply low-pass, high-pass, band-pass and band-stop filters to test signals or your own audio, and hear the result.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -113,6 +113,24 @@
       <li>Choose the tone with hiss and keep only 400 to 600 Hz. Most of the hiss is gone. This is how a radio receiver picks out one channel. <a class="setup" href="#src=hiss&amp;f=500&amp;kind=bp&amp;fc=400&amp;fc2=600&amp;span=20">Set this up</a></li>
       <li>Open a voice recording and keep 300 to 3400 Hz. It sounds like a telephone, but you can still understand every word. <a class="setup" href="#kind=bp&amp;fc=300&amp;fc2=3400&amp;src=file">Set this up</a></li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>Frequency response of the filter</h3>
+        <p>The response shows how much of each frequency gets through. Frequencies in the pass band keep their strength, those in the stop band are weakened, and the cut-off is where half the power is left (<span class="tex">-3</span> dB). A higher order makes the slope steeper: 6 dB per octave for each step in order. A Butterworth filter is as flat as possible in the pass band.</p>
+      </div>
+      <div>
+        <h3>Time domain</h3>
+        <p>A low-pass filter smooths the wave and rounds its corners. A high-pass filter keeps only the fast changes. The output also comes a little later than the input, because the filter needs some past samples to work with.</p>
+      </div>
+      <div>
+        <h3>Spectrum before and after</h3>
+        <p>For every frequency, the output is the input multiplied by the response. In dB this is a simple addition. A filter cannot create new frequencies: it only changes the ones that are there.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

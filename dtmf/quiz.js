@@ -65,5 +65,49 @@ window.QUIZ = {"questions": [
     ],
     "answer": 1,
     "explanation": "The width of a peak depends on $1/T$. A Hann window lowers the ripples but makes the peaks wider."
+  },
+  {
+    "q": "How many keys can 4 low tones and 4 high tones stand for?",
+    "options": [
+      "8",
+      "16",
+      "4",
+      "32"
+    ],
+    "answer": 1,
+    "explanation": "Each low tone can go with each high tone: $4 \\times 4 = 16$."
+  },
+  {
+    "q": "What does adding zeros to the samples do to the spectrum?",
+    "options": [
+      "It draws the same peaks more finely",
+      "It separates tones that were merged",
+      "It removes noise",
+      "It makes the tone longer"
+    ],
+    "answer": 0,
+    "explanation": "Only a longer real recording can separate closer tones."
+  },
+  {
+    "q": "The closest DTMF tones are 73 Hz apart. About how long must a tone last to separate them?",
+    "options": [
+      "1 ms",
+      "73 ms",
+      "14 ms",
+      "1 s"
+    ],
+    "answer": 2,
+    "explanation": "$1/73\\ \\text{Hz} \\approx 14$ ms. Real systems use at least 40 ms to be safe."
+  },
+  {
+    "q": "Why is no DTMF frequency a multiple of another?",
+    "options": [
+      "So that the tones fit into less bandwidth",
+      "To sound pleasant",
+      "To make the keys louder",
+      "So that distortion cannot imitate a key"
+    ],
+    "answer": 3,
+    "explanation": "Distortion creates multiples of the tones on the line."
   }
 ]};

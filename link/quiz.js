@@ -65,5 +65,49 @@ window.QUIZ = {"questions": [
     ],
     "answer": 3,
     "explanation": "A dish with 25 dBi would raise it to −60 dBm, an ordinary level. Low power is not a substitute for encryption."
+  },
+  {
+    "q": "Why does a signal get weaker with distance even in empty space?",
+    "options": [
+      "The gas between the stars absorbs most of it",
+      "The frequency falls",
+      "Its power spreads over a growing sphere",
+      "The antenna gets weaker"
+    ],
+    "answer": 2,
+    "explanation": "The area of the sphere grows with $d^2$."
+  },
+  {
+    "q": "An amplifier adds 3 dB. What does it do to the power, about?",
+    "options": [
+      "It doubles it",
+      "It adds 3 W",
+      "It triples it",
+      "It adds 3 mW"
+    ],
+    "answer": 0,
+    "explanation": "$10^{3/10} \\approx 2$."
+  },
+  {
+    "q": "What does an antenna gain of 10 dBi mean?",
+    "options": [
+      "The antenna uses 10 W",
+      "It adds ten times the energy to the signal",
+      "It works at 10 GHz",
+      "It is 10 times stronger in its best direction"
+    ],
+    "answer": 3,
+    "explanation": "The power is taken from the other directions."
+  },
+  {
+    "q": "Why do engineers leave a link margin of 10 dB or more?",
+    "options": [
+      "To use the full bandwidth that was paid for",
+      "Rain, people and fading weaken the signal",
+      "The law requires it",
+      "To make the noise weaker"
+    ],
+    "answer": 1,
+    "explanation": "Without a margin the link would fail at the first small change."
   }
 ]};

@@ -65,5 +65,49 @@ window.QUIZ = {"questions": [
     ],
     "answer": 3,
     "explanation": "The chance of a clash is $1 - (1 - 1/N)^m$, which falls as $N$ grows."
+  },
+  {
+    "q": "A hopping radio loses 10% of its packets to a fixed jammer. What would a radio that stays on a jammed channel lose?",
+    "options": [
+      "The same 10%",
+      "All of them",
+      "50%",
+      "None"
+    ],
+    "answer": 1,
+    "explanation": "Hopping turns a complete loss into a small one that can be repaired."
+  },
+  {
+    "q": "Why should every channel be used equally often?",
+    "options": [
+      "The antenna works best when it changes often",
+      "It makes the packets shorter",
+      "It raises the hop rate",
+      "A favorite channel would be an easy target"
+    ],
+    "answer": 3,
+    "explanation": "An attacker or listener would go straight to it."
+  },
+  {
+    "q": "How does spreading by hopping differ from spreading with a PN code?",
+    "options": [
+      "The signal is narrow at each moment but moves",
+      "It uses no key",
+      "It needs no agreement between the two sides",
+      "It works only over cables"
+    ],
+    "answer": 0,
+    "explanation": "A direct sequence signal fills the whole band all the time."
+  },
+  {
+    "q": "Which jammer is hardest for adaptive hopping?",
+    "options": [
+      "One on a fixed channel",
+      "One that covers a fixed quarter of the band",
+      "One that keeps changing channels",
+      "One that is switched off"
+    ],
+    "answer": 2,
+    "explanation": "What was learned about good channels is soon out of date."
   }
 ]};

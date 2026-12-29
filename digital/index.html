@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Digital Modulation | Signal Bench by Khaled Mahmud</title>
+<title>Digital Modulation | Signal Bench</title>
 <meta name="description" content="Send text or bits with ASK, PSK and FSK, in binary or 4-ary form, and compare the waveforms and spectra.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -118,6 +118,32 @@
       <li>Send 1111111111111111. The ASK and PSK spectra shrink to one narrow peak: a signal that never changes carries no information and needs almost no bandwidth. <a class="setup" href="#src=bits&amp;bits=1111111111111111">Set this up</a></li>
       <li>Raise the FSK frequency ratio. The two humps in the spectrum move apart, and the bandwidth grows. <a class="setup" href="#ff=3">Set this up</a></li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>Binary data and its spectrum</h3>
+        <p>Text becomes bits, 8 for each character. The rectangular pulses have a wide spectrum centered on 0 Hz. Its first zero is at the bit rate, and smaller side lobes follow.</p>
+      </div>
+      <div>
+        <h3>ASK signal and spectrum</h3>
+        <p>The amplitude of the carrier takes one of 2 or 4 levels. Multiplying the data by the carrier moves the data spectrum up to the carrier frequency. ASK is simple, but noise and fading change the amplitude too. A line at the carrier frequency shows power that holds no data.</p>
+      </div>
+      <div>
+        <h3>PSK signal and spectrum</h3>
+        <p>The amplitude is constant and the phase holds the data. Binary PSK flips the carrier, which is the same as multiplying it by <span class="tex">+1</span> or <span class="tex">-1</span>. With random data there is no line at the carrier, so all the power is in the data.</p>
+      </div>
+      <div>
+        <h3>FSK signal and spectrum</h3>
+        <p>Each symbol has its own frequency, so the spectrum has a hump around each tone. FSK resists changes in amplitude but needs more bandwidth. The phase runs on without jumps from one symbol to the next, which keeps the side lobes low.</p>
+      </div>
+      <div>
+        <h3>Bits and symbols</h3>
+        <p>With 4 different symbols, each one carries 2 bits. The symbol rate, and with it the bandwidth, is then half as large for the same bit rate. The symbols are also harder to tell apart.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

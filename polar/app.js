@@ -86,7 +86,7 @@
     ui.readout([["Largest r", extreme(R.reduce(function (a, v) { return v > a ? v : a; }, -Infinity))], ["Smallest r", extreme(R.reduce(function (a, v) { return v < a ? v : a; }, Infinity))], ["Range of t", "0 to " + fmt(turns * 2) + "\u03C0"]]);
     ui.warn(err ? err + " The graph shows the last equation that worked." : !big.length ? "This equation has no real values." : cut ? "r grows without limit at some angles, so the outer part is not shown." : "");
   }
-  $("ex").addEventListener("input", function (e) { e.stopPropagation(); if (this.value) { $("eq").value = this.value; ui.refresh(); } });
+  $("ex").addEventListener("input", function (e) { e.stopPropagation(); if (this.value) { $("eq").value = this.value; $("turns").value = this.options[this.selectedIndex].getAttribute("data-turns"); ui.refresh(); } });
 
   ui.init(update);
 })();

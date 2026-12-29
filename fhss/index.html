@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Frequency Hopping | Signal Bench by Khaled Mahmud</title>
+<title>Frequency Hopping | Signal Bench</title>
 <meta name="description" content="Jump between channels with a shared key, and see how hopping copes with interference, jammers and listeners.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -107,6 +107,24 @@
       <li>Raise the width of the band to 30 of 40 channels and avoid busy channels. Ten channels are enough to get through, but only just. <a class="setup" href="#width=30&amp;adapt=1">Set this up</a></li>
       <li>Change the shared key. The pattern of channels is completely different, but the losses stay about the same. <a class="setup" href="#key=8">Set this up</a></li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>Channel used at each hop</h3>
+        <p>The transmitter uses one narrow channel for a short time and then jumps to another. The order looks random but is calculated from a key that both sides share. A signal that stays on fixed channels hits only the packets that land there.</p>
+      </div>
+      <div>
+        <h3>Packets lost as time goes on</h3>
+        <p>With <span class="tex">w</span> of <span class="tex">N</span> channels busy, a share of <span class="tex">w/N</span> is lost on average. The line jumps around this value because each hop is random. Adaptive hopping learns which channels fail and stops using them, so the loss falls. It cannot help against a jammer that moves.</p>
+      </div>
+      <div>
+        <h3>How often each channel is used</h3>
+        <p>Good hopping uses all channels equally often, so that no channel is a better target than another. With adaptive hopping, the bad channels disappear and the others are used more.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

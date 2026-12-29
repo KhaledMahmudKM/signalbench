@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Line Coding | Signal Bench by Khaled Mahmud</title>
+<title>Line Coding | Signal Bench</title>
 <meta name="description" content="Send the same bits with NRZ, AMI, Manchester and other line codes, and compare their shapes, spectra and timing.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -130,6 +130,40 @@
       <li>Compare AMI and pseudoternary. They are the same code with the roles of 0 and 1 swapped, so their spectra are equal. <a class="setup" href="#nrzl=0&amp;manch=0&amp;pseudo=1">Set this up</a></li>
       <li>Follow differential Manchester by hand for 0100. Look only at the start of each bit: a change there means 0. <a class="setup" href="#bits=0100&amp;nrzl=0&amp;ami=0&amp;manch=0&amp;dman=1">Set this up</a></li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>How to read the waveforms</h3>
+        <p>A line code turns bits into voltages on a wire. A good code has no DC level, changes often enough for the receiver to keep its clock in step, and uses little bandwidth. No code is best at all three.</p>
+      </div>
+      <div>
+        <h3>How to read the spectra</h3>
+        <p>The curve shows where the power lies, as an average over long random data. Power near 0 Hz is lost in transformers. The first point where the curve reaches zero is a common measure of the bandwidth.</p>
+      </div>
+      <div>
+        <h3>Unipolar NRZ, Polar NRZ-L and Polar RZ</h3>
+        <p>NRZ holds one level for the whole bit. It uses little bandwidth, but long runs of equal bits leave no changes to follow, and unipolar NRZ has a DC level. RZ returns to zero in the middle of each bit. That gives a change in every bit but doubles the bandwidth.</p>
+      </div>
+      <div>
+        <h3>NRZI and MLT-3</h3>
+        <p>These codes send a 1 as a change and a 0 as no change, so swapped wires do no harm. MLT-3 moves through three levels in turn. Its pattern repeats at most once every four bits, which keeps the power at low frequencies.</p>
+      </div>
+      <div>
+        <h3>Bipolar AMI and Pseudoternary</h3>
+        <p>One bit value is sent as zero volts and the other as pulses of alternating sign. The alternation removes the DC level. Two pulses of the same sign in a row reveal an error.</p>
+      </div>
+      <div>
+        <h3>Manchester and Differential Manchester</h3>
+        <p>There is a change in the middle of every bit, so the clock is always there and the DC level is zero. The price is a spectrum twice as wide.</p>
+      </div>
+      <div>
+        <h3>B8ZS and HDB3</h3>
+        <p>AMI loses the clock during long runs of zeros. These codes replace such runs with pulses that break the alternation rule on purpose. The receiver recognizes the pattern and turns it back into zeros.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

@@ -65,5 +65,49 @@ window.QUIZ = {"questions": [
     ],
     "answer": 3,
     "explanation": "It is a linear filter: every frequency comes out at the same place, only scaled and delayed. Ringing is made of frequencies that were already in the edge."
+  },
+  {
+    "q": "A tone enters at −10 dB, and the filter has a gain of −30 dB at its frequency. At what level does it come out?",
+    "options": [
+      "−20 dB",
+      "−40 dB",
+      "300 dB",
+      "−30 dB"
+    ],
+    "answer": 1,
+    "explanation": "Multiplying by a gain means adding in dB."
+  },
+  {
+    "q": "What do you gain and lose with a higher filter order?",
+    "options": [
+      "A steeper slope, but more delay and ringing",
+      "A flatter slope, but less delay and ringing",
+      "More pass bands",
+      "A louder output"
+    ],
+    "answer": 0,
+    "explanation": "A sharper filter needs to look at a longer stretch of the signal."
+  },
+  {
+    "q": "Which filter lets a radio keep one station and reject those on both sides?",
+    "options": [
+      "Low-pass",
+      "High-pass",
+      "Band-stop",
+      "Band-pass"
+    ],
+    "answer": 3,
+    "explanation": "It passes a band and weakens everything below and above it."
+  },
+  {
+    "q": "Why is a low-pass filter placed in front of an analog-to-digital converter?",
+    "options": [
+      "To make the signal louder",
+      "To remove the DC level",
+      "To prevent aliasing",
+      "To lower the number of bits"
+    ],
+    "answer": 2,
+    "explanation": "It removes everything above $f_s/2$ before sampling."
   }
 ]};

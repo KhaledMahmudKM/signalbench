@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Link Budget | Signal Bench by Khaled Mahmud</title>
+<title>Link Budget | Signal Bench</title>
 <meta name="description" content="Add up power, antenna gains and losses to find the received power, the range and the highest possible bit rate of a wireless link.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -111,6 +111,28 @@
       <li>Choose the GPS example. After 20,200 km the signal is about 19 dB below the noise. Spreading codes pull it out, as in the Spread Spectrum app. <a class="setup" href="#pt=44&amp;gt=13&amp;gr=0&amp;f=1575&amp;d=20200000&amp;n=2&amp;loss=2&amp;bw=2&amp;nf=3&amp;need=-25">Set this up</a></li>
       <li>Choose the TV satellite and lower the receive antenna gain from 38 to 10 dBi, a small flat antenna. Without the dish, the link fails. <a class="setup" href="#pt=51&amp;gt=33&amp;gr=10&amp;f=12000&amp;d=37500000&amp;n=2&amp;loss=3&amp;bw=36&amp;nf=1&amp;need=7">Set this up</a></li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>Block diagram</h3>
+        <p>The diagram follows the signal from input to output. Each box multiplies the power by a factor. In dB, multiplying becomes adding, so you can add up the gains and losses in your head. Powers are given in dBm, which compares them with 1 mW.</p>
+      </div>
+      <div>
+        <h3>Power along the link</h3>
+        <p>The path takes by far the most. In free space nothing is absorbed: the power spreads over a sphere that grows with <span class="tex">d^2</span>, so a receiver of fixed size catches less and less. An antenna gain does not create power. It sends it in one direction instead of all.</p>
+      </div>
+      <div>
+        <h3>Received power against distance</h3>
+        <p>On a logarithmic distance axis the curve is a straight line, which falls by <span class="tex">10n</span> dB for every factor of 10. In free space <span class="tex">n = 2</span>. The link works as long as the curve is above the level that the receiver needs. The crossing point is the range.</p>
+      </div>
+      <div>
+        <h3>Highest possible bit rate against distance</h3>
+        <p>The Shannon limit turns signal-to-noise ratio into bit rate. Near the transmitter it falls slowly, because the ratio is high. Once the signal sinks into the noise, the rate falls quickly.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Audio Recorder | Signal Bench by Khaled Mahmud</title>
+<title>Audio Recorder | Signal Bench</title>
 <meta name="description" content="Record sound from the microphone or open an audio file, and see it in the time and frequency domains.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -112,6 +112,28 @@
       <li>Record a quiet room and switch the spectrum to dB. You may find a line at 60 Hz (50 Hz in many countries), which is hum from the power supply. <a class="setup" href="#unit=db&amp;fmax=400">Set this up</a></li>
       <li>Record a DTMF tone from another device and shorten the part to analyze to one key press. The two peaks tell you which key it was. <a class="setup" href="#fmax=2000">Set this up</a></li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>Time domain</h3>
+        <p>Sound is a fast change in air pressure, and the microphone turns it into a voltage. The computer stores that voltage many thousands of times a second. The height shows loudness, and a repeating pattern shows that there is a pitch.</p>
+      </div>
+      <div>
+        <h3>Frequency domain</h3>
+        <p>This is the average content of the part you chose. A voice or an instrument shows a line at its pitch and more lines at 2, 3 and 4 times that frequency, its harmonics. Speech sounds such as "s" have no pitch and fill a wide band.</p>
+      </div>
+      <div>
+        <h3>Spectrogram</h3>
+        <p>A spectrum cannot say when something happened. The spectrogram cuts the sound into short windows and shows the spectrum of each as a column of color. A long window separates close frequencies but blurs the timing, and a short window does the opposite. You cannot have both: a window of length <span class="tex">T</span> separates frequencies about <span class="tex">1/T</span> apart.</p>
+      </div>
+      <div>
+        <h3>Levels in dB</h3>
+        <p>The ear judges loudness by ratios, so levels are shown in decibels. Here 0 dB is the loudest sine wave the recording can hold. Ten times less amplitude is <span class="tex">-20</span> dB.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

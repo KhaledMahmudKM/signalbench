@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CDMA | Signal Bench by Khaled Mahmud</title>
+<title>CDMA | Signal Bench</title>
 <meta name="description" content="Let four users send at the same time on one frequency, and pull out one of them with its code.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -128,6 +128,28 @@
       <li>Use random codes with 32 chips per bit. The interference is smaller, but the signal needs four times the bandwidth. <a class="setup" href="#code=random&amp;on4=1&amp;len=32">Set this up</a></li>
       <li>Raise the noise to 1.5 V, more than any single user, and use 32 chips per bit. Averaging over the code still finds the bits. <a class="setup" href="#noise=1.5&amp;len=32">Set this up</a></li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>What each user sends</h3>
+        <p>Every user multiplies each bit by a personal code. A 1 sends the code and a 0 sends the code upside down. All users send at the same time on the same frequency.</p>
+      </div>
+      <div>
+        <h3>Everything on the air</h3>
+        <p>The voltages of all users add up in the air, together with noise. No single user can be seen in the sum.</p>
+      </div>
+      <div>
+        <h3>After multiplying by the receiver's code</h3>
+        <p>The receiver multiplies the sum by the code of one user and averages over each bit. This measures how well the signal matches that code, which is called correlation. The wanted user matches perfectly and gives <span class="tex">+A</span> or <span class="tex">-A</span>. The others match about half the time and mismatch the other half, so they average out.</p>
+      </div>
+      <div>
+        <h3>What each user adds to the bit averages</h3>
+        <p>With orthogonal codes that start together, the others add exactly zero. With random codes or late signals, a little is left, about <span class="tex">1/\sqrt{L}</span> of their strength. A user who is much stronger can still win, so CDMA networks control the power of each phone.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

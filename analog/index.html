@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Analog Modulation | Signal Bench by Khaled Mahmud</title>
+<title>Analog Modulation | Signal Bench</title>
 <meta name="description" content="Modulate a carrier with a tone using AM, DSB-SC or FM and compare the waveforms and spectra.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -113,6 +113,28 @@
       <li>In FM, set the message amplitude to 0.1 V. The index is only 0.3, and the spectrum looks almost like AM: a carrier and one pair of sidebands. <a class="setup" href="#type=fm&amp;fc=20&amp;am=0.1">Set this up</a></li>
       <li>In FM, set the message amplitude to 0.8 V so that the index is 2.4. The line at the carrier frequency almost vanishes, because <span class="tex">J_0(2.4) \approx 0</span>. <a class="setup" href="#type=fm&amp;fc=20&amp;am=0.8">Set this up</a></li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>Message</h3>
+        <p>The message is the information you want to send, such as speech or music. Here it is a single tone, so that its effect is easy to follow. Its frequencies are too low to send well by radio: the antenna would have to be kilometers long.</p>
+      </div>
+      <div>
+        <h3>Carrier</h3>
+        <p>The carrier is a strong, fast sine wave that travels well but holds no information. Modulation changes one of its properties in step with the message.</p>
+      </div>
+      <div>
+        <h3>Modulated signal</h3>
+        <p>In AM, the message shapes the amplitude, so the envelope follows it. In DSB-SC, the message multiplies the carrier, which flips when the message changes sign. In FM, the amplitude stays constant and the message moves the frequency up and down.</p>
+      </div>
+      <div>
+        <h3>Modulated spectrum</h3>
+        <p>Multiplying two sine waves gives their sum and difference frequencies: <span class="tex">\sin a \sin b = \tfrac12[\cos(a-b) - \cos(a+b)]</span>. AM and DSB-SC therefore place the message on both sides of the carrier, as sidebands. FM makes many sidebands, spaced by the message frequency. A larger modulation index <span class="tex">\beta</span> spreads the power over more of them.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

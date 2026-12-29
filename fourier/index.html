@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fourier Analysis | Signal Bench by Khaled Mahmud</title>
+<title>Fourier Analysis | Signal Bench</title>
 <meta name="description" content="Build rectangular, triangular and sawtooth waves from their Fourier harmonics.">
 <meta name="author" content="Khaled Mahmud">
 <meta name="theme-color" content="#ffffff">
@@ -106,6 +106,28 @@
       <li>Set the sampling rate to 20 Hz with 15 harmonics. Those above 10 Hz fold back onto the lower lines and change their heights, so the spectrum is wrong. <a class="setup" href="#n=15&amp;fs=20&amp;span=100">Set this up</a></li>
       <li>Press Listen with 1 harmonic, then drag the slider up. The pitch stays the same, but the tone gets brighter. <a class="setup" href="#n=1">Set this up</a></li>
     </ul>
+  </section>
+
+  <section class="panel theory">
+    <h2>Theory</h2>
+    <div class="theory-parts">
+      <div>
+        <h3>Component signals</h3>
+        <p>A wave that repeats <span class="tex">f_0</span> times a second can be built from sine waves at <span class="tex">f_0, 2f_0, 3f_0</span> and so on, called harmonics. Their amplitudes decide the shape. A constant part, if there is one, is the DC level.</p>
+      </div>
+      <div>
+        <h3>Combined signal</h3>
+        <p>Each harmonic you add brings the sum closer to the ideal wave. Slow harmonics give the overall shape and fast ones sharpen the edges. At a jump, an overshoot of about 9% always stays. This is the Gibbs phenomenon.</p>
+      </div>
+      <div>
+        <h3>Frequency domain</h3>
+        <p>The spectrum lists the recipe: one line for each harmonic. A wave with sudden jumps needs strong high harmonics, which fall only as <span class="tex">1/n</span>. A wave without jumps needs fewer, because they fall as <span class="tex">1/n^2</span>.</p>
+      </div>
+      <div>
+        <h3>Symmetry</h3>
+        <p>In the rectangular and triangular waves here, the second half of each cycle is the first half turned upside down. Even harmonics cannot do that, so only odd ones appear. The sawtooth has no such symmetry and needs all of them.</p>
+      </div>
+    </div>
   </section>
 
   <section class="panel equations">

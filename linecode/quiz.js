@@ -65,5 +65,49 @@ window.QUIZ = {"questions": [
     ],
     "answer": 2,
     "explanation": "The two rule violations tell the receiver that this is a replacement. The pulses keep the clocks in step without raising the bit rate."
+  },
+  {
+    "q": "Why must a line code have changes often enough?",
+    "options": [
+      "To save power",
+      "To keep the receiver's clock in step",
+      "To make the data harder to read",
+      "To lower the bandwidth"
+    ],
+    "answer": 1,
+    "explanation": "Without changes, the receiver slowly drifts and counts the wrong number of bits."
+  },
+  {
+    "q": "Fast Ethernet uses MLT-3 instead of NRZ. What does it gain?",
+    "options": [
+      "Its power lies at lower frequencies",
+      "It needs no clock",
+      "It sends two bits with every change",
+      "It uses only two levels"
+    ],
+    "answer": 0,
+    "explanation": "Its pattern repeats at most once every four bits, so the cable has to carry lower frequencies."
+  },
+  {
+    "q": "An AMI receiver sees two positive pulses in a row. What does it conclude?",
+    "options": [
+      "Two 1s were sent",
+      "The two wires of the cable are swapped",
+      "The clock is lost",
+      "An error, or a special pattern"
+    ],
+    "answer": 3,
+    "explanation": "Pulses normally alternate. B8ZS and HDB3 break the rule on purpose."
+  },
+  {
+    "q": "Manchester runs at 10 Mbit/s. Where does its spectrum first reach zero?",
+    "options": [
+      "5 MHz",
+      "10 MHz",
+      "20 MHz",
+      "40 MHz"
+    ],
+    "answer": 2,
+    "explanation": "At twice the bit rate, while NRZ reaches zero at the bit rate."
   }
 ]};
