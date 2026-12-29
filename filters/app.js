@@ -78,5 +78,7 @@
       .catch(function () { problem = "This file could not be read as audio."; ui.refresh(); problem = ""; });
   });
   players = SB.audio.players({ playIn: function () { return { y: last.x.y, fs: last.x.fs }; }, playOut: function () { return { y: last.y, fs: last.x.fs }; } });
+  // the Code panel gives an opened file to the Python program
+  SB.sound = function () { return $("src").value !== "file" ? null : file ? { name: "audio.wav", y: file.y, fs: file.fs } : { missing: "Open an audio file above, then press Run." }; };
   ui.init(update);
 })();

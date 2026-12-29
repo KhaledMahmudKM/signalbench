@@ -166,5 +166,7 @@
   });
   $("rec").addEventListener("click", record);
 
+  // the Code panel gives this to the Python program as a file
+  SB.sound = function () { return sound ? { name: "recording.wav", y: part().y, fs: sound.fs } : { missing: "Record a sound or open an audio file above, then press Run." }; };
   ui.init(update);
 })();

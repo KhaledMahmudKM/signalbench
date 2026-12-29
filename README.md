@@ -66,6 +66,10 @@ Every app has a **Lecture view** button that fills the screen with large graphs 
 
 Below its graphs, every app shows a program in **Python** or **MATLAB** that draws the same graphs with the current settings. Copy it, or save it as a `.py` or `.m` file, and run it on your own computer. The **Code** button on a graph shows the program for that graph alone.
 
+**Run** runs the Python program inside the page, and **Edit** lets students change it first. This uses [Pyodide](https://pyodide.org), which is Python compiled for the browser. It is downloaded from jsDelivr on the first run (about 20 MB) and kept by the browser. Nothing is downloaded until someone presses Run, and the program and its data stay in the browser. MATLAB programs cannot run in the page.
+
+To run the saved files:
+
 - **Python** needs `pip install numpy matplotlib`, and Filters also needs `scipy`.
 - **MATLAB** programs use no extra toolboxes, except Filters, which needs the Signal Processing Toolbox. They also run in the free [GNU Octave](https://octave.org), where Filters needs the `signal` package.
 
@@ -97,7 +101,7 @@ python -m http.server
 
 ## For developers
 
-Plain HTML, CSS and JavaScript, with no build step. The one library is [KaTeX](https://katex.org), which draws the equations. It is included in the repository.
+Plain HTML, CSS and JavaScript, with no build step. The one library is [KaTeX](https://katex.org), which draws the equations. It is included in the repository. Python in the Code panel comes from [Pyodide](https://pyodide.org) and is loaded only when it is used.
 
 ```
 index.html, app.js, style.css   home page and colours
@@ -109,6 +113,7 @@ assets/audio.js                 sound output
 assets/quiz.js                  the quiz at the end of each app
 assets/lecture.js               Lecture view
 assets/code.js                  the Code panel
+assets/python.js                runs Python in the page; the Pyodide address and version are at the top
 assets/about.js                 the About dialog; the date and author come from units.js
 assets/math.js                  equations, written in LaTeX
 assets/app.css                  layout and controls for the app pages

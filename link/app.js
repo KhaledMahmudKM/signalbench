@@ -27,7 +27,7 @@
     function text(x, y, t, cls, anchor) { out += '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" class="' + cls + '" text-anchor="' + anchor + '">' + t + "</text>"; }
     function sub(s) { return s.replace(/_(\w)(.*)/, '<tspan dy="3" font-size="10">$1</tspan><tspan dy="-3">$2</tspan>'); }
     var n = parts.boxes.length, H, bw, bh = 58, i, line, at = 0;
-    if (wide) { bw = Math.min(150, Math.max(84, W * 0.125)); line = (W - n * bw) / (n + 1); H = 84; }
+    if (wide) { bw = Math.min(150, Math.max(94, W * 0.113)); line = (W - n * bw) / (n + 1); H = 84; }
     else { bw = Math.min(180, W * 0.56); line = 46; H = (n + 1) * line + n * bh; }
     var mid = wide ? 42 : bw / 2 + 4;
     for (i = 0; i <= n; i++) {
@@ -48,6 +48,37 @@
     chain.innerHTML = '<svg viewBox="0 0 ' + W.toFixed(1) + " " + H + '" width="' + (W * z).toFixed(1) + '" height="' + (H * z).toFixed(1) + '" role="img" aria-label="' + parts.words + '">' + out + "</svg>";      // numbers and fixed text only
   }
   new ResizeObserver(drawChain).observe(chain);
+
+  // Copy, PNG and SVG use the same code as the graphs. The saved picture always runs from left to right.
+  var picture = Object.create(SB.Plot.prototype);
+  picture.o = { title: "Link budget diagram" };
+  picture.page = function (open) {
+    var W = 920, H = 110, m = 14, bw = 104, bh = 58, mid = 52, n = parts.boxes.length, line = (W - 2 * m - n * bw) / (n + 1), c = open(W, H), FONT = "'IBM Plex Sans', system-ui, sans-serif", INK = "#1c2530";
+    function text(t, x, y, size, bold, color) { c.font = (bold ? "600 " : "") + size + "px " + FONT; c.fillStyle = color; c.fillText(t, x, y); }
+    c.fillStyle = "#ffffff"; c.fillRect(0, 0, W, H); c.textBaseline = "alphabetic"; c.lineWidth = 1.6;
+    for (var i = 0, at = m; i <= n; i++, at += line + bw) {
+      var end = at + line, half = at + line / 2, p = parts.powers[i], q = /^(\w)_(\w)(.*)$/.exec(p.name);
+      c.strokeStyle = c.fillStyle = INK;
+      c.beginPath(); c.moveTo(at, mid); c.lineTo(end - 7, mid); c.stroke();
+      c.beginPath(); c.moveTo(end, mid); c.lineTo(end - 9, mid - 5); c.lineTo(end - 9, mid + 5); c.fill();
+      c.beginPath(); c.arc(half, mid, 4, 0, 7); c.fill();
+      c.textAlign = "center"; text(p.value, half, mid - 11, 14, true, INK);
+      if (q) {                                      // a letter with a small subscript, such as P_t (input)
+        c.font = "12px " + FONT; var a = c.measureText(q[1]).width, rest = c.measureText(q[3]).width; c.font = "10px " + FONT; var s = c.measureText(q[2]).width, x = half - (a + s + rest) / 2;
+        c.textAlign = "left"; text(q[1], x, mid + 20, 12, false, "#55606e"); text(q[2], x + a, mid + 23, 10, false, "#55606e"); text(q[3].trim(), x + a + s + 3, mid + 20, 12, false, "#55606e"); c.textAlign = "center";
+      } else if (p.name) text(p.name, half, mid + 20, 12, false, "#55606e");
+      if (i === n) break;
+      var b = parts.boxes[i], look = Math.abs(b.db) < 0.05 ? ["#ffffff", "#8994a3", INK, ""] : b.db < 0 ? ["#fdf0ee", "#c8321e", "#c8321e", ""] : ["#eef7f1", "#1b7a43", "#1b6e3c", "+"];
+      c.fillStyle = look[0]; c.fillRect(end, mid - bh / 2, bw, bh); c.strokeStyle = look[1];
+      c.beginPath(); c.moveTo(end, mid - bh / 2); c.lineTo(end + bw, mid - bh / 2); c.lineTo(end + bw, mid + bh / 2); c.lineTo(end, mid + bh / 2); c.lineTo(end, mid - bh / 2 - 0.8); c.stroke();
+      text(b.name, end + bw / 2, mid - 6, 13, false, INK); text(look[3] + s1(b.db) + " dB", end + bw / 2, mid + 15, 16, true, look[2]);
+    }
+    return c;
+  };
+  [["Copy", "Copy diagram as an image", "copy"], ["PNG", "Save diagram as a PNG image", "png"], ["SVG", "Save diagram as an SVG drawing", "svg"]].forEach(function (d) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "mini-btn"; b.textContent = d[0]; b.title = d[1]; b.setAttribute("aria-label", d[1]);
+    b.addEventListener("click", function () { picture[d[2]](b); }); $("chainTools").appendChild(b);
+  });
 
   function update() {
     var pt = num("pt"), gt = num("gt"), gr = num("gr"), f = num("f"), d = num("d"), n = num("n"), loss = num("loss"), bw = num("bw"), nf = num("nf"), need = num("need");

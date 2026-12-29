@@ -132,5 +132,7 @@
   var players = SB.audio.players({ playIn: function () { return now && float(now.cover.y, 1); }, playOut: function () { return now && float(now.got, 1); },
     playDiff: function () { if (!now) return null; var c = now.cover.y, top = 1, d = Array.from(now.sent, function (v, i) { var e = v - c[i]; top = Math.max(top, Math.abs(e)); return e; }); return float(d, 0.15 * FULL / top); } });
   $("controls").addEventListener("reset", function () { players.stop(); note = ""; found = null; });
+  // the Code panel gives an opened file to the Python program
+  SB.sound = function () { return $("cover").value !== "file" ? null : file ? { name: "audio.wav", y: file.y, fs: file.fs } : { missing: "Open an audio file above, then press Run." }; };
   ui.init(update);
 })();

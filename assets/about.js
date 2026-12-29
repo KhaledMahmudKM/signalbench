@@ -18,7 +18,7 @@
   if (!home) row("Part of", ["Signal Bench, interactive signal processing tools for students and teachers"]);
   row("Author", [site.author]);
   row("Last update", [site.updated]);
-  row("Privacy", ["Everything runs in your browser. Nothing you type, record or open is sent anywhere."]);
+  row("Privacy", ["Everything runs in your browser. Nothing you type, record or open is sent anywhere." + (home ? "" : " Running Python code downloads Python itself from jsDelivr, a public library server.")]);
   row("License", [link("MIT License", repo + "/blob/main/LICENSE"), ". You may use, change and share it, as long as you keep the copyright notice."]);
   row("Source code", [link("GitHub", repo)]);
   row("Made with", [link("KaTeX", base + "assets/katex/LICENSE.txt"), " for the equations and the ", link("IBM Plex Sans", base + "assets/fonts/LICENSE.txt"), " font"]);

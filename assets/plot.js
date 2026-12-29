@@ -77,7 +77,10 @@ SB.Plot = (function () {
     c.stroke = function () {
       body.push('<path d="' + d() + '" fill="none" stroke="' + c.strokeStyle + '" stroke-width="' + c.lineWidth + '" stroke-linejoin="round"' + (st.dash ? ' stroke-dasharray="' + st.dash + '"' : "") + extra() + "/>");
     };
-    c.fill = function () { path.forEach(function (p) { if (p[0] === "O") body.push('<circle cx="' + p[1] + '" cy="' + p[2] + '" r="' + p[3] + '" fill="' + c.fillStyle + '"' + extra() + "/>"); }); };
+    c.fill = function () {
+      if (path.some(function (p) { return p[0] === "L"; })) body.push('<path d="' + d() + 'z" fill="' + c.fillStyle + '"' + extra() + "/>");
+      path.forEach(function (p) { if (p[0] === "O") body.push('<circle cx="' + p[1] + '" cy="' + p[2] + '" r="' + p[3] + '" fill="' + c.fillStyle + '"' + extra() + "/>"); });
+    };
     c.fillRect = function (x, y, w2, h2) { body.push('<rect x="' + r(x) + '" y="' + r(y) + '" width="' + r(w2) + '" height="' + r(h2) + '" fill="' + c.fillStyle + '"' + extra() + "/>"); };
     c.measureText = function (t) { meter.font = c.font; return meter.measureText(t); };
     c.drawImage = function (im, x, y, w2, h2) {
