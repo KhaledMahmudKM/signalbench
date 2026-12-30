@@ -1,6 +1,6 @@
 // about.js: the About button and dialog, the same on every page.
 // The app name comes from the page heading, the text from the page description,
-// and the author and date from units.js. Load units.js before this file.
+// and the date and copyright name from units.js. Load units.js before this file.
 (function () {
   "use strict";
   var site = window.SITE, home = document.body.classList.contains("home"), base = home ? "" : "../", repo = "https://github.com/KhaledMahmudKM/signalbench";
@@ -16,14 +16,14 @@
     parts.forEach(function (p) { d.appendChild(typeof p === "string" ? document.createTextNode(p) : p); }); list.appendChild(d);
   }
   if (!home) row("Part of", ["Signal Bench, interactive signal processing tools for students and teachers"]);
-  row("Author", [site.author]);
   row("Last update", [site.updated]);
   row("Privacy", ["Everything runs in your browser. Nothing you type, record or open is sent anywhere." + (home ? "" : " Running Python code downloads Python itself from jsDelivr, a public library server.")]);
   row("License", [link("MIT License", repo + "/blob/main/LICENSE"), ". You may use, change and share it, as long as you keep the copyright notice."]);
   row("Source code", [link("GitHub", repo)]);
   row("Made with", [link("KaTeX", base + "assets/katex/LICENSE.txt"), " for the equations and the ", link("IBM Plex Sans", base + "assets/fonts/LICENSE.txt"), " font"]);
   var close = el("button", "about-close", "Close"); close.type = "button";
-  [title, el("p", "", text), list, close].forEach(function (e) { box.appendChild(e); });
+  var rights = el("p", "about-copyright", "\u00A9 2026 " + site.author);
+  [title, el("p", "", text), list, rights, close].forEach(function (e) { box.appendChild(e); });
   document.body.appendChild(box);
 
   var open = el("button", "about-open", "About"); open.type = "button"; open.setAttribute("aria-haspopup", "dialog");

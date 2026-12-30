@@ -115,7 +115,7 @@ assets/quiz.js                  the quiz at the end of each app
 assets/lecture.js               Lecture view
 assets/code.js                  the Code panel
 assets/python.js                runs Python in the page; the Pyodide address and version are at the top
-assets/about.js                 the About dialog; the date and author come from units.js
+assets/about.js                 the About dialog; the date and copyright name come from units.js
 assets/math.js                  equations, written in LaTeX
 assets/app.css                  layout and controls for the app pages
 assets/fonts/                   the IBM Plex Sans font

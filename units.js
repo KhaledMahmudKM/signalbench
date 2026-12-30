@@ -3,7 +3,7 @@
 // To bring an app online: add its folder, set its "url", and set status to "online". Use "soon" for a card that is not ready.
 // Each group has an "id", so a link such as index.html#wireless opens the page at that group.
 window.SITE = {
-  updated: "December 29, 2026",
+  updated: "December 30, 2026",
   author: "Khaled Mahmud",
   groups: [
     { title: "Signals and spectra", id: "signals", units: [
